@@ -1,0 +1,163 @@
+{
+  "app_name": "RizKharj",
+  "version": "1.24.0-2de4664a50",
+  "architecture_type": "Local-First Zero-Knowledge Progressive Web App (PWA)",
+  "external_endpoints": [
+    {
+      "name": "Frankfurter Currency Rates API",
+      "url": "https://api.frankfurter.dev/v1/latest",
+      "method": "GET",
+      "protocol": "HTTPS",
+      "purpose": "Live fiat currency exchange rates fetching for foreign currencies against base currency",
+      "query_params": {
+        "from": {
+          "type": "string",
+          "description": "Base currency ISO code (e.g., EUR, USD, CHF)"
+        },
+        "to": {
+          "type": "string",
+          "description": "Comma-separated target currency codes (e.g., AUD,CAD,GBP,JPY,SEK,TRY)"
+        }
+      },
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "response_schema": {
+        "amount": "number",
+        "base": "string",
+        "date": "string (YYYY-MM-DD)",
+        "rates": "Record<string, number>"
+      },
+      "fixed_pegs": {
+        "IRT_to_IRR": "1 Toman (IRT) = 10 Rials (IRR) [Hardware-coded mathematical constant, never fetched from API]"
+      },
+      "error_handling": "Silently fails back to user-defined exchange rates in settings without blocking UI"
+    }
+  ],
+  "storage_contracts": {
+    "local_storage": {
+      "primary_key": "dakhlokharj.v1",
+      "backup_key": "dakhlokharj.v1.bak",
+      "schema_version": 7,
+      "root_state_structure": {
+        "meta": {
+          "v": "number (7)",
+          "firstUse": "number (timestamp ms)",
+          "updatedAt": "number (timestamp ms)",
+          "tourDone": "boolean",
+          "onboarded": "boolean",
+          "lastBackup": "number (timestamp ms)",
+          "budgetHist": "Record<string, Record<string, number>> (catId or _m -> ISO date -> budget amount)",
+          "members": "Array<{id: string, name: string, color?: number}>",
+          "settings": {
+            "lang": "fa | en | de",
+            "currency": "string (default: IRT)",
+            "calendar": "jalali | gregorian",
+            "budget": "number",
+            "weeklyBudget": "number",
+            "rates": "Record<string, number>",
+            "pin": "string (4-digit)",
+            "backupReminder": "weekly | monthly | off",
+            "theme": "system | light | dark",
+            "accent": "teal | blue | purple | orange | rose",
+            "faLayout": "rtl | fixed",
+            "me": "string (memberId for family mode)"
+          },
+          "categories": "Array<CategoryItem>",
+          "accounts": "Array<AccountItem>",
+          "budgets": "Record<string, number>",
+          "recurring": "Array<RecurringRule>",
+          "people": "Array<PersonItem>",
+          "goals": "Array<SavingsGoal>",
+          "assets": "Array<AssetItem>",
+          "loans": "Array<LoanItem>"
+        },
+        "tx": "Record<string, { updatedAt: number, items: Array<TransactionItem> }> (key is YYYY-MM in active calendar)"
+      }
+    },
+    "indexed_db": {
+      "database_name": "dakhlokharj",
+      "version": 1,
+      "object_stores": [
+        {
+          "name": "receipts",
+          "key_path": "id",
+          "value_schema": {
+            "id": "string (e.g. att_ + uid)",
+            "data": "string (base64 image/jpeg, max 1280x1280px, quality 0.7)",
+            "createdAt": "number (timestamp ms)"
+          }
+        }
+      ]
+    }
+  },
+  "cryptography_contracts": {
+    "backup_encryption": {
+      "cipher": "AES-256-GCM",
+      "kdf": "PBKDF2-HMAC-SHA256",
+      "kdf_iterations": 150000,
+      "salt_bytes": 16,
+      "iv_bytes": 12,
+      "tag_length_bits": 128,
+      "encrypted_payload_format": {
+        "app": "rizkharj",
+        "enc": "aes-256-gcm",
+        "kdf": "pbkdf2-sha256",
+        "iter": 150000,
+        "salt": "base64",
+        "iv": "base64",
+        "data": "base64"
+      }
+    }
+  },
+  "cloud_sync_protocol": {
+    "nature": "Zero-Knowledge Local-to-Personal-Cloud (iCloud Drive / Google Drive via Native Bridge)",
+    "conflict_resolution": "Last-Write-Wins (LWW) granular merge on month containers and metadata updatedAt",
+    "device_isolated_keys": [
+      "pin",
+      "biometric",
+      "lang",
+      "theme",
+      "accent",
+      "appIcon",
+      "faLayout"
+    ],
+    "unencrypted_payload_format": {
+      "app": "rizkharj",
+      "version": 4,
+      "savedAt": "number (timestamp ms)",
+      "meta": "Object (with pin stripped for zero-knowledge safety)",
+      "tx": "Record<string, { updatedAt: number, items: Array<TransactionItem> }>"
+    }
+  },
+  "native_shell_bridge_rpc": {
+    "ios_interface": "window.webkit.messageHandlers.dakhl.postMessage(msg)",
+    "android_interface": "window.DakhlNative.postMessage(JSON.stringify(msg))",
+    "events": [
+      {
+        "type": "cloud-write",
+        "payload": "{json: string, intent: auto | manual}"
+      },
+      {
+        "type": "cloud-read",
+        "payload": "{intent: auto | manual}"
+      },
+      {
+        "type": "biometric-auth",
+        "payload": "{title: string}"
+      },
+      {
+        "type": "haptic",
+        "payload": "{style: light | medium | heavy | success | error}"
+      },
+      {
+        "type": "share",
+        "payload": "{title: string, text?: string, url?: string, files?: Array<string>}"
+      },
+      {
+        "type": "pdf-render",
+        "payload": "{html: string, filename: string}"
+      }
+    ]
+  }
+}

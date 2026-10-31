@@ -1,0 +1,17 @@
+{
+  "name": "projects/12694634887933147315/screens/dd266d8823224e1eaf11cbb4a794f1ca",
+  "title": "اسپلش اسکرین و ورود (Splash & Onboarding)",
+  "screenshot": {
+    "name": "projects/12694634887933147315/screens/dd266d8823224e1eaf11cbb4a794f1ca/fileEntries/screenshot",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f2893a844220968bd6f2505efbe:download",
+    "mimeType": "image/png"
+  },
+  "htmlCode": {
+    "name": "projects/12694634887933147315/screens/dd266d8823224e1eaf11cbb4a794f1ca/fileEntries/html",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/dd266d8823224e1eaf11cbb4a794f1ca:download",
+    "mimeType": "text/html"
+  },
+  "width": "780",
+  "height": "1768",
+  "deviceType": "MOBILE"
+}
