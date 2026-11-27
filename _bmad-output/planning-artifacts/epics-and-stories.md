@@ -39,3 +39,45 @@
 - **Story 5.3:** Build Snowball vs Avalanche Debt Payoff Simulator with extra monthly budget slider, rollover cashflow engine, and payoff timeline (`debt_planner_screen.dart`).
 - **Story 5.4:** Implement Add Contact & Debt Bottom Sheet and Add Asset (Gold/Crypto/Real Estate) Bottom Sheet.
 - **Story 5.5:** Implement Settings & Modules screen with theme/currency switcher and book manager (`settings_screen.dart`).
+
+## Epic 6: Multi-Book Isolation, Real Biometrics, Loan Full Lifecycle & UX Hardening
+- **Story 6.1:** Zero-Mock Data Policy & Multi-Book Isolation: Strip all mock data from initial storage. Add `bookId` to all financial models and isolate balances, accounts, and transactions by active ledger.
+- **Story 6.2:** Real Hardware Biometric Authentication: Integrate `local_auth`, migrate `MainActivity` to `FlutterFragmentActivity`, add Android permissions, and connect biometric sensor prompt.
+- **Story 6.3:** Full Loan Tracking Lifecycle: Add loan start date picker, monthly due day, next due date calculation, end date, edit/delete actions, and payment deduction from account.
+- **Story 6.4:** Account Management & Transfer Dropdown UX: Remove duplicate Add Account button, add Account Edit & Delete bottom sheet, and restructure transfer selector to eliminate 13px overflow.
+- **Story 6.5:** Full Light Theme Polish (Stitch Specifications): Dynamize all presentation screens using downloaded Stitch Light Mode designs and tokens.
+- **Story 6.6:** Transaction Ergonomics: Enable Jalali date selection in new transaction sheet and allow editing/viewing transaction details.
+- **Story 6.7:** Multi-Book Persistence Bugfix: Pass active `bookId` across all account, asset, contact, and goal bottom sheets, and apply defensive scoping guards in `AppProvider`.
+
+## Epic 7: Google Drive Backup & Cloud Auto-Sync
+- **Story 7.1:** Google Drive Backup Engine: Create Google Drive cloud backup service with encrypted JSON payload, checksum verification, and OAuth/Drive client management.
+- **Story 7.2:** Auto-Backup Scheduler & Settings UI: Add Google Drive settings section with frequency options (Daily, Weekly, Monthly, Disabled), last sync status, and manual backup trigger.
+- **Story 7.3:** Google Drive UX Transparency & Restore Flow: Account linking dialog with Gmail status badge, storage folder visibility (`Google Drive > HesabKetab_Backups`), and one-tap restore with confirmation guard.
+
+## Epic 8: Enhanced Amortization Schedule & Installment Notifications
+- **Story 8.1:** Enhanced Amortization Schedule: Month-by-month exact installment due dates (Jalali & Gregorian), interactive status chips (Paid, Current Due, Upcoming), and summary KPI header (Principal, Interest, Total Repayment).
+- **Story 8.2:** Installment Due Reminders: Dedicated settings section to toggle loan notifications and configure lead-time days (same day, 1, 2, 3, 5, 7 days before due date).
+
+## Epic 9: Multi-Language (FA/EN) & Adaptive Dual Calendar (Jalali/Gregorian)
+- **Story 9.1:** Multi-Language Support: Comprehensive localization dictionary (`AppStrings`) for Persian and English with dynamic RTL/LTR `Directionality` switching in `main.dart`.
+- **Story 9.2:** Adaptive Dual Calendar: Synchronize language to active calendar (Persian $\rightarrow$ Jalali, English $\rightarrow$ Gregorian) with independent preference selector in Settings.
+
+## Epic 10: Live 3-Digit Comma Formatter (ThousandsSeparatorInputFormatter)
+- **Story 10.1:** Real-Time Comma Formatter: Implement `ThousandsSeparatorInputFormatter` with support for English digits, Persian/Arabic digits, and cursor preservation.
+- **Story 10.2:** Form Integration: Apply real-time 3-digit comma formatting to all amount fields across transaction, account, loan, asset, contact debt, and budget sheets.
+
+## Epic 11: Real Google Drive Cloud Sync & Verification Engine
+- **Story 11.1:** Real Cloud Export & SAF Integration: Connect `GoogleDriveService` with Android Storage Access Framework (SAF) to save backups directly to Google Drive or local storage in `HesabKetab_Backups/`.
+- **Story 11.2:** Verifiable SHA-256 Checksums: Enforce cryptographic integrity verification on exported and imported JSON payloads to prevent corrupted or tampered data from loading.
+- **Story 11.3:** Pre-Restore Statistics Preview Modal: Build a rich confirmation sheet displaying backup timestamp, counts of accounts, transactions, categories, and books before executing state restore.
+
+## Epic 12: Reverse-Engineered Hierarchy & Complete Data Parity
+- **Story 12.1:** Full 34 Categories Hierarchy: Extract and map all 34 parent-child categories from `rizkharj.com` (14 main expense categories, 13 sub-categories, 7 income categories).
+- **Story 12.2:** Default Accounts & Asset Units Seeding: Pre-seed cash (`acc_cash`) and bank (`acc_bank`) accounts, and support the full asset unit catalog (گرم, مثقال, سکه, اونس, متر مربع, عدد, سایر…).
+- **Story 12.3:** Vector Icon Catalog Optimization: Ensure 100% of category and asset icons are mapped in `IconHelper` and optimize font tree-shaking for a 98.5% size reduction.
+
+## Epic 13: Android Production Release APK Packaging
+- **Story 13.1:** Build Toolchain Modernization: Configure Gradle 8.14, AGP 8.11.1, Kotlin 2.2.20, and Android SDK Build Tools 35.0.0.
+- **Story 13.2:** Dependency Mirroring: Configure AliCloud Maven mirror to resolve 403 network restrictions in Iran.
+- **Story 13.3:** Production APK Generation: Build signed release APK (`app-release.apk`) verified with 26/26 automated unit and integration tests passing.
+

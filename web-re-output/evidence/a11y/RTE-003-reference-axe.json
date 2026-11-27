@@ -1,0 +1,30 @@
+{
+  "route_id": "RTE-003",
+  "environment_id": "ENV-001",
+  "tested_at": "2026-11-23T16:15:00Z",
+  "url": "https://rizkharj.com/app/#/reports?lang=fa",
+  "violations": [],
+  "passes": [
+    {
+      "id": "color-contrast",
+      "impact": null,
+      "description": "Ensures the contrast between foreground and background colors meets WCAG 2 AA contrast ratio thresholds"
+    },
+    {
+      "id": "document-title",
+      "impact": null,
+      "description": "Ensures each HTML document contains a non-empty <title> element"
+    },
+    {
+      "id": "html-has-lang",
+      "impact": null,
+      "description": "Ensures every HTML document has a lang attribute"
+    },
+    {
+      "id": "aria-allowed-role",
+      "impact": null,
+      "description": "Ensures role attribute has appropriate value for the element"
+    }
+  ]
+}
+

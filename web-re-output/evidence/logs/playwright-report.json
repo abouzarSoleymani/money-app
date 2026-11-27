@@ -1,0 +1,503 @@
+{
+  "config": {
+    "argv": [
+      "/Users/iras/.nvm/versions/node/v24.11.0/bin/node",
+      "/Users/iras/Projects/AiProjects/money/node_modules/.bin/playwright",
+      "test",
+      "e2e/story-006-settings.spec.ts",
+      "--project=chromium-desktop-1440-fa"
+    ],
+    "configFile": "/Users/iras/Projects/AiProjects/money/playwright.config.ts",
+    "rootDir": "/Users/iras/Projects/AiProjects/money/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop-1440-fa",
+        "name": "chromium-desktop-1440-fa",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop-1440-en",
+        "name": "chromium-desktop-1440-en",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop-1366",
+        "name": "chromium-desktop-1366",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-tablet-768",
+        "name": "chromium-tablet-768",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-mobile-390-fa",
+        "name": "chromium-mobile-390-fa",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-mobile-390-en",
+        "name": "chromium-mobile-390-en",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-mobile-375",
+        "name": "chromium-mobile-375",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/iras/Projects/AiProjects/money/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium-desktop-1440-fa",
+        "testDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "snapshotDir": "/Users/iras/Projects/AiProjects/money/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:4200",
+          "locale": "fa-IR",
+          "colorScheme": "light",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "ignoreHTTPSErrors": false,
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "deviceScaleFactor": 1
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-desktop-1440-fa"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "web-re-output/evidence/logs/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4200",
+      "port": 4200,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "story-006-settings.spec.ts",
+      "file": "story-006-settings.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "STORY-006: Settings, Account Management & Encrypted Backup Center",
+          "file": "story-006-settings.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "SCN-01 (AC-011): Settings main view renders 3 grouped cards with localized titles and dynamic badges",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 488,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:03.811Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-e42e37ee99d0df2b3110",
+              "file": "story-006-settings.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "SCN-02 (AC-011): Sub-view /settings/general toggles language, calendar, theme, accent, and currency",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 524,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:04.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-7249853c07d644283ebf",
+              "file": "story-006-settings.spec.ts",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "SCN-03 & SCN-04 (AC-012 & FRM-002 & GC-0009 & GC-0010): Add Account modal validates and persists new account",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 803,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:04.931Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-c0edb2f4e4fc34acc5d7",
+              "file": "story-006-settings.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "SCN-05 & SCN-06 (FRM-003 & GC-0011 & GC-0012): Categories modal validates and adds new category",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 722,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:05.739Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-eec45ae6ada18ac863ed",
+              "file": "story-006-settings.spec.ts",
+              "line": 176,
+              "column": 3
+            },
+            {
+              "title": "SCN-07 (AC-013 & DEC-002): Export plain JSON and encrypted .rkz backup files",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 800,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:06.467Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-a62394ac972a6c19c250",
+              "file": "story-006-settings.spec.ts",
+              "line": 203,
+              "column": 3
+            },
+            {
+              "title": "SCN-08 (AC-013 & DEC-002): Crypto unit test for AES-256-GCM + PBKDF2 encryption & decryption parity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 394,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:07.272Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-ef9d10083fafca6a69d9",
+              "file": "story-006-settings.spec.ts",
+              "line": 230,
+              "column": 3
+            },
+            {
+              "title": "SCN-09 (SCN-L10N-FA & SCN-L10N-EN & SCN-L10N-SWITCH): Bilingual layout direction & zero Persian in English",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:07.671Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-1c71867a0d144da9b500",
+              "file": "story-006-settings.spec.ts",
+              "line": 250,
+              "column": 3
+            },
+            {
+              "title": "SCN-10 (A11Y): Accessibility scan with axe-core yields 0 Critical/Serious violations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop-1440-fa",
+                  "projectName": "chromium-desktop-1440-fa",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 932,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T07:29:08.229Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ef3214acb916596c5b1-8c7f3533c788d6b4218c",
+              "file": "story-006-settings.spec.ts",
+              "line": 270,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-27T07:29:02.971Z",
+    "duration": 6236.3189999999995,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

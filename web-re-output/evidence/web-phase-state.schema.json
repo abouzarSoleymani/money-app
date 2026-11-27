@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.web-re-protocol/schemas/web-phase-state.schema.json",
+  "title": "Web RE & Parity Persistent Phase State Machine (v2.2.0)",
+  "description": "Authoritative phase approval, active route scope, provisional vs approved baseline separation, and combined gate verdict state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "current_approved_phase",
+    "current_in_progress_phase",
+    "last_user_approval_at",
+    "active_scope_route_ids",
+    "provisional_snapshot_path",
+    "approved_baseline_registry_path",
+    "approved_baseline_registry_sha256",
+    "last_validation",
+    "independent_audit_status",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^2\\.[12]\\.[0-9]+$"
+    },
+    "current_approved_phase": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "WRE-0",
+        "WRE-1",
+        "WRE-2",
+        "WRE-3",
+        "WRE-4"
+      ]
+    },
+    "current_in_progress_phase": {
+      "type": "string",
+      "enum": [
+        "WRE-0",
+        "WRE-1",
+        "WRE-2",
+        "WRE-3",
+        "WRE-4",
+        "IMPLEMENTATION",
+        "AWAITING_WRE4_AUDIT",
+        "DONE"
+      ]
+    },
+    "last_user_approval_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "active_scope_route_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^RTE-[0-9]{3,}$"
+      }
+    },
+    "provisional_snapshot_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_baseline_registry_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_baseline_registry_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "last_validation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "phase",
+        "re_artifacts_verdict",
+        "golden_corpus_verdict",
+        "combined_verdict",
+        "validated_at"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string",
+          "enum": [
+            "WRE-1",
+            "WRE-2",
+            "WRE-3",
+            "WRE-4"
+          ]
+        },
+        "re_artifacts_verdict": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED"
+          ]
+        },
+        "golden_corpus_verdict": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN"
+          ]
+        },
+        "combined_verdict": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED"
+          ]
+        },
+        "validated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "independent_audit_status": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "PASS",
+        "PASS_WITH_LIMITATIONS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "browser_required": {
+      "type": "boolean",
+      "description": "When true (Full Interactive Browser mode), silent fallback to Passive/Static-Only Mode is machine-blocked in WRE-2+."
+    },
+    "static_proof_required": {
+      "type": "boolean",
+      "description": "When true, WRE-1+ requires at least one reference STATIC EV-XXX proving static HTML/manifest/bundle inspection occurred."
+    },
+    "active_story_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Active STORY-XXX currently in implementation or awaiting Fresh-Session WRE-4 Independent Audit."
+    }
+  }
+}

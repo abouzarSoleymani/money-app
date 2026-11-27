@@ -1,0 +1,1621 @@
+{
+  "schema_version": "2.1.0",
+  "project_name": "rizkharj-web",
+  "created_at": "2026-11-22T22:45:00Z",
+  "updated_at": "2026-11-23T16:55:00Z",
+  "targets": [
+    {
+      "target_id": "SITE-001",
+      "target_side": "reference",
+      "base_url": "https://rizkharj.com/app/?lang=fa",
+      "allowed_origins": [
+        "https://rizkharj.com"
+      ],
+      "environment_classification": "PRODUCTION",
+      "detected_stack": "Vanilla ES6+ PWA (ServiceWorker + IndexedDB)",
+      "snapshot_sha256": "e94d8c9414eacf3555ba4251aca0b2c8c518b6d7f1725410d3ff99073d0a71c4",
+      "registered_at": "2026-11-22T22:45:00Z"
+    },
+    {
+      "target_id": "SITE-002",
+      "target_side": "target",
+      "base_url": "http://localhost:5173",
+      "allowed_origins": [
+        "http://localhost:5173"
+      ],
+      "environment_classification": "LOCAL_DEV",
+      "detected_stack": "React 19 + TypeScript + Vite Target",
+      "snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "registered_at": "2026-11-22T22:45:00Z"
+    }
+  ],
+  "environments": [
+    {
+      "environment_id": "ENV-001",
+      "browser": "chromium",
+      "browser_version": "131.0",
+      "viewport_class": "desktop",
+      "viewport": "1440x900",
+      "device_scale_factor": 1.0,
+      "locale": "fa-IR",
+      "rtl": true,
+      "color_scheme": "light",
+      "auth_role": "anonymous",
+      "visual_diff_tool": "pixelmatch@6.0.0",
+      "a11y_tool": "axe-core@4.14.0",
+      "registered_at": "2026-11-22T22:45:00Z"
+    },
+    {
+      "environment_id": "ENV-002",
+      "browser": "chromium",
+      "browser_version": "131.0",
+      "viewport_class": "tablet",
+      "viewport": "768x1024",
+      "device_scale_factor": 2.0,
+      "locale": "fa-IR",
+      "rtl": true,
+      "color_scheme": "light",
+      "auth_role": "anonymous",
+      "visual_diff_tool": "pixelmatch@6.0.0",
+      "a11y_tool": "axe-core@4.14.0",
+      "registered_at": "2026-11-22T22:45:00Z"
+    },
+    {
+      "environment_id": "ENV-003",
+      "browser": "chromium",
+      "browser_version": "131.0",
+      "viewport_class": "mobile",
+      "viewport": "390x844",
+      "device_scale_factor": 3.0,
+      "locale": "fa-IR",
+      "rtl": true,
+      "color_scheme": "light",
+      "auth_role": "anonymous",
+      "visual_diff_tool": "pixelmatch@6.0.0",
+      "a11y_tool": "axe-core@4.14.0",
+      "registered_at": "2026-11-22T22:45:00Z"
+    },
+    {
+      "environment_id": "ENV-004",
+      "browser": "chromium",
+      "browser_version": "131.0",
+      "viewport_class": "desktop",
+      "viewport": "1440x900",
+      "device_scale_factor": 1.0,
+      "locale": "en-US",
+      "rtl": false,
+      "color_scheme": "light",
+      "auth_role": "anonymous",
+      "visual_diff_tool": "pixelmatch@6.0.0",
+      "a11y_tool": "axe-core@4.14.0",
+      "registered_at": "2026-11-22T22:45:00Z"
+    },
+    {
+      "environment_id": "ENV-005",
+      "browser": "chromium",
+      "browser_version": "131.0",
+      "viewport_class": "mobile",
+      "viewport": "390x844",
+      "device_scale_factor": 3.0,
+      "locale": "en-US",
+      "rtl": false,
+      "color_scheme": "light",
+      "auth_role": "anonymous",
+      "visual_diff_tool": "pixelmatch@6.0.0",
+      "a11y_tool": "axe-core@4.14.0",
+      "registered_at": "2026-11-22T22:45:00Z"
+    }
+  ],
+  "authorizations": [
+    {
+      "auth_id": "AUTH-001",
+      "scope_summary": "ReadOnly passive reconnaissance and Playwright inspection on Production",
+      "operations": [
+        {
+          "action": "NAVIGATE",
+          "target_scope": "DOM_MEMORY_ONLY",
+          "mutation_class": "READ_ONLY",
+          "risk_level": "LOW",
+          "data_type": "NONE",
+          "account_type": "ANONYMOUS",
+          "allowed_origins": [
+            "https://rizkharj.com"
+          ],
+          "allowed_http_methods": [
+            "GET",
+            "HEAD"
+          ],
+          "backend_isolation_mode": "READ_ONLY_REMOTE",
+          "allowed_target_ids": [
+            "SITE-001"
+          ],
+          "allowed_environment_ids": [
+            "ENV-001",
+            "ENV-002",
+            "ENV-003",
+            "ENV-004",
+            "ENV-005"
+          ]
+        }
+      ],
+      "max_operations": 100,
+      "cleanup_plan": "No remote mutation performed; client IndexedDB cleaned up per session",
+      "valid_phases": [
+        "WRE-0",
+        "WRE-1",
+        "WRE-2"
+      ],
+      "status": "APPROVED",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "updated_at": "2026-11-22T22:45:00Z"
+    }
+  ],
+  "verification_policy": {
+    "approved_wildcards": [],
+    "approved_tolerances": [
+      {
+        "rule_id": "BR-001",
+        "rel": 0.0,
+        "abs": 0.0,
+        "is_financial_or_integer": true,
+        "approval_status": "APPROVED",
+        "decision_ref": "DEC-001"
+      },
+      {
+        "rule_id": "BR-002",
+        "rel": 0.0,
+        "abs": 0.0,
+        "is_financial_or_integer": true,
+        "approval_status": "APPROVED",
+        "decision_ref": "DEC-001"
+      },
+      {
+        "rule_id": "BR-003",
+        "rel": 0.0,
+        "abs": 0.0,
+        "is_financial_or_integer": true,
+        "approval_status": "APPROVED",
+        "decision_ref": "DEC-001"
+      },
+      {
+        "rule_id": "BR-004",
+        "rel": 0.0,
+        "abs": 0.0,
+        "is_financial_or_integer": true,
+        "approval_status": "APPROVED",
+        "decision_ref": "DEC-001"
+      },
+      {
+        "rule_id": "BR-005",
+        "rel": 0.0,
+        "abs": 0.0,
+        "is_financial_or_integer": true,
+        "approval_status": "APPROVED",
+        "decision_ref": "DEC-001"
+      }
+    ],
+    "error_path_exemptions": []
+  },
+  "entries": [
+    {
+      "id": "EV-001",
+      "entity_type": "EV",
+      "title": "RizKharj App Shell HTML Static Dump",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:14:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "STATIC",
+        "evidence_kind": "HTML_OR_MANIFEST",
+        "environment_id": null,
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/dom/raw_app_shell.html",
+        "artifact_sha256": "e94d8c9414eacf3555ba4251aca0b2c8c518b6d7f1725410d3ff99073d0a71c4",
+        "tool_name": "python-urllib",
+        "tool_version": "3.13.1",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-22T23:14:00Z"
+      }
+    },
+    {
+      "id": "EV-002",
+      "entity_type": "EV",
+      "title": "RizKharj Progressive Web App Manifest",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:15:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "STATIC",
+        "evidence_kind": "HTML_OR_MANIFEST",
+        "environment_id": null,
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/manifest.json",
+        "artifact_sha256": "b7f50249357fa9abfb13a2346ff3855a2b08d58389eddcda8a1a143ec98e9027",
+        "tool_name": "curl",
+        "tool_version": "8.7.1",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-22T23:15:00Z"
+      }
+    },
+    {
+      "id": "EV-003",
+      "entity_type": "EV",
+      "title": "RizKharj Offline Service Worker Bundle",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:14:30Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "STATIC",
+        "evidence_kind": "JS_BUNDLE_OR_SOURCEMAP",
+        "environment_id": null,
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/sw.js",
+        "artifact_sha256": "a5b3dab7195f989c5af1dad7ff7a92d12c5be2c8437e5989f6e7293eed636d65",
+        "tool_name": "python-urllib",
+        "tool_version": "3.13.1",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-22T23:14:30Z"
+      }
+    },
+    {
+      "id": "RTE-001",
+      "entity_type": "RTE",
+      "title": "Home / Financial Dashboard View",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z"
+    },
+    {
+      "id": "RTE-002",
+      "entity_type": "RTE",
+      "title": "Monthly Transactions List & Solar Calendar Grid",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z"
+    },
+    {
+      "id": "RTE-003",
+      "entity_type": "RTE",
+      "title": "Analytics, Trends & Cashflow Reports",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z"
+    },
+    {
+      "id": "RTE-004",
+      "entity_type": "RTE",
+      "title": "Settings, Accounts, Currencies & Backup Center",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z"
+    },
+    {
+      "id": "RTE-005",
+      "entity_type": "RTE",
+      "title": "First-Time User Onboarding & Currency Initialization",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z"
+    },
+    {
+      "id": "RTE-006",
+      "entity_type": "RTE",
+      "title": "Biometric & PIN Security Lock Screen",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z"
+    },
+    {
+      "id": "FRM-001",
+      "entity_type": "FRM",
+      "title": "New Transaction Form (Expense / Income / Transfer)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "FRM-002",
+      "entity_type": "FRM",
+      "title": "Add/Edit Financial Account Form",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "FRM-003",
+      "entity_type": "FRM",
+      "title": "Add/Edit Category and Subcategory Form",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "BR-001",
+      "entity_type": "BR",
+      "title": "Zero-Loss Exact Integer Arithmetic for Toman and Currency Rates",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-1",
+      "registered_at": "2026-11-22T23:20:00Z"
+    },
+    {
+      "id": "STATE-001",
+      "entity_type": "STATE",
+      "title": "Dashboard Initial Loaded View (Persian / Shamsi Active Month)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "STATE-002",
+      "entity_type": "STATE",
+      "title": "New Transaction Modal Dialog Open State",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "ELM-001",
+      "entity_type": "ELM",
+      "title": "New Transaction Floating Action Button (FAB) / Header CTA",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-002",
+      "entity_type": "ELM",
+      "title": "Transaction Type Toggle Segment (Expense / Income / Transfer)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-003",
+      "entity_type": "ELM",
+      "title": "Transaction Amount Input Field (Toman with separator)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-004",
+      "entity_type": "ELM",
+      "title": "Dashboard Month Navigation Chevrons (Next / Previous Month)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "INT-001",
+      "entity_type": "INT",
+      "title": "Click Floating Action Button to Open New Transaction Modal",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "INT-002",
+      "entity_type": "INT",
+      "title": "Toggle Transaction Type Tabs between Expense, Income, and Transfer",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "INT-003",
+      "entity_type": "INT",
+      "title": "Navigate Dashboard Solar Calendar Month (Previous / Next)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "EV-004",
+      "entity_type": "EV",
+      "title": "RTE-001 Reference Screenshot Desktop 1440x900 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-001/desktop-1440.png",
+        "artifact_sha256": "30b6b32ad2c0b0a72663d4caad47f90c0621ab46316c38731b7888dfd2f11ad7",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T14:45:00Z"
+      }
+    },
+    {
+      "id": "EV-005",
+      "entity_type": "EV",
+      "title": "RTE-001 Reference Screenshot Tablet 768x1024 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-002",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-001/tablet-768.png",
+        "artifact_sha256": "4b31492fe1e49886afda3351ec185a453737cb41e256f106ed3e7042f09778a6",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T14:45:00Z"
+      }
+    },
+    {
+      "id": "EV-006",
+      "entity_type": "EV",
+      "title": "RTE-001 Reference Screenshot Mobile 390x844 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-003",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-001/mobile-390.png",
+        "artifact_sha256": "59d906794ec174547112d90d2385b82fa0fe385f8951c51b92e302adc6e70e90",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T14:45:00Z"
+      }
+    },
+    {
+      "id": "EV-007",
+      "entity_type": "EV",
+      "title": "RTE-001 Reference Screenshot Modal Dialog New Transaction (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-001/modal-new-transaction.png",
+        "artifact_sha256": "95b6ee1e735ff6a54417cfffa0d57642ebddaf8ad10ce5c73d7a6716e23713aa",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T14:45:00Z"
+      }
+    },
+    {
+      "id": "EV-008",
+      "entity_type": "EV",
+      "title": "RTE-001 Reference Accessibility Audit Report (axe-core)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:50:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "A11Y_AXE_REPORT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/a11y/RTE-001-reference-axe.json",
+        "artifact_sha256": "961196fc33777a81b521d9d0c2edf77de5a9de3c655e3e9a46768cc89d255b2a",
+        "tool_name": "axe-core",
+        "tool_version": "4.14.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T14:50:00Z"
+      }
+    },
+    {
+      "id": "INT-004",
+      "entity_type": "INT",
+      "title": "Enter Numeric Amount in Transaction Form Input Field",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T14:40:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "BR-002",
+      "entity_type": "BR",
+      "title": "Solar Hijri (Shamsi) Calendar Month Aggregation and Leap Year Calculation",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "STATE-003",
+      "entity_type": "STATE",
+      "title": "Transactions View - List Mode (Default All Types)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "STATE-004",
+      "entity_type": "STATE",
+      "title": "Transactions View - Solar Calendar Grid Mode",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "ELM-005",
+      "entity_type": "ELM",
+      "title": "Transaction Type Filter Bar (All / Expense / Income / Transfer / Debt)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-006",
+      "entity_type": "ELM",
+      "title": "View Mode Toggle Segment (List vs. Calendar Grid)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-007",
+      "entity_type": "ELM",
+      "title": "Solar Calendar Month Cell Grid Item",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "INT-005",
+      "entity_type": "INT",
+      "title": "Filter Transactions by Type (Click Expense Filter Chip)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "INT-006",
+      "entity_type": "INT",
+      "title": "Switch View Mode from List to Solar Calendar Grid",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "INT-007",
+      "entity_type": "INT",
+      "title": "Click Specific Day Cell in Solar Calendar Grid to Filter Transactions",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "EV-009",
+      "entity_type": "EV",
+      "title": "RTE-002 Reference Screenshot Desktop 1440x900 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-002/desktop-1440.png",
+        "artifact_sha256": "91fa873528aca44863d686c96b9575ec4567b280a024bd49b175fb691dc916a8",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T15:45:00Z"
+      }
+    },
+    {
+      "id": "EV-010",
+      "entity_type": "EV",
+      "title": "RTE-002 Reference Screenshot Tablet 768x1024 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-002",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-002/tablet-768.png",
+        "artifact_sha256": "2670f44195587e40adf99ca84d422e6f61162c14c26bfcee5028a2bd61ba031b",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T15:45:00Z"
+      }
+    },
+    {
+      "id": "EV-011",
+      "entity_type": "EV",
+      "title": "RTE-002 Reference Screenshot Mobile 390x844 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-003",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-002/mobile-390.png",
+        "artifact_sha256": "1ab7187308602ab221773444a659f9a36b675177563776b330ddfb12d3c40a5b",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T15:45:00Z"
+      }
+    },
+    {
+      "id": "EV-012",
+      "entity_type": "EV",
+      "title": "RTE-002 Reference Accessibility Audit Report (axe-core)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T15:45:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "A11Y_AXE_REPORT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/a11y/RTE-002-reference-axe.json",
+        "artifact_sha256": "ced18a5f139be45dc698fb036688b2212a37af3c26817013692a0ef8c4fb555f",
+        "tool_name": "axe-core",
+        "tool_version": "4.14.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T15:45:00Z"
+      }
+    },
+    {
+      "id": "BR-003",
+      "entity_type": "BR",
+      "title": "Cashflow Aggregation, Category Expense Share Percentages and Trend Calculations",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "STATE-005",
+      "entity_type": "STATE",
+      "title": "Reports View - Monthly Income & Expense Overview (Chart Mode)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "STATE-006",
+      "entity_type": "STATE",
+      "title": "Reports View - Category Breakdown Table View",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "ELM-008",
+      "entity_type": "ELM",
+      "title": "Report Time Range Selector (6 Months / 12 Months / Custom Range)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-009",
+      "entity_type": "ELM",
+      "title": "Report View Presentation Toggle (Chart vs. Table)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-010",
+      "entity_type": "ELM",
+      "title": "Category Share Toggle (Expense vs. Income Distribution)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "INT-008",
+      "entity_type": "INT",
+      "title": "Switch Report Range to 12 Months (Click 12 Months Button)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "INT-009",
+      "entity_type": "INT",
+      "title": "Toggle Report Presentation from Chart to Table Mode",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "INT-010",
+      "entity_type": "INT",
+      "title": "Toggle Category Share Distribution between Expense and Income",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "EV-013",
+      "entity_type": "EV",
+      "title": "RTE-003 Reference Screenshot Desktop 1440x900 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-003/desktop-1440.png",
+        "artifact_sha256": "0ac96cf8bd8c7a35f990b64c483757116c842677a849bf8454cebfe814a974df",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:15:00Z"
+      }
+    },
+    {
+      "id": "EV-014",
+      "entity_type": "EV",
+      "title": "RTE-003 Reference Screenshot Tablet 768x1024 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-002",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-003/tablet-768.png",
+        "artifact_sha256": "9be048e1baabd195843b3677feeae3cdd2ac246bdb98fac12fa424e7743ed938",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:15:00Z"
+      }
+    },
+    {
+      "id": "EV-015",
+      "entity_type": "EV",
+      "title": "RTE-003 Reference Screenshot Mobile 390x844 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-003",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-003/mobile-390.png",
+        "artifact_sha256": "0f0e06c36176c5e34a20f94f5060b252dc521876df7b1991e735dcf81b3934e4",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:15:00Z"
+      }
+    },
+    {
+      "id": "EV-016",
+      "entity_type": "EV",
+      "title": "RTE-003 Reference Accessibility Audit Report (axe-core)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:15:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "A11Y_AXE_REPORT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/a11y/RTE-003-reference-axe.json",
+        "artifact_sha256": "0106414b834920c2a023a35979968c9d43ca0e47e6823459d960bf88e3b97829",
+        "tool_name": "axe-core",
+        "tool_version": "4.14.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:15:00Z"
+      }
+    },
+    {
+      "id": "STATE-007",
+      "entity_type": "STATE",
+      "title": "Settings View - Main Menu & Sections Overview",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "STATE-008",
+      "entity_type": "STATE",
+      "title": "Add/Edit Account Modal Open State (FRM-002)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "ELM-011",
+      "entity_type": "ELM",
+      "title": "Accounts and Budget Navigation Row (spush)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-012",
+      "entity_type": "ELM",
+      "title": "Categories and Goals Navigation Row (spush)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-013",
+      "entity_type": "ELM",
+      "title": "Add Account Action Button (acc-add)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-014",
+      "entity_type": "ELM",
+      "title": "Account Name Input Field (ae-name)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "INT-011",
+      "entity_type": "INT",
+      "title": "Click Accounts and Budget Row to View Accounts List",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "INT-012",
+      "entity_type": "INT",
+      "title": "Click Add Account Button to Open FRM-002 Modal Dialog",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "INT-013",
+      "entity_type": "INT",
+      "title": "Select Account Type Chip in FRM-002 Form",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "INT-014",
+      "entity_type": "INT",
+      "title": "Enter Account Name in ae-name Input Field in FRM-002",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "INT-015",
+      "entity_type": "INT",
+      "title": "Click Categories and Goals Row to View Categories Management",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "EV-017",
+      "entity_type": "EV",
+      "title": "RTE-004 Reference Screenshot Desktop 1440x900 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-004/desktop-1440.png",
+        "artifact_sha256": "bf485b38e068dda199c727065afe0332d486c4be061a597ce4b017d0ecbdabe7",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:30:00Z"
+      }
+    },
+    {
+      "id": "EV-018",
+      "entity_type": "EV",
+      "title": "RTE-004 Reference Screenshot Tablet 768x1024 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-002",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-004/tablet-768.png",
+        "artifact_sha256": "8c95d6249e28864d5aeba97a6198882ca1bb599ae7f23bc6e2984d913134ac1b",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:30:00Z"
+      }
+    },
+    {
+      "id": "EV-019",
+      "entity_type": "EV",
+      "title": "RTE-004 Reference Screenshot Mobile 390x844 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-003",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-004/mobile-390.png",
+        "artifact_sha256": "0e10a3578351d23af4ed7c075ee4736119bd8d2ae500fdcf5b65d9b9ae110441",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:30:00Z"
+      }
+    },
+    {
+      "id": "EV-020",
+      "entity_type": "EV",
+      "title": "RTE-004 Reference Screenshot Modal Dialog Add Account (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-004/modal-add-account.png",
+        "artifact_sha256": "d3222f8db4beea6c4dd3463c1cf08256919169feccb5b0dace6cf3b0451435dc",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:30:00Z"
+      }
+    },
+    {
+      "id": "EV-021",
+      "entity_type": "EV",
+      "title": "RTE-004 Reference Accessibility Audit Report (axe-core)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:30:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "A11Y_AXE_REPORT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/a11y/RTE-004-reference-axe.json",
+        "artifact_sha256": "9a8832dafd96da151465e5d24473d788ac9602ced60834d50b8f8095b3a97eff",
+        "tool_name": "axe-core",
+        "tool_version": "4.14.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:30:00Z"
+      }
+    },
+    {
+      "id": "BR-004",
+      "entity_type": "BR",
+      "title": "First-Time Initialization, Default Currency and Calendar Locale Binding",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "BR-005",
+      "entity_type": "BR",
+      "title": "PIN Security Verification, Hash Comparison and Anti-Brute-Force Rate Limiting",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-006"
+    },
+    {
+      "id": "STATE-009",
+      "entity_type": "STATE",
+      "title": "First-Time User Onboarding Dialog Overlay (Language / Currency / Calendar)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "STATE-010",
+      "entity_type": "STATE",
+      "title": "8-Step Interactive Onboarding Tour Dialog Active",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "STATE-011",
+      "entity_type": "STATE",
+      "title": "PIN Entry Lock Screen (Numeric Keypad & Biometric Trigger)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-006"
+    },
+    {
+      "id": "ELM-016",
+      "entity_type": "ELM",
+      "title": "Onboarding Start Action Button (ob-start)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-005",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-017",
+      "entity_type": "ELM",
+      "title": "Onboarding Tour Next Step Button (tour-next)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-005",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-018",
+      "entity_type": "ELM",
+      "title": "Security Numeric Keypad Digit Button (pin-key)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-006",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "ELM-019",
+      "entity_type": "ELM",
+      "title": "Security Keypad Backspace Button (pin-del)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-006",
+      "element_kind": "INTERACTIVE"
+    },
+    {
+      "id": "INT-016",
+      "entity_type": "INT",
+      "title": "Click Start Button in Onboarding Overlay to Initialize App",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "INT-017",
+      "entity_type": "INT",
+      "title": "Click Next Step in 8-Step Interactive Onboarding Tour",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "INT-018",
+      "entity_type": "INT",
+      "title": "Tap Numeric Digit on Security PIN Keypad",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-006"
+    },
+    {
+      "id": "INT-019",
+      "entity_type": "INT",
+      "title": "Tap Backspace Button on Security Keypad to Clear Last Digit",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "host_route_id": "RTE-006"
+    },
+    {
+      "id": "EV-022",
+      "entity_type": "EV",
+      "title": "RTE-005 Reference Screenshot Desktop 1440x900 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-005/desktop-1440.png",
+        "artifact_sha256": "4d3b88a07f517e21c99c36428ca44ded878d6ccbab1d862f753d3872b1a98ffa",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "EV-023",
+      "entity_type": "EV",
+      "title": "RTE-005 Reference Screenshot Tablet 768x1024 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-002",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-005/tablet-768.png",
+        "artifact_sha256": "17d01fdbba728b1126737a751fc8b6cfd43e7f0d696319d7cd0282b3131efd34",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "EV-024",
+      "entity_type": "EV",
+      "title": "RTE-005 Reference Screenshot Mobile 390x844 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-003",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-005/mobile-390.png",
+        "artifact_sha256": "651b13c91d0e9c88a745f9767f8dd58b22d5d7496c5098dc67461bacbc456625",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "EV-025",
+      "entity_type": "EV",
+      "title": "RTE-005 Reference Accessibility Audit Report (axe-core)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "A11Y_AXE_REPORT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/a11y/RTE-005-reference-axe.json",
+        "artifact_sha256": "620f4a81e90340da0b4f3d31e78ded9ccca30411e99c5403ef691bd5e387f245",
+        "tool_name": "axe-core",
+        "tool_version": "4.14.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "EV-026",
+      "entity_type": "EV",
+      "title": "RTE-006 Reference Screenshot Desktop 1440x900 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-006/desktop-1440.png",
+        "artifact_sha256": "e914f100125e99717fa12d3027374101aebf9964001da5a9e259cf1096633eaa",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "EV-027",
+      "entity_type": "EV",
+      "title": "RTE-006 Reference Screenshot Tablet 768x1024 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-002",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-006/tablet-768.png",
+        "artifact_sha256": "dbd196391f9f90d461c9f6cc75afa745014bddf271693cc1c88c21bf5461874c",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "EV-028",
+      "entity_type": "EV",
+      "title": "RTE-006 Reference Screenshot Mobile 390x844 (fa-IR)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "SCREENSHOT",
+        "environment_id": "ENV-003",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/screenshots/reference/RTE-006/mobile-390.png",
+        "artifact_sha256": "b35c1adeb06df85371932362744e6d7c0f11f3b3c9457b71f3aaa5c201ce152f",
+        "tool_name": "playwright",
+        "tool_version": "1.52.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "EV-029",
+      "entity_type": "EV",
+      "title": "RTE-006 Reference Accessibility Audit Report (axe-core)",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-2",
+      "registered_at": "2026-11-23T16:35:00Z",
+      "evidence_metadata": {
+        "target_id": "SITE-001",
+        "target_side": "reference",
+        "source_type": "RUNTIME",
+        "evidence_kind": "A11Y_AXE_REPORT",
+        "environment_id": "ENV-001",
+        "provenance": "OBSERVED",
+        "pointer_or_path": "web-re-output/evidence/a11y/RTE-006-reference-axe.json",
+        "artifact_sha256": "460ba6f2ad2ad250ff275d8bdf93e66d52dedfbb6a51d9199d77fb74d677367a",
+        "tool_name": "axe-core",
+        "tool_version": "4.14.0",
+        "redaction_status": "CLEAN",
+        "captured_at": "2026-11-23T16:35:00Z"
+      }
+    },
+    {
+      "id": "AC-001",
+      "entity_type": "AC",
+      "title": "Render Financial Overview Card with balance, income, expense & accounts carousel",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "AC-002",
+      "entity_type": "AC",
+      "title": "Quick New Transaction Modal validates positive integer amounts and updates stores",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "AC-003",
+      "entity_type": "AC",
+      "title": "Recent transactions list renders latest 5 items with category icons and timestamps",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "AC-004",
+      "entity_type": "AC",
+      "title": "Transactions ledger displays items grouped by date with 5-filter control bar",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "AC-005",
+      "entity_type": "AC",
+      "title": "Solar calendar grid renders Jalali month dates starting Saturday in fa-IR",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "AC-006",
+      "entity_type": "AC",
+      "title": "Date selection in calendar filters ledger to active date with zero latency",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "AC-007",
+      "entity_type": "AC",
+      "title": "Cashflow trends chart renders monthly income vs expenses for 6 or 12 months",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "AC-008",
+      "entity_type": "AC",
+      "title": "Category breakdown renders donut chart and percentage table with integer Toman",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "AC-009",
+      "entity_type": "AC",
+      "title": "Date range selector toggles 1M, 3M, 6M, 1Y with instantaneous re-aggregation",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "AC-010",
+      "entity_type": "AC",
+      "title": "Accessible table toggle renders screen-reader friendly data table for trends",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "AC-011",
+      "entity_type": "AC",
+      "title": "Settings workspace displays localized categories and summary badges in fa/en",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "AC-012",
+      "entity_type": "AC",
+      "title": "Add Account modal persists new account in IndexedDB accounts store",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "AC-013",
+      "entity_type": "AC",
+      "title": "Export data produces valid unencrypted JSON and AES-GCM encrypted .rkz backup",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-004"
+    },
+    {
+      "id": "AC-014",
+      "entity_type": "AC",
+      "title": "First-time user onboarding modal appears when uninitialized and blocks background",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "AC-015",
+      "entity_type": "AC",
+      "title": "Selecting Persian locale configures default currency to Toman and Jalali calendar",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "AC-016",
+      "entity_type": "AC",
+      "title": "Entering correct 4-digit PIN dismisses lock screen and reveals financial data",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-006"
+    },
+    {
+      "id": "AC-017",
+      "entity_type": "AC",
+      "title": "Entering incorrect PIN triggers visual error shake and decrements remaining attempts",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "host_route_id": "RTE-006"
+    },
+    {
+      "id": "STORY-001",
+      "entity_type": "STORY",
+      "title": "Core Foundation, IndexedDB Architecture & Onboarding Tour",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "external_story_key": "BMAD-STORY-001",
+      "host_route_id": "RTE-005"
+    },
+    {
+      "id": "STORY-002",
+      "entity_type": "STORY",
+      "title": "Local PIN & Biometric Security Screen",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "external_story_key": "BMAD-STORY-002",
+      "host_route_id": "RTE-006"
+    },
+    {
+      "id": "STORY-003",
+      "entity_type": "STORY",
+      "title": "Financial Dashboard & Fast Transaction Modal",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "external_story_key": "BMAD-STORY-003",
+      "host_route_id": "RTE-001"
+    },
+    {
+      "id": "STORY-004",
+      "entity_type": "STORY",
+      "title": "Transaction Journal & Solar Calendar Grid",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "external_story_key": "BMAD-STORY-004",
+      "host_route_id": "RTE-002"
+    },
+    {
+      "id": "STORY-005",
+      "entity_type": "STORY",
+      "title": "Financial Analytics, Cashflow Trends & Reports",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "external_story_key": "BMAD-STORY-005",
+      "host_route_id": "RTE-003"
+    },
+    {
+      "id": "STORY-006",
+      "entity_type": "STORY",
+      "title": "Settings, Account Management & Encrypted Backup Center",
+      "status": "ACTIVE",
+      "registered_in_phase": "WRE-3",
+      "registered_at": "2026-11-23T16:55:00Z",
+      "external_story_key": "BMAD-STORY-006",
+      "host_route_id": "RTE-004"
+    }
+  ]
+}

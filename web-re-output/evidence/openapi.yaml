@@ -1,0 +1,287 @@
+openapi: 3.0.3
+info:
+  title: RizKharj Local-First Client Storage & Virtual API Specification
+  description: >
+    Evidence-backed OpenAPI contract documenting the client-side IndexedDB stores
+    and offline mock storage endpoints observed during Web Reverse Engineering (WRE-1 to WRE-3).
+    Zero remote network roundtrips exist; all mutations persist into client IndexedDB ('rizkharj', version 7).
+  version: 2.2.0
+servers:
+  - url: http://localhost:5173/api
+    description: Local Client Storage Adapter & Offline Test Service
+
+paths:
+  /transactions:
+    get:
+      summary: Retrieve all transactions
+      description: Returns list of user transactions sorted descending by date.
+      responses:
+        '200':
+          description: List of transactions.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TransactionItem'
+    post:
+      summary: Create new transaction
+      description: Validates and persists new expense, income, transfer, or debt transaction.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTransactionRequest'
+      responses:
+        '201':
+          description: Transaction created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionItem'
+        '400':
+          description: Validation failure (e.g. negative amount, missing account).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /accounts:
+    get:
+      summary: Retrieve all financial accounts
+      responses:
+        '200':
+          description: List of active accounts.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AccountItem'
+    post:
+      summary: Create new financial account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewAccountRequest'
+      responses:
+        '201':
+          description: Account created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountItem'
+
+  /categories:
+    get:
+      summary: Retrieve categories
+      responses:
+        '200':
+          description: List of categorized expense and income buckets.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryItem'
+
+  /backup/export:
+    get:
+      summary: Export complete local IndexedDB state
+      parameters:
+        - name: encrypted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: JSON export or encrypted .rkz payload.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupPayload'
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+
+components:
+  schemas:
+    TransactionItem:
+      type: object
+      required:
+        - id
+        - type
+        - amount
+        - date
+        - accId
+      properties:
+        id:
+          type: string
+          example: "tx_1700000000_abc"
+        type:
+          type: string
+          enum: [expense, income, transfer, debt]
+          example: "expense"
+        amount:
+          type: integer
+          description: Integer Toman amount (BR-001 zero tolerance).
+          minimum: 1
+          example: 450000
+        date:
+          type: string
+          format: date
+          example: "2026-11-23"
+        note:
+          type: string
+          example: "خرید سوپرمارکت"
+        accId:
+          type: string
+          example: "acc_bank_pasargad"
+        catId:
+          type: string
+          example: "groceries"
+
+    NewTransactionRequest:
+      type: object
+      required:
+        - type
+        - amount
+        - date
+        - accId
+      properties:
+        type:
+          type: string
+          enum: [expense, income, transfer, debt]
+        amount:
+          type: integer
+          minimum: 1
+        date:
+          type: string
+          format: date
+        note:
+          type: string
+        accId:
+          type: string
+        catId:
+          type: string
+
+    AccountItem:
+      type: object
+      required:
+        - id
+        - name
+        - type
+        - initial
+        - currency
+      properties:
+        id:
+          type: string
+          example: "acc_1"
+        name:
+          type: string
+          example: "بانک سامان"
+        type:
+          type: string
+          enum: [bank, cash, card, savings, invest]
+          example: "bank"
+        initial:
+          type: integer
+          example: 10000000
+        currency:
+          type: string
+          example: "TOMAN"
+        color:
+          type: string
+          example: "#0ea5e9"
+
+    NewAccountRequest:
+      type: object
+      required:
+        - name
+        - type
+        - initial
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [bank, cash, card, savings, invest]
+        initial:
+          type: integer
+          default: 0
+        currency:
+          type: string
+          default: "TOMAN"
+
+    CategoryItem:
+      type: object
+      required:
+        - id
+        - icon
+        - color
+      properties:
+        id:
+          type: string
+          example: "groceries"
+        name:
+          type: string
+          example: "خواروبار و سوپرمارکت"
+        type:
+          type: string
+          enum: [expense, income]
+          example: "expense"
+        icon:
+          type: string
+          example: "shopping-cart"
+        color:
+          type: string
+          example: "#10b981"
+
+    BackupPayload:
+      type: object
+      required:
+        - meta
+        - transactions
+        - accounts
+        - categories
+      properties:
+        meta:
+          type: object
+          properties:
+            v:
+              type: integer
+              example: 7
+            exported_at:
+              type: integer
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionItem'
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountItem'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryItem'
+
+    ErrorResponse:
+      type: object
+      required:
+        - error_code
+        - message
+      properties:
+        error_code:
+          type: string
+          example: "INVALID_AMOUNT"
+        message:
+          type: string
+          example: "مبلغ باید یک عدد صحیح مثبت باشد"
+

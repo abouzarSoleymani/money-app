@@ -22,34 +22,110 @@
 
 ---
 
-## ✨ بخش ۲: اسپلش اسکرین خیره‌کننده موبایل (Mobile Splash Screen & Motion)
+## ✨ بخش ۲: اسپلش اسکرین خیره‌کننده موبایل (Mobile Splash Screen & Motion: Coin in a Swaying Bubble)
 
 ### ۱. کانسپت بصری اسپلش اسکرین (Visual Concept & Layout)
-* **پس‌زمینه (Background):** مش گرادیان عمیق مشکی-سرمه‌ای ابسیدین (`#0A1118` تا `#0F1720`) همراه با هاله نوری ارگانیک محیطی (Radial Ambient Glow) به رنگ سبز زمردی فین‌تک (`rgba(63, 188, 153, 0.14)`) در مرکز صفحه نمایش گوشی.
-* **نشان و لوگوی مرکزی (Brand Emblem):**
-  * مونوگرام هندسی مدرن نماد «حساب کتاب» (ترکیب هنری حروف H و K یا ترازوی هندسی انتزاعی) با گرادیان سبز نعنایی متالیک به زمردی درخشان (`#3FBC99` به `#157F65`).
-  * قاب شیشه‌ای مات ملایم کپسولی (Frosted Glass Container با `backdrop-filter: blur(20px)`) با حاشیه نورانی ۱ پیکسلی دور لوگو (`border: 1px solid rgba(255, 255, 255, 0.1)`).
-* **تایپوگرافی برند (Typography):**
-  * عنوان بزرگ و مقتدر **«حساب کتاب»** به فارسی با فونت وزیرمتن ضخیم (Vazirmatn Bold).
-  * در زیر آن، عنوان لاتین با تایپوگرافی مدرن ژئومتریک: `HesabKetab`.
-  * اسلوگان رسمی برند در زیر لوگو با فونت ملایم:
-    > **«حساب کتاب، دقیق و بی‌دردسر»**
+* **پس‌زمینه (Background):**
+  * **تم تاریک (Dark Mode):** پس‌زمینه ابسیدین فوق‌العاده مینیمال و لوکس (`#0A1118` تا `#0F1720`) همراه با یک هاله نوری ارگانیک بسیار ملایم در مرکز (Radial Ambient Glow) با ته‌رنگ طلایی و سبز فین‌تک (`rgba(224, 185, 74, 0.08)` و `rgba(63, 188, 153, 0.06)`).
+  * **تم روشن (Light Mode):** بوم بسیار تمیز، ملایم و لوکس بژ-سفید ابریشمی (`#F8FAFC` تا `#EDF2F7`) با هاله ملایم عاجی-طلایی.
+* **المان مرکزی - سکه طلایی در حباب شیشه‌ای معلق (Coin Inside a Translucent Glass Bubble):**
+  * **حباب کریستالی ترنسپرنت (Glassmorphism Bubble Orb):**
+    * حباب کروی شیشه‌ای براق با قطری در حدود ۱۴۰ پیکسل.
+    * حاشیه باریک نورانی رنگین‌کمانی و بازتاب نور اسپکولار هلالی (Curved Specular Glare Arc) در بالا-چپ حباب که عمق سه‌بعدی شیشه را تداعی می‌کند.
+    * بازتاب نرم لبه‌ای (Fresnel Rim Highlight) و شکست نور ملایم کریستالی.
+  * **سکه طلایی سه‌بعدی لوکس (3D Embossed Golden Bullion Coin):**
+    * مستقر دقیقاً در مرکز ثقل داخل حباب شناور با ابعاد حدود ۷۴ پیکسل.
+    * لبه‌های دندانه‌دار و شیاردار متالیک با رینگ برجسته، گرادیان طلای ۲۴ عیار براق (`#FFE082` -> `#FFB300` -> `#B78103`).
+    * نقش برجسته نماد مدرن فین‌تک و حرف اختصاری در مرکز سکه با خطوط شاین براق ۴۵ درجه.
+* **حرکت و انیمیشن شناوری (Harmonic Swaying Motion):**
+  * حباب حاوی سکه به صورت یک پاندول ملایم و شناور مایع، با یک حرکت هارمونیک فوق‌العاده نرم و سینوسی (Sine Wave) به آرامی به سمت **چپ و راست (Left to Right Swaying)** تاب می‌خورد (`translate(-22px to +22px)`).
+  * همراه با چرخش زاویه‌ای بسیار ظریف (Tilt Rotation) حدود ±۴.۵ درجه همگام با جهت تاب خوردن، و حرکت عمودی شناوری نامحسوس (Floating Bobbing) که حس غوطه‌وری بی‌وزن در فضا را القا می‌کند.
+* **تایپوگرافی برند (Brand Typography):**
+  * عنوان بزرگ و مقتدر **«حساب کتاب»** به فارسی با فونت مدرن و ضخیم، با کنتراست عالی.
+  * زیرعنوان دقیق: **«مدیریت هوشمند، دقیق و امن امور مالی»**.
 * **بخش فوتر امنیتی و شاخص لودینگ (Security Badge & Loader):**
-  * در پایین صفحه بالای نوار هوم گوشی (Home Indicator)، نمایش یک نشان ظریف کپسولی شیشه‌ای با متن:
-    `🔒 ۱۰۰٪ آفلاین و ذخیره فقط روی حافظه گوشی`
-  * یک خط باریک لودینگ نئونی شیمر (Shimmer Progress Line) با حرکت سیال نور سبز که نشان‌دهنده آماده شدن سریع پایگاه داده محلی است.
+  * در پایین صفحه بالای نوار هوم گوشی (Home Indicator)، نمایش نشان کپسولی شیشه‌ای ظریف با متن:
+    `🔒 ۱۰۰٪ آفلاین و امن • بدون نیاز به سرور`
+  * خط باریک پیشرفت لودینگ نئونی با حرکت آرام شیمر (Shimmer Progress Line).
 
-### ۲. جدول زمانی موشن و انیمیشن اسپلش (Motion Choreography)
+### ۲. پرامپت اختصاصی نسخه دارک مود در Google Stitch (Dark Mode Master Prompt):
 ```text
-[0.0s - 0.4s]: پس‌زمینه لود شده و هاله سبز با ملایمت در مرکز منبسط می‌شود (Fade-in & Scale 0.8 -> 1.0).
-[0.3s - 0.8s]: مونوگرام «حساب کتاب» با انیمیشن فنری ملایم (Spring Ease-Out) وارد مرکز صفحه شده و پالس درخشش نوری می‌زند.
-[0.6s - 1.0s]: عناوین «حساب کتاب» و «HesabKetab» به همراه اسلوگان به صورت پلکانی با شفافیت ظاهر می‌شوند.
-[1.2s - 1.5s]: محو شدن نرم اسپلش (Cross-Dissolve Fade) و انتقال سریع به صفحه قفل بیومتریک/پین (در صورت فعال بودن) یا داشبورد اصلی.
+Title: HesabKetab Splash Screen - Coin in Swaying Bubble (Dark Mode)
+Screen Dimensions: 390x844 (Native Mobile iPhone 16 Pro / Pixel 9 form factor, vertical, thumb-zone ergonomics, no desktop bezels)
+Background: Deep cosmic obsidian gradient (#070B12 to #0F1725 to #090E18) with a soft radial ambient warmth in the center (#E0B94A at 12% opacity, #3FBC99 at 8% opacity). Tiny drifting ambient light flecks floating subtly upward in the background.
+
+Hero Central Visual:
+- Weightless crystal glass orb bubble (diameter: 144px) floating dead-center.
+- Photorealistic glassmorphism: subtle chromatic rainbow aberration on the rim, brilliant white curved specular glare arc (opacity 0.95) on the top-left, and delicate rim bounce reflection on the bottom-right.
+- Under the bubble, a responsive soft glass shadow (#000000 at 40% blur 24px) that moves smoothly with the swaying physics.
+- Suspended inside the bubble, a minted 24K gold bullion coin (diameter: 74px) with reeded milled edges (36 micro-notches), rich metallic gold gradient (#FFF7D6 to #FFD54F to #FFB300 to #8F5300), and an embossed Persian monogram "ح‌ک" with deep 3D bevels and drop shadows.
+
+Motion & Animation Physics:
+- Continuous, buttery-smooth 60fps harmonic swaying: The glass bubble sways horizontally left-to-right (translateX: -22px to +22px, rotation: -4.5deg to +4.5deg, cycle: 2.8s ease-in-out infinite).
+- Liquid secondary inertia: The golden coin inside lags slightly behind the bubble's sway with a 0.15s phase shift, simulating authentic suspension in a fluid or zero-G field.
+- Dynamic specular light sweep across the golden coin face that shifts reactively as the coin tilts.
+
+Branding & Typography (Below the Orb):
+- Title: "حساب کتاب" in heavy, high-contrast typography (#FFFFFF with subtle deep drop shadow).
+- Subtitle: "مدیریت هوشمند، دقیق و امن امور مالی" in elegant muted slate (#94A3B8).
+
+Footer Elements:
+- Frosted glass security capsule badge: "🔒 ۱۰۰٪ آفلاین و محرمانه • معماری بدون سرور" with an emerald glowing dot (#3FBC99).
+- Minimalist circular loading indicator in mint emerald.
 ```
 
-### ۳. پرامپت مستقل تولید گرافیک و موکاپ اسپلش در هوش مصنوعی (AI Image Prompt):
+### ۳. پرامپت اختصاصی نسخه لایت مود در Google Stitch (Light Mode Master Prompt):
 ```text
-"Ultra-luxurious mobile app splash screen interface for a modern personal finance fintech app named 'حساب کتاب' (HesabKetab). High-end dark mode mobile UI, deep obsidian navy background (#0F1720) with a subtle radial emerald-mint ambient glow. In the center, an elegant modern geometric fintech monogram emblem in glowing satin mint green (#3FBC99) with frosted glassmorphism accents. Below the emblem, bold clean typography reading 'حساب کتاب' and Latin subtitle 'HesabKetab' with tagline 'دقیق و بی‌دردسر'. At the bottom, a delicate frosted pill badge displaying a subtle lock icon with Persian micro-text and a minimal glowing accent progress line. 8k resolution, minimalist luxury aesthetic, Apple HIG mobile design, high-end Dribbble showcase style, vertical smartphone screen, no desktop bezel."
+Title: HesabKetab Splash Screen - Coin in Swaying Bubble (Light Mode)
+Screen Dimensions: 390x844 (Native Mobile iPhone 16 Pro / Pixel 9 form factor, vertical, thumb-zone ergonomics, no desktop bezels)
+Background: Pristine pearlescent silk porcelain canvas (#FAFBFD to #F1F5F9 to #E8EEF5) with a serene champagne-gold radial ambient glow in the center (#F59E0B at 14% opacity, #0D9488 at 7% opacity).
+
+Hero Central Visual:
+- Luminous crystal glass bubble orb (diameter: 144px) with ultra-clean transparency.
+- Crystal refraction styling: high-contrast curved white specular highlight arc on the top-left, thin pearlescent border (#FFFFFF at 80% opacity), soft teal/gold inner caustics, and a warm frosted glass shadow beneath with caustic light patterns.
+- Floating in the center of the bubble, a brilliant minted 24K gold bullion medallion (diameter: 74px) with crisp metallic milled ridges, polished gold bevels (#FFF9C4 to #FFB300 to #C67C00), and an embossed Persian monogram "ح‌ک" with rich 3D shading.
+
+Motion & Animation Physics:
+- Continuous, silky 60fps harmonic swaying: The bubble glides smoothly left to right (translateX: -22px to +22px, rotation: -4.5deg to +4.5deg, cycle: 2.8s ease-in-out infinite).
+- Organic secondary inertia: The gold coin floats with subtle fluid inertia, lagging slightly behind the bubble for ultra-realistic physical suspension.
+- Dynamic light reflection that glides across the polished coin as it tilts.
+
+Branding & Typography (Below the Orb):
+- Title: "حساب کتاب" in deep, authoritative luxury navy (#0F172A, font-weight: 900).
+- Subtitle: "مدیریت هوشمند، دقیق و امن امور مالی" in refined slate (#475569).
+
+Footer Elements:
+- White frosted glass capsule pill with subtle light border (#E2E8F0) and soft shadow: "🔒 ۱۰۰٪ آفلاین و محرمانه • معماری بدون سرور" with an emerald status dot.
+- Minimalist circular loading spinner in deep teal emerald (#0D9488).
+```
+
+### ۴. کدهای انیمیشن و موشن CSS برای پیش‌نمایش در Stitch:
+```css
+@keyframes bubbleSway {
+  0%, 100% { transform: translate(-22px, 0px) rotate(-4.5deg); }
+  50% { transform: translate(22px, -6px) rotate(4.5deg); }
+}
+
+@keyframes coinInertia {
+  0%, 100% { transform: translate(-17px, -2px) rotate(-5.5deg); }
+  50% { transform: translate(17px, -4px) rotate(5.5deg); }
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1.0; }
+}
+
+.bubble-hero {
+  animation: bubbleSway 2.8s ease-in-out infinite alternate;
+}
+.coin-inside {
+  animation: coinInertia 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  animation-delay: -0.2s; /* ایجاد حس اینرسی مایع */
+}
+.ambient-aura {
+  animation: auraPulse 3.5s ease-in-out infinite;
+}
 ```
 
 ---
@@ -80,25 +156,30 @@
   --danger: #FF5252;              /* عملیات حذف و خطاهای حیاتی (قرمز) */
 }
 
-/* تم روشن متناظر موبایل (Sleek Modern Light) */
+/* تم روشن متناظر موبایل (Sleek Modern Light - High Precision Fintech) */
 :root[data-theme="light"] {
-  --bg-primary: #F3F5F8;
-  --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #EBEFF4;
-  --bg-surface-border: #E2E7ED;
+  --bg-primary: #F4F6F9;          /* بوم اصلی اپلیکیشن روشن، مینیمال و پاکیزه */
+  --bg-surface: #FFFFFF;          /* کارت‌های سفید مات با سایه نرم و بدون براقیت زننده */
+  --bg-surface-elevated: #EDF2F7; /* فیلدهای ورودی لمسی، کپسول‌ها و باکس‌های ثانویه */
+  --bg-surface-border: #E2E8F0;   /* خطوط مرزی بسیار ظریف ۱ پیکسلی دور کارت‌ها */
   
-  --ink-primary: #1B2635;
-  --ink-secondary: #5C6875;
-  --ink-tertiary: #7E8995;
+  --ink-primary: #0F172A;         /* عناوین، ارقام درشت، مبالغ کلیدی و بولد */
+  --ink-secondary: #475569;       /* زیرعنوان‌ها، دسته‌بندی‌ها و لیبل‌های اطلاعاتی */
+  --ink-tertiary: #94A3B8;        /* پلیس‌هولدرها، زمان‌ها و متون کم‌اهمیت */
   
-  --accent-primary: #157F65;
-  --accent-soft: #DDF2EA;
-  --accent-ink: #FFFFFF;
+  --accent-primary: #0D9488;      /* سبز زمردی تیره عمیق با کنتراست بالای WCAG AAA */
+  --accent-soft: #CCFBF1;         /* پس‌زمینه چیپ‌ها و بج‌های موفقیت در تم لایت */
+  --accent-ink: #042F2E;          /* رنگ متن روی بج‌ها و دکمه‌های پررنگ */
   
-  --income: #2A9D82;
-  --expense: #F0603B;
-  --warning: #8F6207;
-  --danger: #D32F2F;
+  --income: #0D9488;              /* سبز درآمد در تم روشن (خوانا و پررنگ) */
+  --expense: #E11D48;             /* قرمز مرجانی هزینه و خروجی‌ها */
+  --warning: #D97706;             /* زرد-نارنجی هشدارها و سررسیدها */
+  --danger: #DC2626;              /* رنگ حذف، خطا و هشدارهای امنیتی */
+  
+  /* سایه‌ها و عمق در تم روشن */
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --shadow-float: 0 12px 32px -4px rgba(13, 148, 136, 0.25);
+  --shadow-sheet: 0 -10px 40px rgba(15, 23, 42, 0.08);
 }
 ```
 
@@ -187,6 +268,7 @@ export interface TransactionItem {
   tags?: string[];
   shared?: boolean;                 // آیا هزینه اشتراکی خانواده است؟
   by?: string;                      // کدام عضو خانواده پرداخت کرده؟
+  bookId?: string;                  // شناسه دفتر مالی فعال (جهت تفکیک کامل دفاتر)
 }
 
 // مدل حساب مالی
@@ -199,6 +281,7 @@ export interface AccountItem {
   noTotal?: boolean;                // آیا از جمع موجودی کل استثنا شود؟
   color: number;                    // اندیس رنگ ۰ تا ۸
   icon?: string;
+  bookId?: string;                  // شناسه دفتر مالی (برای اختصاص حساب به دفتر خاص)
 }
 
 // مدل دسته‌بندی
@@ -220,6 +303,7 @@ export interface PersonItem {
   name: string;
   initial: number;                  // مانده اولیه (مثبت: طلبکارید، منفی: بدهکارید)
   initialCur?: string;
+  bookId?: string;
 }
 
 // مدل دارایی‌های باارزش
@@ -232,6 +316,7 @@ export interface AssetItem {
   price: number;                    // ارزش هر واحد
   cur: string;                      // واحد پول ارزش‌گذاری (مثال: IRT)
   color: number;
+  bookId?: string;
 }
 
 // مدل هدف پس‌انداز
@@ -243,19 +328,25 @@ export interface SavingsGoal {
   deadline?: string;                // تاریخ سررسید YYYY-MM-DD
   icon: string;
   color: number;
+  bookId?: string;
 }
 
-// مدل وام و تسهیلات
+// مدل وام و تسهیلات (Full Loan Lifecycle)
 export interface LoanItem {
   id: string;                       // 'ln_' + uuid
   name: string;                     // مثال: 'وام مسکن'
+  lenderName?: string;              // نام بانک یا صندوق قرض‌الحسنه
   principal: number;                // اصل مبلغ وام (P)
   payment: number;                  // مبلغ هر قسط ماهانه (A)
   months: number;                   // تعداد کل اقساط (n)
   paid: number;                     // اقساط پرداخت‌شده تاکنون
-  next: string;                     // تاریخ سررسید قسط بعدی
-  accId?: string;                   // حسابی که قسط از آن پرداخت می‌شود
+  startDate: string;                // تاریخ شمسی یا میلادی شروع دریافت وام
+  endDate: string;                  // تاریخ شمسی پایان و تسویه کامل اقساط
+  dueDay: number;                   // روز سررسید در هر ماه (مثال: ۵ ام هر ماه)
+  next: string;                     // تاریخ سررسید دقیق قسط بعدی
+  accId?: string;                   // حسابی که قسط از آن کسر و پرداخت می‌شود
   makeRule: boolean;                // تبدیل به قانون تکراری خودکار
+  bookId?: string;                  // دفتر مالی مربوطه
 }
 
 // مدل قوانین تکرار و قبوض
@@ -335,6 +426,38 @@ export function getJalaliMonthLength(jy: number, jm: number): number {
 
 ### ۵. نرخ برابری ثابت ریال و تومان
 * رابطه ریاضی $1 \text{ Toman (IRT)} = 10 \text{ Rials (IRR)}$ به صورت ثابت قطعی پیاده‌سازی شده و از هیچ API خارجی برای آن استعلام نمی‌شود.
+
+### ۶. موتور محاسبه جدول استهلاک اقساط وام (Amortization Schedule Engine)
+برای هر وام با اصل مبلغ $P$، تعداد کل اقساط $n$، نرخ سود ماهانه $r$ و مبلغ قسط ماهانه $A$:
+- در هر قسط $k$ (از ۱ تا $n$):
+  $$I_k = B_{k-1} \cdot r \quad (\text{سهم سود قسط})$$
+  $$P_k = A - I_k \quad (\text{سهم اصل قسط})$$
+  $$B_k = B_{k-1} - P_k \quad (\text{باقیمانده بدهی})$$
+- **محاسبه تاریخ تقویمی سررسید:**
+  محاسبه ماه و سال هر قسط متناسب با تقویم فعال (جلالی / میلادی) بر اساس ماه شروع $M_0$ و روز سررسید $D_{\text{due}}$:
+  $$M_k = (M_0 + k - 1) \pmod{12} + 1, \quad Y_k = Y_0 + \lfloor (M_0 + k - 1) / 12 \rfloor$$
+- **دسته‌بندی وضعیت قسط:**
+  - `پرداخت‌شده`: $k \le \text{paidInstallments}$
+  - `سررسید جاری`: $k = \text{paidInstallments} + 1$
+  - `اقساط آتی`: $k > \text{paidInstallments} + 1$
+- **کارت‌های شاخص کلیدی مالی (KPI Header):**
+  - اصل وام: $P$
+  - کل سود پرداختی: $\sum_{k=1}^n I_k = (n \times A) - P$
+  - مجموع کل بازپرداخت: $n \times A$
+
+### ۷. موتور پشتیبان‌گیری ابری گوگل درایو (Google Drive Cloud Backup Engine)
+- **مقصد ذخیره‌سازی:** پوشه اختصاصی `Google Drive > HesabKetab_Backups` در حساب گوگل متصل کاربر.
+- **انتخابگر دوره همگام‌سازی ۴ حالته:** تب‌های کپسولی افقی شامل `[ روزانه | هفتگی | ماهانه | غیرفعال ]`.
+- **اعتبارسنجی رمزنگاری و جامعیت داده:**
+  هر فایل بک‌آپ با هش SHA-256 رمزنگاری می‌شود:
+  $$\text{Checksum} = \text{SHA-256}(\text{JSON Payload})$$
+  هنگام عملیات بازیابی (Restore)، ابتدا چک‌سام دریافتی مجدداً محاسبه و در صورت تطابق ۱۰۰٪، داده‌های برنامه بازنشانی می‌شوند.
+
+### ۸. سیستم اعلان و یادآوری سررسید اقساط (Installment Due Notifications)
+- امکان فعال/غیرفعال‌سازی اختصاصی یادآور اقساط.
+- تنظیم بازه زمانی ارسال پیش از موعد: `[ همان روز | ۱ روز قبل | ۲ روز قبل | ۳ روز قبل | ۵ روز قبل | ۷ روز قبل ]`.
+- محاسبه زمان شلیک اعلان: $T_{\text{notify}} = T_{\text{due}} - (\text{leadDays} \times 86400 \text{s})$.
+
 
 ---
 
@@ -424,11 +547,22 @@ graph TD
 * دکمه تولید فایل خروجی PDF و گزارش متنی CSV جهت اشتراک‌گذاری در پیام‌رسان‌های موبایل.
 
 ### صفحه ۷: تب تنظیمات و مدیریت دفاتر (Settings)
-* کارت عمومی: زبان، ظاهر (تاریک/روشن/خودکار)، رنگ اکسنت اصلی، تقویم و واحد پول.
-* کارت ماژول‌ها: مدیریت حساب‌ها و بودجه‌ها، دسته‌بندی‌ها، افراد و بدهی‌ها، اهداف، وام‌ها و قبوض دوره‌ای.
-* کارت دفاتر مالی (Multi-Book): امکان ایجاد و سوییچ بین دفاتر مجزا (مثلاً: شخصی، کاری، مسافرت).
-* کارت امنیت: تنظیم یا تغییر پین ۴ رقمی، فعال‌سازی بیومتریک، تنظیم زمان قفل خودکار.
-* کارت پشتیبان‌گیری: خروجی فایل رمزنگاری‌شده با الگوریتم `AES-256-GCM` و مشتق‌سازی `PBKDF2` (با ۱۵۰,۰۰۰ دور تکرار).
+* **کارت عمومی و بومی‌سازی:** 
+  - انتخابگر زبان (`فارسی / English`) با تغییر جهت خودکار کل برنامه بین RTL و LTR.
+  - ظاهر و پوسته (`روشن / تاریک / پیرو سیستم`).
+  - انتخابگر نوع تقویم (`شمسی (جلالی) / میلادی`) همراه با همگام‌سازی هوشمند با زبان انتخابی.
+  - رنگ اکسنت اصلی و واحد پول پیش‌فرض (`تومان / ریال / دلار`).
+* **کارت اعلان‌ها و یادآوری اقساط وام:** سوییچ فعال‌سازی اعلان‌ها و انتخاب زمان هشدار (`همان روز، ۱، ۲، ۳، ۵، ۷ روز قبل از موعد سررسید قسط`).
+* **کارت پشتیبان‌گیری ابری گوگل درایو (Google Drive Cloud Backup):**
+  - نشانگر وضعیت با نقطه نئونی پالس‌دار `● فعال` / `غیرفعال`.
+  - کارت حساب متصل جیمیل با نمایش ایمیل در جهت LTR و دکمه تک‌کلیکه «قطع اتصال» / «اتصال به حساب گوگل».
+  - نمایش شفاف مسیر پوشه ابری: `Drive > HesabKetab_Backups`.
+  - انتخابگر کپسولی ۴ حالته دوره همگام‌سازی خودکار: `[ روزانه | هفتگی | ماهانه | غیرفعال ]`.
+  - کارت لاگ امنیتی با تاریخ آخرین همگام‌سازی، برچسب «سالم و تأییدشده» و تراشه چک‌سام کریپتوگرافی SHA-256.
+  - دکمه‌های اقدام دوگانه: «پشتیبان‌گیری اکنون» و «بازیابی از درایو» با دیالوگ تاییدیه و جایگزینی امن اطلاعات.
+* **کارت پشتیبان‌گیری محلی و آفلاین:** خروجی مستقیم فایل رمزنگاری‌شده با الگوریتم `AES-256-GCM` و مشتق‌سازی `PBKDF2` (با ۱۵۰,۰۰۰ دور تکرار) روی حافظه دستگاه و امکان بازیابی آن.
+* **کارت دفاتر مالی چندگانه (Multi-Book Management):** امکان ایجاد، ویرایش و سوییچ سریع میان دفاتر مالی مجزا (مثلاً: شخصی، کاری، فروشگاه، مسافرت) با ایزوله‌سازی ۱۰۰٪ قطعی تمام حساب‌ها، تراکنش‌ها، وام‌ها، اشخاص و اهداف در دفتر مربوطه.
+* **کارت امنیت:** تنظیم یا تغییر پین ۴ رقمی، فعال‌سازی بیومتریک، تنظیم زمان قفل خودکار.
 
 ---
 
@@ -437,7 +571,8 @@ graph TD
 1. **کلید اصلی پایگاه داده محلی:** `hesabketab.v1` (با پشتیبانی از بازیابی کلیدهای قبلی) در حافظه محلی گوشی.
 2. **کلید نسخه پشتیبان اضطراری:** `hesabketab.v1.bak` قبل از اعمال هر تغییر حساس.
 3. **پایگاه داده رسیدها:** IndexedDB با نام `hesabketab` و مخزن `receipts` (تصاویر JPEG با ابعاد حداکثر ۱۲۸۰px و کیفیت 0.7).
-4. **مشخصات فنی رمزنگاری بکاپ:**
+4. **قانون ایزوله‌سازی و اسکوپینگ دفاتر مالی (Multi-Book Scoping Rule):** کلیه موجودیت‌های داده (`Account`, `Person`, `Asset`, `Goal`, `Loan`, `Transaction`) به صورت اجباری فیلد `bookId: String` دفتر مالی فعال جاری را به ارث می‌برند. سیستم در زمان ثبت هر داده، صحت انطباق `bookId == activeBookId` را تضمین می‌کند تا هیچ داده‌ای در دفتر دیگر نمایش داده نشده یا مفقود نگردد.
+5. **مشخصات فنی رمزنگاری بکاپ:**
 ```typescript
 const CRYPTO_SPEC = {
   app: 'hesabketab',
@@ -459,9 +594,16 @@ const CRYPTO_SPEC = {
 - [ ] طراحی ۱۰۰٪ مخصوص موبایل باشد و هیچ‌گونه چیدمان یا سایدبار دسکتاپ تولید نشود.
 - [ ] نام اپلیکیشن در تمامی هدرها، اسپلش، متادیتا و فایل‌های خروجی منحصراً «حساب کتاب» (HesabKetab) باشد.
 - [ ] اسپلش اسکرین روان با هاله نئونی ملایم زمردی و ترنزیشن محو شونده پیاده‌سازی شود.
+- [ ] نوار ناوبری پایین در حالت روشن (Light Mode) دارای بردر جداکننده بالا، سایه نرم و کپسول انیمیشنی فعال باشد.
+- [ ] جدول استهلاک وام شامل تاریخ دقیق سررسید هر قسط (شمسی و میلادی)، بج‌های وضعیتی ۳گانه (پرداخت‌شده، سررسید جاری، آتی) و کارت‌های KPI مالی باشد.
+- [ ] پشتیبان‌گیری در گوگل درایو در پوشه `Google Drive > HesabKetab_Backups` با فرکانس‌های ۴گانه کپسولی و چک‌سام SHA-256 با قابلیت بازیابی امن پیاده‌سازی شود.
+- [ ] سیستم اعلان و یادآوری اقساط با انتخاب روزهای قبل از سررسید (۰، ۱، ۲، ۳، ۵، ۷ روز) فعال باشد.
+- [ ] زبان برنامه (فارسی / انگلیسی) کل اپلیکیشن را بین RTL و LTR سوئیچ کرده و تقویم به شکل هوشمند همگام گردد.
+- [ ] داده‌ها در دفاتر مالی جدید کاملاً ایزوله و پایدار ذخیره شده و هیچ حسابی مفقود نشود.
 - [ ] هیچ صفحه‌ای فاقد استیت‌های خالی (Empty States) جذاب با آیکون‌های وکتور نباشد.
 - [ ] محاسبه سود وام‌ها دقیقاً بر اساس معادله تنصیف عددی ۸۰ تکراره انجام شود.
 - [ ] در تراکنش‌های قرضی، اثر ثبت «قرض دادم» بر افزایش طلب و «پس گرفتم» بر تسویه شخص به طور خودکار اعمال گردد.
 - [ ] مبالغ عددی در سراسر اپ با اعداد فارسی و با جداکننده سه رقم سه رقم (`۳,۸۰۰,۰۰۰ تومان`) فرمت شوند.
 - [ ] فیلدهای ورودی دارای اعتبارسنجی ارقام نامعتبر یا مقادیر منفی غیرمجاز باشند.
 - [ ] اپلیکیشن بدون اینترنت ۱۰۰٪ پایدار بوده و کلیه امکانات بدون سرور خارجی کار کنند.
+

@@ -1,0 +1,56 @@
+# Project Operating Instructions & Governance (`AGENTS.md`)
+
+This repository follows the **BMad Agile AI Development Framework** combined with strict engineering standards. All AI agents, subagents, and automated workflows operating in this workspace must strictly follow these instructions.
+
+---
+
+## 1. Mandatory BMad Framework Enforcement
+
+For all non-trivial tasks (features, bug fixes, refactorings, architecture designs, code reviews):
+* **Methodology Alignment:** Always adhere to BMad workflows and personas:
+  * **Architecture & Technical Design:** Engage or align with **Winston (Architect)** (`bmad-agent-architect`, `bmad-architecture`) for technical specs and architectural decisions.
+  * **Product & Requirements:** Consult **John (PM)** (`bmad-agent-pm`, `bmad-prd`, `bmad-spec`) when requirements are incomplete or ambiguous.
+  * **Implementation:** Execute through **Amelia (Senior Dev)** (`bmad-agent-dev`, `bmad-build`), ensuring changes adhere to existing stories and specs.
+  * **Quality & Code Review:** Apply multi-perspective reviews (`bmad-code-review`, `bmad-review`) and automated test generation (`bmad-qa-generate-e2e-tests`) on completed changes.
+* **Artifact Locations:** Keep planning, architecture, and sprint documentation synchronized in `_bmad/` and `_bmad-output/`.
+
+---
+
+## 2. Mandatory Coding Rules & Standards
+
+### A. Senior Coding Patterns (`.agent/rules/senior-coding-patterns.md`)
+Always adhere to the core patterns:
+1. **Return Early (Guard Clauses):** Handle invalid paths, error cases, and precondition checks at the top of functions to eliminate deep nesting.
+2. **Business Meaning Naming:** Name variables, functions, and models after domain entities (e.g. `isBillable`, `transactionAmount`), never generic technical accidents (`data`, `temp`, `item`).
+3. **Boundaries Around External Chaos:** Use adapter/mapper layers between external payloads/APIs and internal domain models. Never leak raw external schemas into business logic.
+4. **Make Invalid States Hard/Impossible:** Use precise types, discriminated unions, and sealed classes instead of loosely-typed dictionaries or sets of optional booleans.
+5. **Immutability & Pure Functions:** Minimize mutable state; isolate side-effects to dedicated boundaries.
+
+### B. Flutter & Dart Production Rules (`.agent/rules/flutter-expert.md`)
+For any work inside [`hesab_ketab/`](./hesab_ketab):
+* **Feature-First Architecture:** Organize code by feature: `lib/src/features/<feature>/{data, domain, presentation}`.
+* **Domain Purity:** Domain entities, value objects, and business rules must be pure Dart with zero dependencies on `flutter/material.dart` or UI libraries.
+* **Modern Dart 3:** Utilize sound null safety, `sealed` class hierarchies for exhaustive state matching, records, and pattern matching.
+* **Rendering Performance:** Always mark widgets with `const` constructors whenever compile-time constants are applicable. Avoid unnecessary opacity layers and unconstrained layout recalculations.
+* **Static Analysis:** Code must produce **zero warnings** in `dart analyze`.
+
+### C. Web Frontend (React + TypeScript)
+For any work in [`src/`](./src):
+* **Strict Type Safety:** Strict TypeScript everywhere; avoid `any`. Define strong interfaces and types for props, hooks, and context.
+* **Clean Separation:** Decouple view presentation from state/network logic via custom hooks and service functions.
+
+---
+
+## 3. Mandatory Task Lifecycle
+
+Every task must progress through three phases:
+
+1. **Reconnaissance & Analysis:**
+   - Inspect existing codebase conventions, files, and BMad specs before writing code.
+   - Clarify ambiguities rather than making assumptions.
+2. **Disciplined Implementation:**
+   - Write clean, modular, and idiomatic code adhering to the rules above.
+   - Preserve existing unrelated code, comments, and structure.
+3. **Verification & Static Analysis:**
+   - Run linter/analyzer checks (`dart analyze` for Flutter, TypeScript checks/oxlint for React).
+   - Ensure tests are added or updated to prevent regressions before marking a task complete.

@@ -1,0 +1,17 @@
+{
+  "name": "projects/12694634887933147315/screens/bc49713b4cd64ff0855677c1ca3d089e",
+  "title": "مدیریت دفاتر مالی (Light Mode)",
+  "screenshot": {
+    "name": "projects/12694634887933147315/screens/bc49713b4cd64ff0855677c1ca3d089e/fileEntries/screenshot",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f3c2d4d69b9023bf1cf5c3d7dc6:download",
+    "mimeType": "image/png"
+  },
+  "htmlCode": {
+    "name": "projects/12694634887933147315/screens/bc49713b4cd64ff0855677c1ca3d089e/fileEntries/html",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/bc49713b4cd64ff0855677c1ca3d089e:download",
+    "mimeType": "text/html"
+  },
+  "width": "780",
+  "height": "3038",
+  "deviceType": "MOBILE"
+}

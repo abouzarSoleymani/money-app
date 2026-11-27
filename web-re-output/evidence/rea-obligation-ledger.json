@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.2.0",
+  "project_name": "RizKharj Web Reconstruction",
+  "exported_at": "2026-11-23T16:58:30Z",
+  "phase": "WRE-3",
+  "total_obligations": 8,
+  "obligations": [
+    {
+      "obligation_id": "OBL-001",
+      "category": "ARITHMETIC_PRECISION",
+      "title": "Integer Toman Currency Storage & Zero-Floating Loss Calculation",
+      "rule_ref": "BR-001",
+      "tolerance_rule": "rel: 0.0, abs: 0.0 (Zero Tolerance)",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [
+        "GC-0001",
+        "GC-0002"
+      ],
+      "owning_story": "STORY-003"
+    },
+    {
+      "obligation_id": "OBL-002",
+      "category": "TEMPORAL_CALENDAR",
+      "title": "Bijective Solar Jalali & Gregorian Calendar Grid with Leap Years",
+      "rule_ref": "BR-002",
+      "tolerance_rule": "Zero day drift, Saturday week start in fa-IR",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [
+        "GC-0005",
+        "GC-0006"
+      ],
+      "owning_story": "STORY-004"
+    },
+    {
+      "obligation_id": "OBL-003",
+      "category": "ANALYTICS_AGGREGATION",
+      "title": "Periodic Cashflow Trends, Burn Rate & Category Percentage Aggregation",
+      "rule_ref": "BR-003",
+      "tolerance_rule": "Sum of category percentages equals 100.0% within rounding",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [
+        "GC-0007",
+        "GC-0008"
+      ],
+      "owning_story": "STORY-005"
+    },
+    {
+      "obligation_id": "OBL-004",
+      "category": "LOCALE_INITIALIZATION",
+      "title": "First-Time Setup, Locale Binding (fa-IR / en-US) & Interactive Tour",
+      "rule_ref": "BR-004",
+      "tolerance_rule": "Immediate sync of html lang/dir and local stores",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [
+        "GC-0013",
+        "GC-0014"
+      ],
+      "owning_story": "STORY-001"
+    },
+    {
+      "obligation_id": "OBL-005",
+      "category": "SECURITY_CRYPTOGRAPHY",
+      "title": "Local 4-Digit PIN Security, SHA-256 Hash Matching & Rate Limiting",
+      "rule_ref": "BR-005",
+      "tolerance_rule": "Zero plaintext PIN storage, 5 failed attempts locks for 30s",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [
+        "GC-0015",
+        "GC-0016"
+      ],
+      "owning_story": "STORY-002"
+    },
+    {
+      "obligation_id": "OBL-006",
+      "category": "FORM_VALIDATION",
+      "title": "Fast New Transaction Modal Field Validation & Account Balance Updates",
+      "rule_ref": "FRM-001",
+      "tolerance_rule": "Required amount > 0, account selection mandatory",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [
+        "GC-0003",
+        "GC-0004"
+      ],
+      "owning_story": "STORY-003"
+    },
+    {
+      "obligation_id": "OBL-007",
+      "category": "FORM_VALIDATION",
+      "title": "Account & Category Creation Validation and Icon Palette Binding",
+      "rule_ref": "FRM-002 / FRM-003",
+      "tolerance_rule": "Unique non-empty title, initial balance >= 0",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [
+        "GC-0009",
+        "GC-0010",
+        "GC-0011",
+        "GC-0012"
+      ],
+      "owning_story": "STORY-006"
+    },
+    {
+      "obligation_id": "OBL-008",
+      "category": "DATA_PERSISTENCE",
+      "title": "IndexedDB meta.v=7 Schema and Symmetric AES-GCM Encrypted Backup",
+      "rule_ref": "DEC-002",
+      "tolerance_rule": "PBKDF2 SHA-256 (100k iter) + AES-GCM 256-bit",
+      "status": "OBLIGATION_IDENTIFIED",
+      "golden_cases": [],
+      "owning_story": "STORY-006"
+    }
+  ]
+}

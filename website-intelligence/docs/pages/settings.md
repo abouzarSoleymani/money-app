@@ -1,0 +1,39 @@
+# صفحه: تنظیمات
+
+- **شناسه روت:** `/settings`
+- **نوع چیدمان:** Responsive View (سایدبار ناوبری در دسکتاپ، تب‌بار در موبایل)
+- **عناوین مشاهده‌شده:**
+  - RizKharj
+  - RizKharj
+  - خوش آمدید
+  - تنظیمات
+- **کارت‌ها و بخش‌های اصلی:**
+  - خالی
+- **دکمه‌ها و عناصر تعاملی فعال (24):**
+  - `خانه` (data-action: `tab`)
+  - `تراکنش‌ها` (data-action: `tab`)
+  - `گزارش` (data-action: `tab`)
+  - `تنظیمات` (data-action: `tab`)
+  - `تراکنش جدید` (data-action: `new-tx`)
+  - `فارسی` (data-action: `ob-lang`)
+  - `Deutsch` (data-action: `ob-lang`)
+  - `English` (data-action: `ob-lang`)
+  - `USDدلار آمریکا$` (data-action: `ob-currency`)
+  - `شمسی` (data-action: `ob-cal`)
+  - `میلادی` (data-action: `ob-cal`)
+  - `شروع` (data-action: `ob-start`)
+  - `عمومیUSD` (data-action: `spush`)
+  - `حساب‌ها و بودجه۲ حساب` (data-action: `spush`)
+  - `دسته‌ها، افراد و اهداف۳۴ دسته` (data-action: `spush`)
+  - `تکراری‌ها و یادآوری۰ فعال` (data-action: `spush`)
+  - `امنیتخاموش` (data-action: `spush`)
+  - `داده‌ها و پشتیبانهرگز` (data-action: `spush`)
+  - `حمایت از RizKharjرایگان است؛ اگر دوست داشتید حمایت کنید` (data-action: `sup-open`)
+  - `دربارهنسخه‌ی ۱٫۲۶٫۰ (۱۲۶۰۰)` (data-action: `spush`)
+  - `خانه` (data-action: `tab`)
+  - `تراکنش‌ها` (data-action: `tab`)
+  - `گزارش` (data-action: `tab`)
+  - `تنظیمات` (data-action: `tab`)
+- **شواهد تصویری:**
+  - دسکتاپ: `artifacts/screenshots/page_settings_desktop.png`
+  - موبایل: `artifacts/screenshots/page_settings_mobile.png`

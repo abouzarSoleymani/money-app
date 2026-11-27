@@ -1,0 +1,1136 @@
+{
+  "schema_version": "2.1.0",
+  "updated_at": "2026-11-23T16:40:00Z",
+  "records": [
+    {
+      "record_id": "REC-001",
+      "interaction_id": "INT-001",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-001",
+      "host_route_id": "RTE-001",
+      "state_id": "STATE-001",
+      "element_id": "ELM-001",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "button": "left"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Dashboard is loaded and visible",
+        "FAB button is in viewport"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T14:46:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "New transaction modal dialog opens with Expense form active by default",
+      "observed_result": "Modal dialog opened displaying Expense/Income/Transfer tabs, amount input, and category grid",
+      "expected_transitions": [
+        {
+          "target_entity_id": "FRM-001",
+          "target_state_id": "STATE-002",
+          "effect_summary": "Modal dialog opens over dashboard"
+        }
+      ],
+      "observed_transitions": [
+        {
+          "target_entity_id": "FRM-001",
+          "target_state_id": "STATE-002",
+          "evidence_ref": "EV-007",
+          "effect_summary": "Modal dialog rendered and visible in DOM"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-001",
+          "description": "Modal container element is rendered in DOM",
+          "passed": true,
+          "evidence_ref": "EV-007"
+        }
+      ],
+      "destination_id": "FRM-001",
+      "destination_state_id": "STATE-002",
+      "evidence_refs": [
+        "EV-007"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-002",
+      "interaction_id": "INT-002",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "FRM-001",
+      "host_route_id": "RTE-001",
+      "state_id": "STATE-002",
+      "element_id": "ELM-002",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "tab": "INCOME"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Modal dialog is open"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T14:47:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Active tab switches to Income, updating category icons and accent styling",
+      "observed_result": "Form transitioned to Income mode with green accent highlights and income categories",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-002",
+          "description": "Income tab has active aria-selected=true attribute",
+          "passed": true,
+          "evidence_ref": "EV-007"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-007"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-003",
+      "interaction_id": "INT-003",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-001",
+      "host_route_id": "RTE-001",
+      "state_id": "STATE-001",
+      "element_id": "ELM-004",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "direction": "PREVIOUS_MONTH"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Dashboard is visible"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T14:48:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Month title updates to previous Shamsi month and recalculates monthly totals",
+      "observed_result": "Month title updated and transaction totals re-computed from IndexedDB",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-003",
+          "description": "Active month header displays previous Shamsi month name",
+          "passed": true,
+          "evidence_ref": "EV-004"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-004"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-004",
+      "interaction_id": "INT-004",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "FRM-001",
+      "host_route_id": "RTE-001",
+      "state_id": "STATE-002",
+      "element_id": "ELM-003",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "FILL_INPUT",
+      "action_parameters": {
+        "value": "250000"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Modal dialog is open and amount field is focused"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T14:49:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Input reflects numeric value formatted with thousands separators and Persian words below",
+      "observed_result": "Input value set to 250,000 with Persian word conversion displayed below amount field",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-004",
+          "description": "Amount input value matches 250,000",
+          "passed": true,
+          "evidence_ref": "EV-007"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-007"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-005",
+      "interaction_id": "INT-005",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-002",
+      "host_route_id": "RTE-002",
+      "state_id": "STATE-003",
+      "element_id": "ELM-005",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "filter": "EXPENSE"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Transactions page is active in list mode"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T15:46:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Transactions list displays only expense items, updating count badge",
+      "observed_result": "Expense filter chip selected; only negative expense rows shown",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-005",
+          "description": "Expense filter chip has active class and aria-pressed=true",
+          "passed": true,
+          "evidence_ref": "EV-009"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-009"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-006",
+      "interaction_id": "INT-006",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-002",
+      "host_route_id": "RTE-002",
+      "state_id": "STATE-003",
+      "element_id": "ELM-006",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "view": "CALENDAR"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Transactions page is loaded"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T15:47:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "View transitions from vertical list to 7-column Solar Calendar grid",
+      "observed_result": "Solar calendar grid rendered showing Saturday-to-Friday week columns",
+      "expected_transitions": [
+        {
+          "target_entity_id": "RTE-002",
+          "target_state_id": "STATE-004",
+          "effect_summary": "View switches to calendar grid"
+        }
+      ],
+      "observed_transitions": [
+        {
+          "target_entity_id": "RTE-002",
+          "target_state_id": "STATE-004",
+          "effect_summary": "Calendar grid rendered in DOM",
+          "evidence_ref": "EV-009"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-006",
+          "description": "Calendar grid container is visible in DOM",
+          "passed": true,
+          "evidence_ref": "EV-009"
+        }
+      ],
+      "destination_id": "RTE-002",
+      "destination_state_id": "STATE-004",
+      "evidence_refs": [
+        "EV-009"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-007",
+      "interaction_id": "INT-007",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-002",
+      "host_route_id": "RTE-002",
+      "state_id": "STATE-004",
+      "element_id": "ELM-007",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "day": 15
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Calendar grid view is active"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T15:48:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Selected day cell highlights and opens daily transactions breakdown sheet",
+      "observed_result": "Day cell selected with blue border and daily transaction details displayed below",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-007",
+          "description": "Selected day cell receives aria-selected=true attribute",
+          "passed": true,
+          "evidence_ref": "EV-009"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-009"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-008",
+      "interaction_id": "INT-008",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-003",
+      "host_route_id": "RTE-003",
+      "state_id": "STATE-005",
+      "element_id": "ELM-008",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "range": "12_MONTHS"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Reports page is active in chart overview mode"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:16:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Chart range updates to 12 months, aggregating monthly data points",
+      "observed_result": "Bar chart re-rendered with 12 monthly bars and recalculated trend lines",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-008",
+          "description": "12 months range button has active styling",
+          "passed": true,
+          "evidence_ref": "EV-013"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-013"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-009",
+      "interaction_id": "INT-009",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-003",
+      "host_route_id": "RTE-003",
+      "state_id": "STATE-005",
+      "element_id": "ELM-009",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "view": "TABLE"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Reports page is loaded"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:17:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "View transitions from bar/line chart to itemized tabular summary",
+      "observed_result": "Data table rendered with column headers for Month, Income, Expense, Net and Change %",
+      "expected_transitions": [
+        {
+          "target_entity_id": "RTE-003",
+          "target_state_id": "STATE-006",
+          "effect_summary": "View switches to tabular data"
+        }
+      ],
+      "observed_transitions": [
+        {
+          "target_entity_id": "RTE-003",
+          "target_state_id": "STATE-006",
+          "effect_summary": "Table container visible in DOM",
+          "evidence_ref": "EV-013"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-009",
+          "description": "Table container rendered with role=table",
+          "passed": true,
+          "evidence_ref": "EV-013"
+        }
+      ],
+      "destination_id": "RTE-003",
+      "destination_state_id": "STATE-006",
+      "evidence_refs": [
+        "EV-013"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-010",
+      "interaction_id": "INT-010",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-003",
+      "host_route_id": "RTE-003",
+      "state_id": "STATE-005",
+      "element_id": "ELM-010",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "share": "INCOME"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Reports page is visible"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:18:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Category breakdown switches to show income category distribution",
+      "observed_result": "Category list and donut chart updated to display income categories",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-010",
+          "description": "Income category share toggle button aria-pressed=true",
+          "passed": true,
+          "evidence_ref": "EV-013"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-013"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-011",
+      "interaction_id": "INT-011",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-004",
+      "host_route_id": "RTE-004",
+      "state_id": "STATE-007",
+      "element_id": "ELM-011",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "section": "ACCOUNTS"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Settings menu is visible"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:31:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Accounts list sub-view opens displaying active bank accounts and balances",
+      "observed_result": "Sub-view navigated to Accounts list with Add Account CTA visible",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-011",
+          "description": "Accounts management section header is rendered",
+          "passed": true,
+          "evidence_ref": "EV-017"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-017"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-012",
+      "interaction_id": "INT-012",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-004",
+      "host_route_id": "RTE-004",
+      "state_id": "STATE-007",
+      "element_id": "ELM-013",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "button": "left"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Accounts management sub-view is open"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:32:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Add Account modal dialog opens with name input and account type chips",
+      "observed_result": "Modal dialog opened displaying account name, type chips, and currency selectors",
+      "expected_transitions": [
+        {
+          "target_entity_id": "FRM-002",
+          "target_state_id": "STATE-008",
+          "effect_summary": "Modal dialog for Add Account opens"
+        }
+      ],
+      "observed_transitions": [
+        {
+          "target_entity_id": "FRM-002",
+          "target_state_id": "STATE-008",
+          "effect_summary": "Add Account modal rendered in DOM",
+          "evidence_ref": "EV-020"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-012",
+          "description": "Modal container element is visible in DOM",
+          "passed": true,
+          "evidence_ref": "EV-020"
+        }
+      ],
+      "destination_id": "FRM-002",
+      "destination_state_id": "STATE-008",
+      "evidence_refs": [
+        "EV-020"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-013",
+      "interaction_id": "INT-013",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "FRM-002",
+      "host_route_id": "RTE-004",
+      "state_id": "STATE-008",
+      "element_id": "ELM-013",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "type": "BANK"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Add Account modal is open"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:33:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Bank Account type chip receives active selected state",
+      "observed_result": "Bank Account chip highlighted with active blue accent border",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-013",
+          "description": "Bank chip receives aria-pressed=true attribute",
+          "passed": true,
+          "evidence_ref": "EV-020"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-020"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-014",
+      "interaction_id": "INT-014",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "FRM-002",
+      "host_route_id": "RTE-004",
+      "state_id": "STATE-008",
+      "element_id": "ELM-014",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "FILL_INPUT",
+      "action_parameters": {
+        "value": "بانک پاسارگاد"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Add Account modal is open and name input is focused"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:34:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Name input value updates with entered account title",
+      "observed_result": "Input value set to بانک پاسارگاد",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-014",
+          "description": "Input value matches entered title",
+          "passed": true,
+          "evidence_ref": "EV-020"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-020"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-015",
+      "interaction_id": "INT-015",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-004",
+      "host_route_id": "RTE-004",
+      "state_id": "STATE-007",
+      "element_id": "ELM-012",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "section": "CATEGORIES"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Settings menu is visible"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:35:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Categories management sub-view opens displaying 34 expense/income categories",
+      "observed_result": "Sub-view navigated to Categories list with Add Category CTA visible",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-015",
+          "description": "Categories section header is rendered",
+          "passed": true,
+          "evidence_ref": "EV-017"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-017"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-016",
+      "interaction_id": "INT-016",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-005",
+      "host_route_id": "RTE-005",
+      "state_id": "STATE-009",
+      "element_id": "ELM-016",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "button": "left"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "First-time user onboarding modal is visible"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:36:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Onboarding settings saved and 8-step interactive tour starts",
+      "observed_result": "Onboarding overlay completed; tour step 1 displayed with next/skip buttons",
+      "expected_transitions": [
+        {
+          "target_entity_id": "RTE-005",
+          "target_state_id": "STATE-010",
+          "effect_summary": "Tour step 1 renders"
+        }
+      ],
+      "observed_transitions": [
+        {
+          "target_entity_id": "RTE-005",
+          "target_state_id": "STATE-010",
+          "effect_summary": "Tour container rendered in DOM",
+          "evidence_ref": "EV-022"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-016",
+          "description": "Tour dialog has role=dialog",
+          "passed": true,
+          "evidence_ref": "EV-022"
+        }
+      ],
+      "destination_id": "RTE-005",
+      "destination_state_id": "STATE-010",
+      "evidence_refs": [
+        "EV-022"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-017",
+      "interaction_id": "INT-017",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-005",
+      "host_route_id": "RTE-005",
+      "state_id": "STATE-010",
+      "element_id": "ELM-017",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "step": 2
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Tour step 1 dialog is visible"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:37:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Tour advances to step 2 highlighting income card",
+      "observed_result": "Tour step counter updated to 2 of 8",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-017",
+          "description": "Tour progress shows step 2",
+          "passed": true,
+          "evidence_ref": "EV-022"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-022"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-018",
+      "interaction_id": "INT-018",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-006",
+      "host_route_id": "RTE-006",
+      "state_id": "STATE-011",
+      "element_id": "ELM-018",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "digit": 1
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "Security PIN lock screen is visible"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:38:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "First PIN bullet indicator fills and digit is buffered",
+      "observed_result": "First PIN bullet rendered active with blue filled circle",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-018",
+          "description": "First PIN bullet has filled class",
+          "passed": true,
+          "evidence_ref": "EV-026"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-026"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    },
+    {
+      "record_id": "REC-019",
+      "interaction_id": "INT-019",
+      "target_side": "reference",
+      "recorded_in_phase": "WRE-2",
+      "source_entity_id": "RTE-006",
+      "host_route_id": "RTE-006",
+      "state_id": "STATE-011",
+      "element_id": "ELM-019",
+      "trigger_type": "ELEMENT_ACTION",
+      "action": "CLICK",
+      "action_parameters": {
+        "action": "BACKSPACE"
+      },
+      "target_origin": "https://rizkharj.com",
+      "http_method_triggered": "NONE",
+      "target_scope": "DOM_MEMORY_ONLY",
+      "data_type_used": "NONE",
+      "account_type_used": "ANONYMOUS",
+      "backend_contact": "LOCAL_ONLY",
+      "discovery_source": "DYNAMIC",
+      "mutation_class": "REVERSIBLE_LOCAL_STATE",
+      "risk_level": "LOW",
+      "auth_id": null,
+      "preconditions": [
+        "One or more PIN digits are entered"
+      ],
+      "target_id": "SITE-001",
+      "environment_id": "ENV-001",
+      "timestamp": "2026-11-23T16:39:00Z",
+      "execution_status": "EXECUTED",
+      "observation_status": "OBSERVED",
+      "application_outcome": "SUCCESS",
+      "verification_status": "VERIFIED_MATCH",
+      "expected_outcome": "Last entered digit is removed and last bullet clears",
+      "observed_result": "PIN bullet cleared back to empty state",
+      "expected_transitions": [],
+      "observed_transitions": [],
+      "assertions": [
+        {
+          "assertion_id": "ASRT-019",
+          "description": "All PIN bullets empty",
+          "passed": true,
+          "evidence_ref": "EV-026"
+        }
+      ],
+      "destination_id": null,
+      "destination_state_id": null,
+      "evidence_refs": [
+        "EV-026"
+      ],
+      "failure_reason": null,
+      "unknown_reason": null,
+      "retry_count": 0,
+      "attempt_history": []
+    }
+  ]
+}

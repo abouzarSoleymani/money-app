@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.web-re-protocol/schemas/web-traceability-matrix.schema.json",
+  "title": "Web Many-to-Many Evidence-to-Parity Traceability Matrix (v2.1.0)",
+  "description": "Single Source of Truth bidirectional graph linking Reference Web Evidence, Routes, Forms, APIs, Golden Cases, ACs, BMAD Stories, Target Code/Tests, Responsive Visual Parity, and Accessibility Parity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "current_phase",
+    "updated_at",
+    "visual_thresholds",
+    "visual_comparisons",
+    "a11y_comparisons",
+    "links"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^2\\.1\\.[0-9]+$"
+    },
+    "current_phase": {
+      "type": "string",
+      "enum": [
+        "WRE-1",
+        "WRE-2",
+        "WRE-3",
+        "WRE-4"
+      ]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "visual_thresholds": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "pixel_diff_max_pct",
+        "ssim_min",
+        "overlay_max_shift_px",
+        "visual_diff_tool",
+        "mask_regions_policy"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "PROPOSED",
+            "APPROVED"
+          ]
+        },
+        "pixel_diff_max_pct": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0
+        },
+        "ssim_min": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "overlay_max_shift_px": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "visual_diff_tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mask_regions_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "visual_comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "comparison_id",
+          "route_id",
+          "state_id",
+          "reference_ev_id",
+          "target_ev_id",
+          "diff_ev_id",
+          "environment_id",
+          "pixel_diff_pct",
+          "ssim_score",
+          "overlay_max_shift_px",
+          "structural_status",
+          "overall_status",
+          "compared_at"
+        ],
+        "properties": {
+          "comparison_id": {
+            "type": "string",
+            "pattern": "^VCMP-[0-9]{3,}$"
+          },
+          "route_id": {
+            "type": "string",
+            "pattern": "^RTE-[0-9]{3,}$"
+          },
+          "state_id": {
+            "type": "string",
+            "pattern": "^STATE-[0-9]{3,}$"
+          },
+          "reference_ev_id": {
+            "type": "string",
+            "pattern": "^EV-[0-9]{3,}$"
+          },
+          "target_ev_id": {
+            "type": "string",
+            "pattern": "^EV-[0-9]{3,}$"
+          },
+          "diff_ev_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^EV-[0-9]{3,}$"
+          },
+          "environment_id": {
+            "type": "string",
+            "pattern": "^ENV-[0-9]{3,}$"
+          },
+          "pixel_diff_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.0,
+            "maximum": 100.0
+          },
+          "ssim_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "overlay_max_shift_px": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.0
+          },
+          "structural_status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "overall_status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "mask_regions_used": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "compared_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "a11y_comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "a11y_id",
+          "route_id",
+          "environment_id",
+          "reference_ev_id",
+          "target_ev_id",
+          "critical_violations",
+          "serious_violations",
+          "new_regressions_vs_reference",
+          "overall_status",
+          "compared_at"
+        ],
+        "properties": {
+          "a11y_id": {
+            "type": "string",
+            "pattern": "^A11Y-[0-9]{3,}$"
+          },
+          "route_id": {
+            "type": "string",
+            "pattern": "^RTE-[0-9]{3,}$"
+          },
+          "environment_id": {
+            "type": "string",
+            "pattern": "^ENV-[0-9]{3,}$"
+          },
+          "reference_ev_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^EV-[0-9]{3,}$"
+          },
+          "target_ev_id": {
+            "type": "string",
+            "pattern": "^EV-[0-9]{3,}$"
+          },
+          "critical_violations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "serious_violations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "new_regressions_vs_reference": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "overall_status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "compared_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "link_id",
+          "from_id",
+          "from_type",
+          "relation",
+          "to_id",
+          "to_type",
+          "validation_status",
+          "updated_at"
+        ],
+        "properties": {
+          "link_id": {
+            "type": "string",
+            "pattern": "^LNK-[0-9]{3,}$"
+          },
+          "from_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_type": {
+            "type": "string",
+            "enum": [
+              "EV",
+              "RTE",
+              "DLG",
+              "MNU",
+              "DRW",
+              "OVL",
+              "STATE",
+              "ELM",
+              "CMP",
+              "FRM",
+              "API",
+              "INT",
+              "JRN",
+              "BR",
+              "TS",
+              "AC",
+              "STORY",
+              "GC",
+              "TARGET_CODE",
+              "TARGET_TEST"
+            ]
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "SUPPORTS",
+              "DERIVED_FROM",
+              "IMPLEMENTS",
+              "VERIFIES",
+              "CONTRADICTS",
+              "BLOCKS"
+            ]
+          },
+          "to_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_type": {
+            "type": "string",
+            "enum": [
+              "EV",
+              "RTE",
+              "DLG",
+              "MNU",
+              "DRW",
+              "OVL",
+              "STATE",
+              "ELM",
+              "CMP",
+              "FRM",
+              "API",
+              "INT",
+              "JRN",
+              "BR",
+              "TS",
+              "AC",
+              "STORY",
+              "GC",
+              "TARGET_CODE",
+              "TARGET_TEST"
+            ]
+          },
+          "validation_status": {
+            "type": "string",
+            "enum": [
+              "UNVERIFIED",
+              "VERIFIED",
+              "FAILED",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "target_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "external_story_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.web-re-protocol/schemas/web-exploration-ledger.schema.json",
+  "title": "Web UI Exploration & Parity Replay Ledger (v2.1.0)",
+  "description": "Persistent tri-status web interaction ledger with origin pinning, HTTP method classification, atomic authorization checks, multi-viewport keys, transitions, assertions, and attempt history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "updated_at",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^2\\.1\\.[0-9]+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "interaction_id",
+          "target_side",
+          "recorded_in_phase",
+          "source_entity_id",
+          "host_route_id",
+          "state_id",
+          "element_id",
+          "trigger_type",
+          "action",
+          "action_parameters",
+          "target_origin",
+          "http_method_triggered",
+          "target_scope",
+          "data_type_used",
+          "account_type_used",
+          "backend_contact",
+          "discovery_source",
+          "mutation_class",
+          "risk_level",
+          "auth_id",
+          "preconditions",
+          "target_id",
+          "environment_id",
+          "timestamp",
+          "execution_status",
+          "observation_status",
+          "application_outcome",
+          "verification_status",
+          "expected_outcome",
+          "observed_result",
+          "expected_transitions",
+          "observed_transitions",
+          "assertions",
+          "destination_id",
+          "destination_state_id",
+          "evidence_refs",
+          "failure_reason",
+          "unknown_reason",
+          "retry_count",
+          "attempt_history"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^REC-[0-9]{3,}$"
+          },
+          "interaction_id": {
+            "type": "string",
+            "pattern": "^INT-[0-9]{3,}$"
+          },
+          "target_side": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "target"
+            ]
+          },
+          "recorded_in_phase": {
+            "type": "string",
+            "enum": [
+              "WRE-1",
+              "WRE-2",
+              "WRE-3",
+              "WRE-4"
+            ]
+          },
+          "source_entity_id": {
+            "type": "string",
+            "pattern": "^(RTE|DLG|MNU|DRW|OVL|FRM)-[0-9]{3,}$"
+          },
+          "host_route_id": {
+            "type": "string",
+            "pattern": "^RTE-[0-9]{3,}$"
+          },
+          "state_id": {
+            "type": "string",
+            "pattern": "^STATE-[0-9]{3,}$"
+          },
+          "element_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^ELM-[0-9]{3,}$"
+          },
+          "trigger_type": {
+            "type": "string",
+            "enum": [
+              "ELEMENT_ACTION",
+              "FORM_EVENT",
+              "BROWSER_BACK",
+              "BROWSER_FORWARD",
+              "DIRECT_URL_NAV",
+              "KEYBOARD_SHORTCUT",
+              "VIEWPORT_RESIZE",
+              "NETWORK_EVENT",
+              "LIFECYCLE"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "NAVIGATE",
+              "CLICK",
+              "HOVER",
+              "FOCUS",
+              "SCROLL",
+              "KEYBOARD_NAV",
+              "FILL_INPUT",
+              "SELECT_OPTION",
+              "TOGGLE_CONTROL",
+              "OPEN_MODAL",
+              "CLOSE_MODAL",
+              "SUBMIT_FORM",
+              "CREATE_RECORD",
+              "EDIT_RECORD",
+              "DELETE_SYNTHETIC_RECORD",
+              "UPLOAD_SYNTHETIC_FILE",
+              "LOGIN_TEST_ACCOUNT",
+              "LOGOUT_TEST_ACCOUNT",
+              "CHANGE_BROWSER_ENV",
+              "START_LOCAL_TARGET_SERVER",
+              "STOP_LOCAL_TARGET_SERVER",
+              "BROWSER_BACK",
+              "PROHIBITED_ACTION"
+            ]
+          },
+          "action_parameters": {
+            "type": "object"
+          },
+          "target_origin": {
+            "type": "string",
+            "pattern": "^https?://[^/\\s]+$"
+          },
+          "http_method_triggered": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "GET",
+              "HEAD",
+              "OPTIONS",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          },
+          "target_scope": {
+            "type": "string",
+            "enum": [
+              "DOM_MEMORY_ONLY",
+              "BROWSER_STORAGE_LOCAL",
+              "LOCAL_TARGET_SERVER",
+              "STAGING_BACKEND",
+              "TEST_ACCOUNT_SESSION",
+              "PRODUCTION_BACKEND"
+            ]
+          },
+          "data_type_used": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "SYNTHETIC_ONLY",
+              "DEDICATED_TEST_ACCOUNT_DATA",
+              "REAL_USER_DATA"
+            ]
+          },
+          "account_type_used": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "ANONYMOUS",
+              "DEDICATED_TEST_ACCOUNT",
+              "REAL_USER_ACCOUNT"
+            ]
+          },
+          "backend_contact": {
+            "type": "string",
+            "enum": [
+              "READ_ONLY_REMOTE",
+              "LOCAL_ONLY",
+              "STAGING_ISOLATED",
+              "PRODUCTION_MUTATION"
+            ]
+          },
+          "discovery_source": {
+            "type": "string",
+            "enum": [
+              "STATIC",
+              "DYNAMIC",
+              "HYBRID"
+            ]
+          },
+          "mutation_class": {
+            "type": "string",
+            "enum": [
+              "READ_ONLY",
+              "REVERSIBLE_LOCAL_STATE",
+              "PERSISTENT_MUTATION"
+            ]
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "PROHIBITED"
+            ]
+          },
+          "auth_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^AUTH-[0-9]{3,}$"
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "target_id": {
+            "type": "string",
+            "pattern": "^SITE-[0-9]{3,}$"
+          },
+          "environment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^ENV-[0-9]{3,}$"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "execution_status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "EXECUTED",
+              "TOOL_ERROR",
+              "BLOCKED",
+              "SKIPPED"
+            ]
+          },
+          "observation_status": {
+            "type": "string",
+            "enum": [
+              "NOT_OBSERVED",
+              "OBSERVED",
+              "UNKNOWN",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "application_outcome": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "VALIDATION_ERROR",
+              "HTTP_ERROR",
+              "APPLICATION_ERROR",
+              "NO_OP",
+              "UNEXPECTED_NAVIGATION",
+              "UNEXPECTED_STATE_CHANGE",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "UNVERIFIED",
+              "VERIFIED_MATCH",
+              "VERIFIED_MISMATCH",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "expected_outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_result": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected_transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target_entity_id",
+                "target_state_id",
+                "effect_summary"
+              ],
+              "properties": {
+                "target_entity_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^(RTE|DLG|MNU|DRW|OVL|FRM)-[0-9]{3,}$"
+                },
+                "target_state_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^STATE-[0-9]{3,}$"
+                },
+                "effect_summary": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "observed_transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target_entity_id",
+                "target_state_id",
+                "effect_summary",
+                "evidence_ref"
+              ],
+              "properties": {
+                "target_entity_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^(RTE|DLG|MNU|DRW|OVL|FRM)-[0-9]{3,}$"
+                },
+                "target_state_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^STATE-[0-9]{3,}$"
+                },
+                "effect_summary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_ref": {
+                  "type": "string",
+                  "pattern": "^EV-[0-9]{3,}$"
+                }
+              }
+            }
+          },
+          "assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "assertion_id",
+                "description",
+                "passed",
+                "evidence_ref"
+              ],
+              "properties": {
+                "assertion_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "passed": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "evidence_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^EV-[0-9]{3,}$"
+                }
+              }
+            }
+          },
+          "destination_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(RTE|DLG|MNU|DRW|OVL|FRM)-[0-9]{3,}$"
+          },
+          "destination_state_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^STATE-[0-9]{3,}$"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EV-[0-9]{3,}$"
+            }
+          },
+          "failure_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unknown_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retry_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attempt_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attempt_no",
+                "timestamp",
+                "execution_status",
+                "observation_status",
+                "application_outcome",
+                "failure_reason",
+                "evidence_refs"
+              ],
+              "properties": {
+                "attempt_no": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "execution_status": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING",
+                    "EXECUTED",
+                    "TOOL_ERROR",
+                    "BLOCKED",
+                    "SKIPPED"
+                  ]
+                },
+                "observation_status": {
+                  "type": "string",
+                  "enum": [
+                    "NOT_OBSERVED",
+                    "OBSERVED",
+                    "UNKNOWN",
+                    "BLOCKED",
+                    "NOT_APPLICABLE"
+                  ]
+                },
+                "application_outcome": {
+                  "type": "string",
+                  "enum": [
+                    "SUCCESS",
+                    "VALIDATION_ERROR",
+                    "HTTP_ERROR",
+                    "APPLICATION_ERROR",
+                    "NO_OP",
+                    "UNEXPECTED_NAVIGATION",
+                    "UNEXPECTED_STATE_CHANGE",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE"
+                  ]
+                },
+                "failure_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^EV-[0-9]{3,}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

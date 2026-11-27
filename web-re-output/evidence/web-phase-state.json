@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.2.0",
+  "current_approved_phase": "WRE-3",
+  "current_in_progress_phase": "SPRINT_2_COMPLETED",
+  "last_user_approval_at": "2026-11-27T10:32:00Z",
+  "active_scope_route_ids": [
+    "RTE-001",
+    "RTE-002",
+    "RTE-003",
+    "RTE-004",
+    "RTE-005",
+    "RTE-006"
+  ],
+  "provisional_snapshot_path": "web-re-output/evidence/.snapshots/web-id-registry-provisional.json",
+  "approved_baseline_registry_path": "web-re-output/evidence/.snapshots/web-id-registry-WRE-3.json",
+  "approved_baseline_registry_sha256": "633f81782a5c2eeac80f9abb80feb906a1ec39bb065b186ced6c4a00a2567e59",
+  "last_validation": {
+    "phase": "WRE-3",
+    "re_artifacts_verdict": "PASS",
+    "golden_corpus_verdict": "PASS",
+    "combined_verdict": "PASS",
+    "validated_at": "2026-11-26T17:55:00Z"
+  },
+  "independent_audit_status": "PASS",
+  "updated_at": "2026-11-27T10:32:00Z",
+  "browser_required": true,
+  "static_proof_required": true,
+  "active_story_id": "STORY-010"
+}

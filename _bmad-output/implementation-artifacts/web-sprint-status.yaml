@@ -1,0 +1,161 @@
+# BMAD Sprint Status: RizKharj Web Reconstruction & Retrofit
+sprint_name: "Sprint 2: Wealth & Advanced Modules"
+last_updated: "2026-11-27T10:32:00Z"
+target_status: "done"
+sprint_status: "COMPLETED"
+
+stories:
+  STORY-001:
+    bmad_key: "BMAD-STORY-001"
+    title: "Core Foundation, IndexedDB Architecture & Onboarding Tour"
+    route: "RTE-005"
+    rule: "BR-004"
+    truth_state: "Verified"
+    approval_state: "APPROVED"
+    frozen_scenarios:
+      total: 5
+      passed: 5
+      failed: 0
+    e2e_spec: "e2e/story-001-onboarding.spec.ts"
+    axe_violations: 0
+
+  STORY-002:
+    bmad_key: "BMAD-STORY-002"
+    title: "Local PIN & Biometric Security Screen"
+    route: "RTE-006"
+    rule: "BR-005"
+    truth_state: "Verified"
+    approval_state: "APPROVED"
+    frozen_scenarios:
+      total: 4
+      passed: 4
+      failed: 0
+    e2e_spec: "e2e/story-002-lock.spec.ts"
+    axe_violations: 0
+
+  STORY-003:
+    bmad_key: "BMAD-STORY-003"
+    title: "Financial Dashboard & Fast Transaction Modal"
+    route: "RTE-001"
+    rule: "BR-001"
+    truth_state: "Verified"
+    approval_state: "APPROVED"
+    frozen_scenarios:
+      total: 8
+      passed: 8
+      failed: 0
+    e2e_spec: "e2e/story-003-dashboard.spec.ts"
+    axe_violations: 0
+
+  STORY-004:
+    bmad_key: "BMAD-STORY-004"
+    title: "Transaction Journal & Solar Calendar Grid"
+    route: "RTE-002"
+    rule: "BR-002"
+    truth_state: "Verified"
+    approval_state: "APPROVED"
+    independent_audit: "PASS"
+    audit_report: "web-re-output/98-parity-gap-report.md"
+    frozen_scenarios:
+      total: 8
+      passed: 8
+      failed: 0
+    e2e_spec: "e2e/story-004-transactions.spec.ts"
+    axe_violations: 0
+
+  STORY-005:
+    bmad_key: "BMAD-STORY-005"
+    title: "Financial Analytics, Cashflow Trends & Reports"
+    route: "RTE-003"
+    rule: "BR-003"
+    truth_state: "Verified"
+    approval_state: "APPROVED"
+    stage: "STAGE_7_COMPLETE"
+    independent_audit: "PASS_WITH_LIMITATIONS"
+    audit_report: "web-re-output/98-parity-gap-report.md"
+    frozen_scenarios:
+      total: 12
+      passed: 12
+      failed: 0
+    e2e_spec: "e2e/story-005-reports.spec.ts"
+    axe_violations: 0
+
+  STORY-006:
+    bmad_key: "BMAD-STORY-006"
+    title: "Settings, Account Management & Encrypted Backup Center"
+    route: "RTE-004"
+    rule: "DEC-002"
+    truth_state: "Verified"
+    approval_state: "APPROVED"
+    stage: "STAGE_7_COMPLETE"
+    independent_audit: "PASS"
+    audit_report: "web-re-output/98-parity-gap-report.md"
+    frozen_scenarios:
+      total: 10
+      passed: 10
+      failed: 0
+    e2e_spec: "e2e/story-006-settings.spec.ts"
+    axe_violations: 0
+
+  STORY-007:
+    bmad_key: "BMAD-STORY-007"
+    title: "Assets & Net Worth Engine"
+    truth_state: "Verified"
+    approval_state: "APPROVED"
+    stage: "DONE"
+    independent_audit: "PASS"
+    audit_report: "web-re-output/98-parity-gap-report.md"
+    frozen_scenarios:
+      total: 8
+      passed: 8
+      failed: 0
+    e2e_spec: "e2e/story-007-assets.spec.ts"
+    axe_violations: 0
+
+  STORY-008:
+    bmad_key: "BMAD-STORY-008"
+    title: "Loans & Installments Engine"
+    truth_state: "Verified"
+    phase_approval: "APPROVED"
+    approval_state: "APPROVED"
+    stage: "DONE"
+    independent_audit: "PASS"
+    audit_report: "web-re-output/98-parity-gap-report.md"
+    frozen_scenarios:
+      total: 8
+      passed: 8
+      failed: 0
+    e2e_spec: "e2e/story-008-loans.spec.ts"
+    axe_violations: 0
+
+  STORY-009:
+    bmad_key: "BMAD-STORY-009"
+    title: "Savings Goals & Wealth Targets Engine"
+    truth_state: "Verified"
+    phase_approval: "APPROVED"
+    approval_state: "APPROVED"
+    stage: "DONE"
+    independent_audit: "PASS"
+    audit_report: "web-re-output/98-parity-gap-report.md"
+    frozen_scenarios:
+      total: 8
+      passed: 8
+      failed: 0
+    e2e_spec: "e2e/story-009-goals.spec.ts"
+    axe_violations: 0
+
+  STORY-010:
+    bmad_key: "BMAD-STORY-010"
+    title: "Smart Debt Payoff Planner & People Debts Engine"
+    truth_state: "Verified"
+    phase_approval: "APPROVED"
+    approval_state: "APPROVED"
+    stage: "DONE"
+    independent_audit: "PASS_WITH_LIMITATIONS"
+    audit_report: "web-re-output/98-parity-gap-report.md"
+    frozen_scenarios:
+      total: 8
+      passed: 8
+      failed: 0
+    e2e_spec: "e2e/story-010-debt-planner.spec.ts"
+    axe_violations: 0

@@ -1,0 +1,39 @@
+# صفحه: تراکنش‌ها
+
+- **شناسه روت:** `/tx`
+- **نوع چیدمان:** Responsive View (سایدبار ناوبری در دسکتاپ، تب‌بار در موبایل)
+- **عناوین مشاهده‌شده:**
+  - RizKharj
+  - RizKharj
+  - خوش آمدید
+  - تراکنش‌ها
+- **کارت‌ها و بخش‌های اصلی:**
+  - خالی
+- **دکمه‌ها و عناصر تعاملی فعال (24):**
+  - `خانه` (data-action: `tab`)
+  - `تراکنش‌ها` (data-action: `tab`)
+  - `گزارش` (data-action: `tab`)
+  - `تنظیمات` (data-action: `tab`)
+  - `تراکنش جدید` (data-action: `new-tx`)
+  - `فارسی` (data-action: `ob-lang`)
+  - `Deutsch` (data-action: `ob-lang`)
+  - `English` (data-action: `ob-lang`)
+  - `USDدلار آمریکا$` (data-action: `ob-currency`)
+  - `شمسی` (data-action: `ob-cal`)
+  - `میلادی` (data-action: `ob-cal`)
+  - `شروع` (data-action: `ob-start`)
+  - `آبان ۱۴۰۵` (data-action: `month-today`)
+  - `همه` (data-action: `txtype`)
+  - `هزینه` (data-action: `txtype`)
+  - `درآمد` (data-action: `txtype`)
+  - `انتقال` (data-action: `txtype`)
+  - `قرض` (data-action: `txtype`)
+  - `فهرست` (data-action: `txview`)
+  - `تقویم` (data-action: `txview`)
+  - `خانه` (data-action: `tab`)
+  - `تراکنش‌ها` (data-action: `tab`)
+  - `گزارش` (data-action: `tab`)
+  - `تنظیمات` (data-action: `tab`)
+- **شواهد تصویری:**
+  - دسکتاپ: `artifacts/screenshots/page_tx_desktop.png`
+  - موبایل: `artifacts/screenshots/page_tx_mobile.png`

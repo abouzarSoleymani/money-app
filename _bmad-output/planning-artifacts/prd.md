@@ -32,20 +32,27 @@
 | **02** | تراکنش‌ها و تقویم شمسی (Transactions & Calendar) | Real-time text search, type filters (Expense, Income, Transfer), interactive 7-column Jalali calendar with transaction dots, day-by-day grouped list, swipe-to-delete. |
 | **03** | تحلیل و گزارش‌ها (Reports & Analytics) | Period selector (This Month, 3 Months, This Year), 4 KPI cards (Income, Expense, Net Savings, Savings Rate %), Dual Bar Chart, Category Donut Chart with percentages. |
 | **04** | اسپلش اسکرین و ورود (Splash & Onboarding) | 3 feature highlight slides (100% local privacy, Jalali calendar, Debt simulator), base currency selector, 'شروع حساب کتاب' CTA. |
-| **05** | کشوی ثبت تراکنش جدید (New Transaction Sheet) | 4-segment tabs (Expense, Income, Transfer, Debt Repayment), live Persian comma-separated amount, account/target account selector, category grid, Jalali date. |
+| **05** | کشوی ثبت تراکنش جدید (New Transaction Sheet) | 4-segment tabs (Expense, Income, Transfer, Debt Repayment), live 3-digit comma-separated amount input while typing (supporting Persian & English digits), account/target account selector, category grid with 34 hierarchical categories, Jalali date. |
 | **06** | پرده امنیتی و پین‌کد (PIN & Biometric Lock) | 4-dot indicator, tactile custom keypad with Persian digits, shake animation on error, biometric authentication bypass. |
-| **07** | وام‌ها و برنامه‌ریزی بدهی (Loans & APR Planner) | Active loans progress bars, Pay Installment action, Implied APR numerical solver (P, A, n), Amortization Schedule modal. |
-| **08** | تنظیمات و مدیریت دفاتر (Settings & Modules) | Active book profile card, Dark/Light theme, currency selector, PIN/Biometric toggle, Modules launchpad, encrypted JSON backup export/import with SHA-256. |
-| **09** | کشوی ثبت هدف پس‌انداز (New Savings Goal) | Goal title, target amount, current saved, deadline, icon picker, color swatch. |
+| **07** | وام‌ها و برنامه‌ریزی بدهی (Loans & APR Planner) | Active loans progress bars, Pay Installment action, Implied APR numerical solver (P, A, n), Enhanced Amortization Schedule modal with exact Jalali/Gregorian installment dates, paid/current status chips, and KPI header. |
+| **08** | تنظیمات و مدیریت دفاتر (Settings & Modules) | Active book profile card, Dark/Light theme, currency selector, Multi-language (FA/EN) switcher, Dual Calendar (Jalali/Gregorian) selector, Installment Due Notifications with customizable lead-time, PIN/Biometric toggle, Modules launchpad, Google Drive cloud backup with real SAF document export, SHA-256 checksum verification, and rich pre-restore confirmation modal. |
+| **09** | کشوی ثبت هدف پس‌انداز (New Savings Goal) | Goal title, target amount with live comma separator, current saved, deadline, icon picker, color swatch. |
 | **10** | اسپلش اسکرین اختصاصی (Pure Splash Screen) | Pulsing emerald monogram «ح‌ک», Persian typography, smooth routing dispatch. |
-| **11** | کشوی ثبت حساب جدید (New Account Sheet) | Name, 6 account types (Bank card, Cash, Wallet, Gold, Crypto, Savings), initial balance, `noTotal` toggle, color swatch. |
-| **12** | کشوی ثبت شخص و طرف حساب (Add Contact & Debt) | Contact name, phone, debt direction (طلبکارم vs بدهکارم), initial balance, notes. |
+| **11** | کشوی ثبت حساب جدید (New Account Sheet) | Name, 6 account types (Bank card, Cash, Wallet, Gold, Crypto, Savings), initial balance with live comma separator, `noTotal` toggle, color swatch, multi-book isolation, initial seeding of Cash & Bank accounts. |
+| **12** | کشوی ثبت شخص و طرف حساب (Add Contact & Debt) | Contact name, phone, debt direction (طلبکارم vs بدهکارم), initial balance with live comma separator, notes, multi-book isolation. |
 | **13** | شبیه‌ساز رهایی از بدهی (Snowball & Avalanche) | Unified debt items, Snowball vs Avalanche strategy switcher, extra monthly budget slider, payoff date & interest saved comparison. |
+| **14** | مدیریت دسته‌بندی‌ها (Manage Categories Sheet) | 34 hierarchical categories (14 main expense, 13 sub-categories, 7 income) with parent-child badges, budget limits, custom icon/color picker. |
+| **15** | کشوی ثبت دارایی‌ها (Add Asset Sheet) | Asset name, category unit (گرم, مثقال, سکه, اونس, متر مربع, عدد, سایر…), amount, purchase value, live comma separator. |
 
 ---
 
 ## 4. Non-Functional Requirements (NFR)
 - **Local-First & Zero Leakage:** Zero external server telemetry. All data persisted in `hesabketab.v1` via local SharedPreferences.
 - **Offline Integrity:** Full functionality including APR bisection, debt payoff simulation, and Jalali conversions function offline without network.
-- **RTL & Persian Ergonomics:** RTL `TextDirection.rtl` enforced globally; standard Persian numerals (`۰-۹`) and commas formatting.
+- **Dynamic Directionality & Dual Calendars:** Seamless support for Persian (RTL) with Solar Hijri (Jalali) astronomical calculations and English (LTR) with Gregorian calendar.
+- **Multi-Book Robust Scoping:** Guaranteed data persistence and isolation across separate ledger books.
 - **Zero Mocks Mandate:** Every single formula, calculation, and UI element is functional with real business logic.
+- **Live Input Ergonomics:** Universal 3-digit comma formatting on every monetary input field preserving cursor position and handling Persian/Arabic digits.
+- **Cryptographic Cloud Sync:** Google Drive backup engine with SHA-256 payload integrity check and transparent preview before restoration.
+- **100% Reverse-Engineering Parity:** Complete data structure, icon mapping, and category hierarchy alignment with `rizkharj.com`.
+- **Production APK Packaging:** Fully automated release build with icon font tree-shaking (98.5% reduction) producing a standalone offline APK.

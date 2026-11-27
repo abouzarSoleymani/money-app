@@ -1,0 +1,17 @@
+{
+  "deviceType": "MOBILE",
+  "height": "2032",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/f4585cd97614493e915e3216f6cf173a:download",
+    "mimeType": "text/html",
+    "name": "projects/12694634887933147315/screens/f4585cd97614493e915e3216f6cf173a/fileEntries/html"
+  },
+  "name": "projects/12694634887933147315/screens/f4585cd97614493e915e3216f6cf173a",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f8959ba44ab0479c8b76f334dac:download",
+    "mimeType": "image/png",
+    "name": "projects/12694634887933147315/screens/f4585cd97614493e915e3216f6cf173a/fileEntries/screenshot"
+  },
+  "title": "جدول استهلاک اقساط وام (Amortization Schedule)",
+  "width": "780"
+}

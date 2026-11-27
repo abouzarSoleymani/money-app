@@ -68,7 +68,30 @@
 
 ### Screens 09 to 13: Bottom Sheets & Simulator
 - **Screen 09:** New Savings Goal Sheet (Target amount, current saved, deadline, icon).
-- **Screen 10:** Pure Splash Screen (Emerald pulsing monogram «ح‌ک» and route dispatcher).
+- **Screen 10:** Pure Splash Screen - Crystal Bubble & 3D Rotating Coin (Stitch IDs: `621b935aff734433b6cd76244142985d` [Dark] & `b8378fb03a0e4443ba4a20eb0ae9eba0` [Light]):
+  - **Hero Stage:** 152px crystal glass orb bubble with prismatic chromatic refraction, curved lens glare arc, and floating micro-sparkles.
+  - **Center Coin:** Minted 3D coin rotating along the Y-axis (`rotateY` 3D spin) with metallic copper/gold relief and reeded edge.
+  - **Header & Footer:** Encrypted security pill (`ENCRYPTED ●`), enterprise version tag (`نسخهٔ سازمانی ۲.۴ 🛡`), `HESABKETAB • LUXURY FINTECH` badge, master title `حساب کتاب`, dual micro-pills for local sync/offline guarantee, and bottom zero-knowledge capsule `🔒 ۱۰۰٪ آفلاین و محرمانه • معماری بدون سرور`.
 - **Screen 11:** New Account Sheet (Account types, balance, color swatches, `noTotal` toggle).
 - **Screen 12:** Add Contact & Debt Sheet (Contact name, phone, debt direction, initial balance).
 - **Screen 13:** Snowball & Avalanche Simulator (Strategy toggle, extra payment budget slider, payoff date, total interest saved comparison).
+
+---
+
+## 3. High-Fidelity Stitch Light Theme Screens (Project ID: `12694634887933147315`)
+
+### Screen 14: جدول استهلاک اقساط وام (Amortization Schedule - Light)
+- **Stitch Screen ID:** `f4585cd97614493e915e3216f6cf173a`
+- **Asset Files:** `stitch_assets/new_screens/01_amortization_schedule.{html, png, json}`
+- **Layout:** High-contrast Light Surface `#F8F9FF` with container `#FFFFFF`. 3-column KPI summary cards (Principal, Interest, Total Repayment). Progress badge and month-by-month table with installment dates and status tags.
+
+### Screen 15: کشوی ثبت حساب و کارت بانکی (New Account Sheet - Light)
+- **Stitch Screen ID:** `295bea32cd244002a872f9fafe6d80f4`
+- **Asset Files:** `stitch_assets/new_screens/02_new_account_sheet.{html, png, json}`
+- **Layout:** Dismissible bottom sheet with top drag handle (`rounded-t-[28px]`). Type chips (کارت بانکی شتاب، سپرده، کیف پول، حساب ارزی), card number input, initial balance, and bank color selector.
+
+### Screen 16: پد امنیتی و پین‌کد لمسی (Tactile PIN Keypad - Light)
+- **Stitch Screen ID:** `1435308cafbd4631803b3c7cc31e5d42`
+- **Asset Files:** `stitch_assets/new_screens/03_tactile_pin_keypad.{html, png, json}`
+- **Layout:** Center brand monogram with security aura and AES-256 local badge. 4-dot responsive PIN state indicators. 3x4 tactile keypad with Persian numerals, Persian letters sub-labels, and biometric authentication icon.
+

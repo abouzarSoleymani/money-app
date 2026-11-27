@@ -1,0 +1,17 @@
+{
+  "deviceType": "MOBILE",
+  "height": "1884",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/621b935aff734433b6cd76244142985d:download",
+    "mimeType": "text/html",
+    "name": "projects/12694634887933147315/screens/621b935aff734433b6cd76244142985d/fileEntries/html"
+  },
+  "name": "projects/12694634887933147315/screens/621b935aff734433b6cd76244142985d",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f8d11a31e1201a603848e098bbc:download",
+    "mimeType": "image/png",
+    "name": "projects/12694634887933147315/screens/621b935aff734433b6cd76244142985d/fileEntries/screenshot"
+  },
+  "title": "HesabKetab Splash Screen - Rotating Realistic One Cent Coin (Dark Mode)",
+  "width": "780"
+}

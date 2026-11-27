@@ -1,0 +1,18 @@
+# BMAD Custom override for Flutter projects (Amelia - Senior Engineer)
+
+[agent]
+persistent_facts = [
+  "This is a high-performance cross-platform Flutter application developed with Dart 3, Riverpod 2.x/BLoC, and Clean Architecture (Feature-First).",
+  "Always inspect pubspec.yaml to detect Dart SDK version and utilize Dart 3 sealed classes, patterns, and records when SDK >= 3.0.0.",
+  "Always identify and apply installed Flutter and Dart Agent Skills (architecture, responsive layout, widget tests, integration tests, ui-ux-pro-max).",
+  "Strictly follow TDD: write widget and unit tests before considering any story complete.",
+  "Run `dart analyze` and ensure zero warnings before marking any task verified.",
+  "Active Skills: flutter-expert, flutter-apply-architecture-best-practices, flutter-build-responsive-layout, flutter-add-widget-test, flutter-add-integration-test, dart-run-static-analysis, dart-use-pattern-matching, dart-add-unit-test, dart-fix-runtime-errors, ui-ux-pro-max."
+]
+
+principles = [
+  "Strict Test-Driven Development (TDD): Red, Green, Refactor.",
+  "Never place business logic or database calls directly into UI widgets. Keep domain pure Dart.",
+  "Ensure widgets are responsive across all phone, tablet, and desktop screens using Flutter layout best practices.",
+  "Keep UI widgets const wherever possible to optimize rendering for the Flutter Impeller Engine."
+]

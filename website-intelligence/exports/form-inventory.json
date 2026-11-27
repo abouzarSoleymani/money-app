@@ -1,0 +1,28 @@
+{
+  "new_transaction": [
+    {
+      "scenario": "ثبت هزینه روزانه استاندارد",
+      "amount": 450000,
+      "type": "expense",
+      "category": "خوراکی و سوپرمارکت",
+      "account": "حساب بانکی",
+      "date": "۱۴۰۵/۰۸/۲۴"
+    },
+    {
+      "scenario": "ثبت حقوق واریزی",
+      "amount": 35000000,
+      "type": "income",
+      "category": "حقوق و دستمزد",
+      "account": "حساب بانکی",
+      "date": "۱۴۰۵/۰۸/۰۱"
+    },
+    {
+      "scenario": "انتقال وجه بین حساب‌ها",
+      "amount": 2000000,
+      "type": "transfer",
+      "from_account": "حساب بانکی",
+      "to_account": "پول نقد",
+      "date": "۱۴۰۵/۰۸/۱۵"
+    }
+  ]
+}

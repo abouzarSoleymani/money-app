@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Playwright & Testing artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# OS metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE & Editor files
+.idea/
+*.sublime-workspace
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Large binary build packages
+*.apk
+*.zip
+
+# Flutter build artifacts
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/android/build/
+**/android/.gradle/
+**/ios/Pods/
+**/ios/.symlinks/
+
+# Agent & CLI caches
+.aider*

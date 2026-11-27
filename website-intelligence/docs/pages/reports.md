@@ -1,0 +1,49 @@
+# صفحه: گزارش‌ها
+
+- **شناسه روت:** `/reports`
+- **نوع چیدمان:** Responsive View (سایدبار ناوبری در دسکتاپ، تب‌بار در موبایل)
+- **عناوین مشاهده‌شده:**
+  - RizKharj
+  - RizKharj
+  - خوش آمدید
+  - گزارش
+  - درآمد و هزینه‌ی ماهانه
+  - سهم دسته‌ها از هزینه
+  - پیش‌بینی پایان ماه
+  - مقایسه با ماه قبل
+  - روند موجودی کل
+  - مرور سال ۱۴۰۵
+- **کارت‌ها و بخش‌های اصلی:**
+  - ۰۱۲۳۴خردتیرمردشهرمهرآبادرآمدهزینه
+  - 🍃این ماه هزینه‌ای ثبت نشده
+  - برای مقایسه، ماه قبل باید هزینه داشته باشد
+  - ۰۱۲خردتیرمردشهرمهرآباموجودی حساب‌ها در پایان هر ماه (پس‌انداز و قرض‌ها جدا)
+  - برای این سال هنوز داده‌ای نیست
+- **دکمه‌ها و عناصر تعاملی فعال (24):**
+  - `خانه` (data-action: `tab`)
+  - `تراکنش‌ها` (data-action: `tab`)
+  - `گزارش` (data-action: `tab`)
+  - `تنظیمات` (data-action: `tab`)
+  - `تراکنش جدید` (data-action: `new-tx`)
+  - `فارسی` (data-action: `ob-lang`)
+  - `Deutsch` (data-action: `ob-lang`)
+  - `English` (data-action: `ob-lang`)
+  - `USDدلار آمریکا$` (data-action: `ob-currency`)
+  - `شمسی` (data-action: `ob-cal`)
+  - `میلادی` (data-action: `ob-cal`)
+  - `شروع` (data-action: `ob-start`)
+  - `۶ ماه اخیر` (data-action: `range`)
+  - `۱۲ ماه اخیر` (data-action: `range`)
+  - `بازه‌ی دلخواه` (data-action: `range`)
+  - `PDF` (data-action: `export-pdf`)
+  - `نمودار` (data-action: `repview`)
+  - `جدول` (data-action: `repview`)
+  - `هزینه` (data-action: `repshare`)
+  - `درآمد` (data-action: `repshare`)
+  - `خانه` (data-action: `tab`)
+  - `تراکنش‌ها` (data-action: `tab`)
+  - `گزارش` (data-action: `tab`)
+  - `تنظیمات` (data-action: `tab`)
+- **شواهد تصویری:**
+  - دسکتاپ: `artifacts/screenshots/page_reports_desktop.png`
+  - موبایل: `artifacts/screenshots/page_reports_mobile.png`

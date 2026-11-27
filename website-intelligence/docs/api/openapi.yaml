@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: RizKharj Local-First Client Architecture Contract
+  version: 1.24.0
+  description: Specification for the client-side data interface of RizKharj
+paths:
+  /client/transactions:
+    get:
+      summary: Get monthly transactions
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "1405-08"
+      responses:
+        '200':
+          description: List of transactions
+    post:
+      summary: Insert a new transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - amount
+                - type
+                - accountId
+                - date
+              properties:
+                amount:
+                  type: number
+                type:
+                  type: string
+                  enum: [expense, income, transfer]
+                categoryId:
+                  type: string
+                accountId:
+                  type: string
+                date:
+                  type: string
+                note:
+                  type: string
+      responses:
+        '201':
+          description: Created

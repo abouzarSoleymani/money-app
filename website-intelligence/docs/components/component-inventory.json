@@ -1,0 +1,42 @@
+[
+  {
+    "name": "AppHeader",
+    "role": "Header",
+    "description": "ناوبر تقویم ماهانه شمسی، دکمه‌های ماه قبل/بعد و عنوان ماه"
+  },
+  {
+    "name": "BottomTabBar",
+    "role": "Navigation",
+    "description": "تب‌بار ۵ دکمه‌ای چسبان در پایین صفحه ویژه موبایل"
+  },
+  {
+    "name": "DesktopSidebar",
+    "role": "Navigation",
+    "description": "سایدبار عمودی ناوبری در دسکتاپ با دکمه ثبت تراکنش جدید"
+  },
+  {
+    "name": "AccountCard",
+    "role": "Card",
+    "description": "کارت‌های کیف پول و حساب‌های بانکی با نشان دادن مانده موجودی"
+  },
+  {
+    "name": "HeroStatBlock",
+    "role": "Stat",
+    "description": "بلوک‌های آماری خلاصه درآمد، هزینه و مانده ماه جاری"
+  },
+  {
+    "name": "OnboardingTour",
+    "role": "Dialog",
+    "description": "تور آموزشی ۸ مرحله‌ای آشنایی با بخش‌های مختلف اپلیکیشن"
+  },
+  {
+    "name": "TransactionModal",
+    "role": "FormModal",
+    "description": "باتم‌شیت/مودال ثبت دریافت، پرداخت و انتقال وجه"
+  },
+  {
+    "name": "CategoryPicker",
+    "role": "SelectGrid",
+    "description": "گرید آیکون‌دار انتخاب دسته‌بندی با پالت رنگی اختصاصی"
+  }
+]

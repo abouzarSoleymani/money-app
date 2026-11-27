@@ -1,0 +1,17 @@
+{
+  "deviceType": "MOBILE",
+  "height": "2430",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/295bea32cd244002a872f9fafe6d80f4:download",
+    "mimeType": "text/html",
+    "name": "projects/12694634887933147315/screens/295bea32cd244002a872f9fafe6d80f4/fileEntries/html"
+  },
+  "name": "projects/12694634887933147315/screens/295bea32cd244002a872f9fafe6d80f4",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f895a3544f90479c8b76f334dac:download",
+    "mimeType": "image/png",
+    "name": "projects/12694634887933147315/screens/295bea32cd244002a872f9fafe6d80f4/fileEntries/screenshot"
+  },
+  "title": "کشوی ثبت حساب و کارت بانکی (New Account Sheet)",
+  "width": "780"
+}

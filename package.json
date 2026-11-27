@@ -1,0 +1,42 @@
+{
+  "name": "money",
+  "private": true,
+  "version": "2.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint src",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "playwright:install": "playwright install chromium",
+    "playwright:install-all": "playwright install chromium firefox webkit",
+    "visual:diff": "node scripts/web_visual_diff.mjs",
+    "validate:tests": "python3 scripts/tests/test_web_validators.py -v",
+    "probe:wre0": "python3 scripts/web_preflight_probe.py",
+    "explore:ui": "node scripts/web_ui_explorer.mjs",
+    "check:l10n": "python3 scripts/check_web_l10n_integrity.py"
+  },
+  "dependencies": {
+    "jalaali-js": "^2.0.1",
+    "lucide-react": "^1.61.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.88.0",
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0",
+    "sharp": "^0.33.5",
+    "tsx": "^4.19.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4",
+    "zod": "^3.24.1"
+  }
+}
