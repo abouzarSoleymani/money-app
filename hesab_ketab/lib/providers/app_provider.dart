@@ -1,0 +1,838 @@
+import 'package:flutter/material.dart';
+import '../data/models/account_model.dart';
+import '../data/models/transaction_model.dart';
+import '../data/models/category_model.dart';
+import '../data/models/person_model.dart';
+import '../data/models/loan_model.dart';
+import '../data/models/goal_model.dart';
+import '../data/models/asset_model.dart';
+import '../data/models/recurring_rule_model.dart';
+import '../data/models/book_model.dart';
+import '../data/services/storage_service.dart';
+import '../data/services/google_drive_service.dart';
+import '../core/utils/financial_math.dart';
+import '../core/utils/jalali_engine.dart';
+
+class AppProvider extends ChangeNotifier {
+  final StorageService _storageService;
+  late final GoogleDriveService _googleDriveService;
+
+  bool _isDarkMode = true;
+  bool _hasCompletedOnboarding = true;
+  String _activeBookId = 'book_default';
+  String _currency = 'IRT';
+  bool _isBalanceHidden = false;
+
+  // Multi-language, calendar & notifications
+  String _appLanguage = 'fa';
+  String _calendarType = 'jalali';
+  bool _isLoanNotificationEnabled = true;
+  int _loanNotificationLeadDays = 3;
+
+  // Monthly Budget & Rollover
+  double _monthlyBudget = 0.0;
+  bool _budgetRollover = false;
+
+  List<BookModel> _books = [];
+  List<AccountModel> _accounts = [];
+  List<CategoryModel> _categories = [];
+  List<TransactionModel> _transactions = [];
+  List<PersonModel> _people = [];
+  List<LoanModel> _loans = [];
+  List<GoalModel> _goals = [];
+  List<AssetModel> _assets = [];
+  List<RecurringRuleModel> _recurringRules = [];
+
+  // Filter state for transactions
+  String _searchQuery = '';
+  String? _selectedCategoryFilter;
+  TransactionType? _selectedTypeFilter;
+  JalaliDate _selectedCalendarMonth = JalaliDate.now();
+
+  AppProvider(this._storageService, [GoogleDriveService? googleDriveService]) {
+    _googleDriveService = googleDriveService ?? GoogleDriveService(_storageService.prefs);
+    _loadState();
+    checkAndRunScheduledGoogleDriveBackup();
+  }
+
+  // Getters
+  bool get isDarkMode => _isDarkMode;
+  bool get hasCompletedOnboarding => _hasCompletedOnboarding;
+  String get activeBookId => _activeBookId;
+  String get currency => _currency;
+  String get currencyName => _currency == 'IRT' ? (isPersian ? 'تومان' : 'Toman') : _currency;
+  bool get isBalanceHidden => _isBalanceHidden;
+
+  String get appLanguage => _appLanguage;
+  bool get isPersian => _appLanguage == 'fa';
+  bool get isRtl => _appLanguage == 'fa';
+  String get calendarType => _calendarType;
+  bool get isJalaliCalendar => _calendarType == 'jalali';
+  bool get isLoanNotificationEnabled => _isLoanNotificationEnabled;
+  int get loanNotificationLeadDays => _loanNotificationLeadDays;
+
+  double get monthlyBudget => _monthlyBudget;
+  bool get budgetRollover => _budgetRollover;
+  double get currentMonthBudgetRemaining => (_monthlyBudget > 0) ? (_monthlyBudget - currentMonthExpense) : 0.0;
+  double get currentMonthBudgetProgress => (_monthlyBudget > 0) ? (currentMonthExpense / _monthlyBudget) : 0.0;
+
+  List<BookModel> get books => List.unmodifiable(_books);
+  List<AccountModel> get accounts => List.unmodifiable(_accounts.where((a) => a.bookId == _activeBookId || (a.bookId.isEmpty && _activeBookId == 'book_default')).toList());
+  List<CategoryModel> get categories => List.unmodifiable(_categories);
+  List<TransactionModel> get transactions => List.unmodifiable(_transactions.where((t) => t.bookId == _activeBookId || (t.bookId.isEmpty && _activeBookId == 'book_default')).toList());
+  List<PersonModel> get people => List.unmodifiable(_people.where((p) => p.bookId == _activeBookId || (p.bookId.isEmpty && _activeBookId == 'book_default')).toList());
+  List<LoanModel> get loans => List.unmodifiable(_loans.where((l) => l.bookId == _activeBookId || (l.bookId.isEmpty && _activeBookId == 'book_default')).toList());
+  List<GoalModel> get goals => List.unmodifiable(_goals.where((g) => g.bookId == _activeBookId || (g.bookId.isEmpty && _activeBookId == 'book_default')).toList());
+  List<AssetModel> get assets => List.unmodifiable(_assets.where((a) => a.bookId == _activeBookId || (a.bookId.isEmpty && _activeBookId == 'book_default')).toList());
+  List<RecurringRuleModel> get recurringRules => List.unmodifiable(_recurringRules);
+
+  // Master lists
+  List<AccountModel> get allAccounts => List.unmodifiable(_accounts);
+  List<TransactionModel> get allTransactions => List.unmodifiable(_transactions);
+  List<LoanModel> get allLoans => List.unmodifiable(_loans);
+
+  // Google Drive Cloud Backup getters
+  GoogleDriveService get googleDriveService => _googleDriveService;
+  GoogleDriveBackupFrequency get googleDriveFrequency => _googleDriveService.frequency;
+  DateTime? get lastGoogleDriveBackupDate => _googleDriveService.lastBackupDate;
+  String? get lastGoogleDriveChecksum => _googleDriveService.lastChecksum;
+  String? get lastGoogleDriveFileName => _googleDriveService.lastFileName;
+  bool get isGoogleDriveLinked => _googleDriveService.isLinked;
+  String? get googleDriveEmail => _googleDriveService.linkedAccountEmail;
+
+  String get searchQuery => _searchQuery;
+  String? get selectedCategoryFilter => _selectedCategoryFilter;
+  TransactionType? get selectedTypeFilter => _selectedTypeFilter;
+  JalaliDate get selectedCalendarMonth => _selectedCalendarMonth;
+
+  BookModel get activeBook {
+    return _books.firstWhere(
+      (b) => b.id == _activeBookId,
+      orElse: () => _books.isNotEmpty
+          ? _books.first
+          : BookModel(id: 'book_default', name: 'حساب شخصی', createdAt: DateTime.now()),
+    );
+  }
+
+  // Liquid Balance (Total of accounts in active book included in total)
+  double get totalLiquidBalance {
+    return accounts
+        .where((a) => a.includeInTotal)
+        .fold(0.0, (acc, a) => acc + a.balance);
+  }
+
+  // Net Worth (Liquid Balance + Net Assets + Receivables - Payables - Loans)
+  double get netWorth {
+    double liquid = totalLiquidBalance;
+    double assetsVal = totalAssetsValue;
+    double receivable = totalDebtsReceivable;
+    double payable = totalDebtsPayable;
+    double loansDebt = loans.fold(0.0, (acc, l) => acc + l.remainingDebt);
+    return liquid + assetsVal + receivable - payable - loansDebt;
+  }
+
+  double get totalAssetsValue {
+    return assets.fold(0.0, (acc, a) => acc + a.totalCurrentValue);
+  }
+
+  double get totalDebtsReceivable {
+    return people
+        .where((p) => p.owesMe)
+        .fold(0.0, (acc, p) => acc + p.debtBalance);
+  }
+
+  double get totalDebtsPayable {
+    return people
+        .where((p) => p.iOweThem)
+        .fold(0.0, (acc, p) => acc + p.debtBalance.abs());
+  }
+
+  // Current Jalali Month Transactions in active book
+  List<TransactionModel> get currentMonthTransactions {
+    final nowJ = JalaliDate.now();
+    return transactions.where((t) {
+      final tJ = JalaliDate.fromDateTime(t.date);
+      return tJ.year == nowJ.year && tJ.month == nowJ.month;
+    }).toList();
+  }
+
+  double get currentMonthIncome {
+    return currentMonthTransactions
+        .where((t) => t.type == TransactionType.income)
+        .fold(0.0, (acc, t) => acc + t.amount);
+  }
+
+  double get currentMonthExpense {
+    return currentMonthTransactions
+        .where((t) => t.type == TransactionType.expense)
+        .fold(0.0, (acc, t) => acc + t.amount);
+  }
+
+  double get currentMonthNetSavings => currentMonthIncome - currentMonthExpense;
+
+  // Forecast for end of month
+  MonthEndForecast get monthEndForecast {
+    final nowJ = JalaliDate.now();
+    double monthlyLoanObligations = loans.fold(0.0, (acc, l) => acc + l.installmentAmount);
+    return FinancialMath.calculateMonthEndForecast(
+      incomeSoFar: currentMonthIncome,
+      fixedExpensesTotal: monthlyLoanObligations,
+      variableExpensesSoFar: currentMonthExpense,
+      currentDayOfMonth: nowJ.day,
+      totalDaysInMonth: nowJ.monthDays,
+    );
+  }
+
+  // Filtered Transactions
+  List<TransactionModel> get filteredTransactions {
+    return transactions.where((t) {
+      if (_searchQuery.isNotEmpty) {
+        final query = _searchQuery.toLowerCase();
+        final matchDesc = t.description?.toLowerCase().contains(query) ?? false;
+        final cat = getCategoryById(t.categoryId);
+        final matchCat = cat?.name.toLowerCase().contains(query) ?? false;
+        if (!matchDesc && !matchCat) return false;
+      }
+      if (_selectedTypeFilter != null && t.type != _selectedTypeFilter) {
+        return false;
+      }
+      if (_selectedCategoryFilter != null && t.categoryId != _selectedCategoryFilter) {
+        return false;
+      }
+      final tJ = JalaliDate.fromDateTime(t.date);
+      if (tJ.year != _selectedCalendarMonth.year || tJ.month != _selectedCalendarMonth.month) {
+        return false;
+      }
+      return true;
+    }).toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+  }
+
+  // Helpers
+  CategoryModel? getCategoryById(String id) {
+    try {
+      return _categories.firstWhere((c) => c.id == id);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  AccountModel? getAccountById(String id) {
+    try {
+      return _accounts.firstWhere((a) => a.id == id);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  PersonModel? getPersonById(String id) {
+    try {
+      return _people.firstWhere((p) => p.id == id);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // State loading
+  void _loadState() {
+    final settings = _storageService.loadSettings();
+    _isDarkMode = settings['isDarkMode'] as bool? ?? true;
+    _hasCompletedOnboarding = settings['hasCompletedOnboarding'] as bool? ?? true;
+    _currency = settings['defaultCurrency'] as String? ?? 'IRT';
+    _appLanguage = settings['appLanguage'] as String? ?? 'fa';
+    _calendarType = settings['calendarType'] as String? ?? 'jalali';
+    _isLoanNotificationEnabled = settings['isLoanNotificationEnabled'] as bool? ?? true;
+    _loanNotificationLeadDays = settings['loanNotificationLeadDays'] as int? ?? 3;
+    _monthlyBudget = (settings['monthlyBudget'] as num?)?.toDouble() ?? 0.0;
+    _budgetRollover = settings['budgetRollover'] as bool? ?? false;
+
+    final data = _storageService.loadAppData();
+    _activeBookId = data['activeBookId'] as String? ?? 'book_default';
+
+    _books = (data['books'] as List<dynamic>?)
+            ?.map((e) => BookModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    if (_books.isEmpty) {
+      _books = [
+        BookModel(
+          id: 'book_default',
+          name: 'حساب شخصی',
+          currency: _currency,
+          isDefault: true,
+          createdAt: DateTime.now(),
+        ),
+      ];
+    }
+
+    _accounts = (data['accounts'] as List<dynamic>?)
+            ?.map((e) => AccountModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _categories = (data['categories'] as List<dynamic>?)
+            ?.map((e) => CategoryModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _transactions = (data['transactions'] as List<dynamic>?)
+            ?.map((e) => TransactionModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _people = (data['people'] as List<dynamic>?)
+            ?.map((e) => PersonModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _loans = (data['loans'] as List<dynamic>?)
+            ?.map((e) => LoanModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _goals = (data['goals'] as List<dynamic>?)
+            ?.map((e) => GoalModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _assets = (data['assets'] as List<dynamic>?)
+            ?.map((e) => AssetModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _recurringRules = (data['recurringRules'] as List<dynamic>?)
+            ?.map((e) => RecurringRuleModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    notifyListeners();
+  }
+
+  Future<void> _persist() async {
+    final data = {
+      'activeBookId': _activeBookId,
+      'books': _books.map((e) => e.toJson()).toList(),
+      'accounts': _accounts.map((e) => e.toJson()).toList(),
+      'categories': _categories.map((e) => e.toJson()).toList(),
+      'transactions': _transactions.map((e) => e.toJson()).toList(),
+      'people': _people.map((e) => e.toJson()).toList(),
+      'loans': _loans.map((e) => e.toJson()).toList(),
+      'goals': _goals.map((e) => e.toJson()).toList(),
+      'assets': _assets.map((e) => e.toJson()).toList(),
+      'recurringRules': _recurringRules.map((e) => e.toJson()).toList(),
+    };
+    await _storageService.saveAppData(data);
+  }
+
+  Future<void> _persistSettings() async {
+    final settings = _storageService.loadSettings();
+    settings['isDarkMode'] = _isDarkMode;
+    settings['hasCompletedOnboarding'] = _hasCompletedOnboarding;
+    settings['defaultCurrency'] = _currency;
+    settings['appLanguage'] = _appLanguage;
+    settings['calendarType'] = _calendarType;
+    settings['isLoanNotificationEnabled'] = _isLoanNotificationEnabled;
+    settings['loanNotificationLeadDays'] = _loanNotificationLeadDays;
+    settings['monthlyBudget'] = _monthlyBudget;
+    settings['budgetRollover'] = _budgetRollover;
+    await _storageService.saveSettings(settings);
+  }
+
+  // UI Actions
+  void toggleTheme() {
+    _isDarkMode = !_isDarkMode;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void setLanguage(String lang) {
+    _appLanguage = lang;
+    if (lang == 'fa') {
+      _calendarType = 'jalali';
+    } else if (lang == 'en') {
+      _calendarType = 'gregorian';
+    }
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void setCalendarType(String cal) {
+    _calendarType = cal;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void setLoanNotificationsEnabled(bool enabled) {
+    _isLoanNotificationEnabled = enabled;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void setLoanNotificationLeadDays(int days) {
+    _loanNotificationLeadDays = days;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void toggleBalanceVisibility() {
+    _isBalanceHidden = !_isBalanceHidden;
+    notifyListeners();
+  }
+
+  void completeOnboarding() {
+    _hasCompletedOnboarding = true;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void setCurrency(String newCurrency) {
+    _currency = newCurrency;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void setMonthlyBudget(double budget) {
+    _monthlyBudget = budget;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void setBudgetRollover(bool rollover) {
+    _budgetRollover = rollover;
+    _persistSettings();
+    notifyListeners();
+  }
+
+  void switchBook(String bookId) {
+    _activeBookId = bookId;
+    _persist();
+    notifyListeners();
+  }
+
+  void setSearchQuery(String q) {
+    _searchQuery = q;
+    notifyListeners();
+  }
+
+  void setCategoryFilter(String? catId) {
+    _selectedCategoryFilter = catId;
+    notifyListeners();
+  }
+
+  void setTypeFilter(TransactionType? type) {
+    _selectedTypeFilter = type;
+    notifyListeners();
+  }
+
+  void setCalendarMonth(JalaliDate month) {
+    _selectedCalendarMonth = month;
+    notifyListeners();
+  }
+
+  // --- Transactions ---
+  Future<void> addTransaction(TransactionModel tx) async {
+    final scopedTx = (tx.bookId.isEmpty || tx.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? tx.copyWith(bookId: _activeBookId)
+        : tx;
+    _transactions.insert(0, scopedTx);
+
+    // Update Account Balances
+    if (scopedTx.type == TransactionType.expense) {
+      _updateAccountBalance(scopedTx.accountId, -scopedTx.amount);
+    } else if (scopedTx.type == TransactionType.income) {
+      _updateAccountBalance(scopedTx.accountId, scopedTx.amount);
+    } else if (scopedTx.type == TransactionType.transfer && scopedTx.targetAccountId != null) {
+      _updateAccountBalance(scopedTx.accountId, -scopedTx.amount);
+      _updateAccountBalance(scopedTx.targetAccountId!, scopedTx.amount);
+    } else if (scopedTx.type == TransactionType.debtRepayment && scopedTx.personId != null) {
+      _updateAccountBalance(scopedTx.accountId, -scopedTx.amount);
+      _adjustPersonDebt(scopedTx.personId!, scopedTx.amount);
+    }
+
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> deleteTransaction(String txId) async {
+    final index = _transactions.indexWhere((t) => t.id == txId);
+    if (index != -1) {
+      final tx = _transactions[index];
+      // Reverse balance change
+      if (tx.type == TransactionType.expense) {
+        _updateAccountBalance(tx.accountId, tx.amount);
+      } else if (tx.type == TransactionType.income) {
+        _updateAccountBalance(tx.accountId, -tx.amount);
+      } else if (tx.type == TransactionType.transfer && tx.targetAccountId != null) {
+        _updateAccountBalance(tx.accountId, tx.amount);
+        _updateAccountBalance(tx.targetAccountId!, -tx.amount);
+      } else if (tx.type == TransactionType.debtRepayment && tx.personId != null) {
+        _updateAccountBalance(tx.accountId, tx.amount);
+        _adjustPersonDebt(tx.personId!, -tx.amount);
+      }
+
+      _transactions.removeAt(index);
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  void _updateAccountBalance(String accountId, double delta) {
+    final idx = _accounts.indexWhere((a) => a.id == accountId);
+    if (idx != -1) {
+      final acc = _accounts[idx];
+      _accounts[idx] = acc.copyWith(balance: acc.balance + delta);
+    }
+  }
+
+  void _adjustPersonDebt(String personId, double amountPaid) {
+    final idx = _people.indexWhere((p) => p.id == personId);
+    if (idx != -1) {
+      final p = _people[idx];
+      // If I owed them (negative), paying reduces the debt closer to 0
+      double newBal = p.debtBalance;
+      if (p.debtBalance < 0) {
+        newBal += amountPaid;
+      } else {
+        newBal -= amountPaid;
+      }
+      _people[idx] = p.copyWith(debtBalance: newBal);
+    }
+  }
+
+  // --- Accounts ---
+  Future<void> addAccount(AccountModel account) async {
+    final scopedAcc = (account.bookId.isEmpty || account.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? account.copyWith(bookId: _activeBookId)
+        : account;
+    _accounts.add(scopedAcc);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateAccount(AccountModel account) async {
+    final idx = _accounts.indexWhere((a) => a.id == account.id);
+    if (idx != -1) {
+      _accounts[idx] = account;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteAccount(String accountId) async {
+    _accounts.removeWhere((a) => a.id == accountId);
+    await _persist();
+    notifyListeners();
+  }
+
+  // --- Categories ---
+  Future<void> addCategory(CategoryModel category) async {
+    _categories.add(category);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateCategory(CategoryModel category) async {
+    final idx = _categories.indexWhere((c) => c.id == category.id);
+    if (idx != -1) {
+      _categories[idx] = category;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteCategory(String categoryId) async {
+    _categories.removeWhere((c) => c.id == categoryId);
+    await _persist();
+    notifyListeners();
+  }
+
+  // --- People & Debts ---
+  Future<void> addPerson(PersonModel person) async {
+    final scopedPerson = (person.bookId.isEmpty || person.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? person.copyWith(bookId: _activeBookId)
+        : person;
+    _people.add(scopedPerson);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updatePerson(PersonModel person) async {
+    final idx = _people.indexWhere((p) => p.id == person.id);
+    if (idx != -1) {
+      _people[idx] = person;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deletePerson(String personId) async {
+    _people.removeWhere((p) => p.id == personId);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> settlePersonDebt(String personId) async {
+    final idx = _people.indexWhere((p) => p.id == personId);
+    if (idx != -1) {
+      final p = _people[idx];
+      _people[idx] = p.copyWith(debtBalance: 0.0);
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  // --- Loans ---
+  Future<void> addLoan(LoanModel loan) async {
+    final scopedLoan = (loan.bookId.isEmpty || loan.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? loan.copyWith(bookId: _activeBookId)
+        : loan;
+    _loans.add(scopedLoan);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateLoan(LoanModel loan) async {
+    final idx = _loans.indexWhere((l) => l.id == loan.id);
+    if (idx != -1) {
+      _loans[idx] = loan;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteLoan(String loanId) async {
+    _loans.removeWhere((l) => l.id == loanId);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> payLoanInstallment(String loanId, {String? accountId}) async {
+    final idx = _loans.indexWhere((l) => l.id == loanId);
+    if (idx != -1) {
+      final l = _loans[idx];
+      if (l.paidInstallments < l.totalInstallments) {
+        final targetAccountId = accountId ?? l.accountId;
+        _loans[idx] = l.copyWith(
+          paidInstallments: l.paidInstallments + 1,
+          accountId: targetAccountId,
+        );
+        if (targetAccountId != null && targetAccountId.isNotEmpty) {
+          _updateAccountBalance(targetAccountId, -l.installmentAmount);
+        }
+        await _persist();
+        notifyListeners();
+      }
+    }
+  }
+
+  // --- Goals ---
+  Future<void> addGoal(GoalModel goal) async {
+    final scopedGoal = (goal.bookId.isEmpty || goal.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? goal.copyWith(bookId: _activeBookId)
+        : goal;
+    _goals.add(scopedGoal);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateGoal(GoalModel goal) async {
+    final idx = _goals.indexWhere((g) => g.id == goal.id);
+    if (idx != -1) {
+      _goals[idx] = goal;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteGoal(String goalId) async {
+    _goals.removeWhere((g) => g.id == goalId);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> depositToGoal(String goalId, double amount, {String? accountId}) async {
+    final idx = _goals.indexWhere((g) => g.id == goalId);
+    if (idx != -1) {
+      final g = _goals[idx];
+      _goals[idx] = g.copyWith(currentAmount: g.currentAmount + amount);
+      if (accountId != null) {
+        _updateAccountBalance(accountId, -amount);
+      }
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  // --- Assets ---
+  Future<void> addAsset(AssetModel asset) async {
+    final scopedAsset = (asset.bookId.isEmpty || asset.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? asset.copyWith(bookId: _activeBookId)
+        : asset;
+    _assets.add(scopedAsset);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateAsset(AssetModel asset) async {
+    final idx = _assets.indexWhere((a) => a.id == asset.id);
+    if (idx != -1) {
+      _assets[idx] = asset;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteAsset(String assetId) async {
+    _assets.removeWhere((a) => a.id == assetId);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateAssetPrice(String assetId, double newUnitPrice) async {
+    final idx = _assets.indexWhere((a) => a.id == assetId);
+    if (idx != -1) {
+      _assets[idx] = _assets[idx].copyWith(unitCurrentPrice: newUnitPrice);
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  // --- Books ---
+  Future<void> addBook(String name) async {
+    final newBook = BookModel(
+      id: 'book_${DateTime.now().millisecondsSinceEpoch}',
+      name: name,
+      currency: _currency,
+      isDefault: false,
+      createdAt: DateTime.now(),
+    );
+    _books.add(newBook);
+    _activeBookId = newBook.id;
+    await _persist();
+    notifyListeners();
+  }
+
+  // --- Google Drive Cloud Backup ---
+  String? get googleDriveApiToken => _googleDriveService.apiAccessToken;
+
+  Future<void> setGoogleDriveApiToken(String? token) async {
+    await _googleDriveService.setApiAccessToken(token);
+    notifyListeners();
+  }
+
+  Future<void> setGoogleDriveFrequency(GoogleDriveBackupFrequency freq) async {
+    await _googleDriveService.setFrequency(freq);
+    notifyListeners();
+  }
+
+  Future<void> linkGoogleDrive(String email) async {
+    await _googleDriveService.linkGoogleAccount(email);
+    notifyListeners();
+  }
+
+  Future<void> disconnectGoogleDrive() async {
+    await _googleDriveService.disconnectGoogleAccount();
+    notifyListeners();
+  }
+
+  Future<GoogleDriveBackupResult> backupToGoogleDrive() async {
+    final backupData = exportBackup();
+    final result = await _googleDriveService.uploadBackupAndShare(
+      appDataJson: backupData,
+      accountEmail: _googleDriveService.linkedAccountEmail,
+    );
+    notifyListeners();
+    return result;
+  }
+
+  /// Picks and parses a backup file from Google Drive or device, validating checksum and extracting stats
+  Future<GoogleDriveRestoreResult> pickBackupFilePreview() async {
+    return await _googleDriveService.pickAndLoadBackupFile();
+  }
+
+  /// Loads and parses a backup file from local history path
+  Future<GoogleDriveRestoreResult> loadBackupFileFromPath(String path) async {
+    return await _googleDriveService.loadBackupFromFilePath(path);
+  }
+
+  /// Previews the latest cached backup snapshot
+  Future<GoogleDriveRestoreResult?> loadLatestBackupSnapshotPreview() async {
+    final payload = await _googleDriveService.downloadLatestBackup();
+    if (payload == null || payload.isEmpty) return null;
+    return _googleDriveService.parseAndValidateBackupContent(
+      payload,
+      fileName: _googleDriveService.lastFileName ?? 'latest_backup.json',
+    );
+  }
+
+  /// Applies verified backup payload to live database and reloads state
+  bool applyBackupRestore(String payload) {
+    final ok = importBackup(payload);
+    if (ok) {
+      notifyListeners();
+    }
+    return ok;
+  }
+
+  List<Map<String, dynamic>> getBackupHistory() {
+    return _googleDriveService.getBackupHistory();
+  }
+
+  Future<void> deleteBackupHistoryItem(int index) async {
+    await _googleDriveService.deleteBackupHistoryItem(index);
+    notifyListeners();
+  }
+
+  Future<GoogleDriveRestoreResult> pickAndRestoreFromDriveOrFile() async {
+    final result = await _googleDriveService.pickAndLoadBackupFile();
+    if (result.success && result.payload != null) {
+      final ok = importBackup(result.payload!);
+      if (ok) {
+        notifyListeners();
+        return GoogleDriveRestoreResult(
+          success: true,
+          message: result.message,
+          fileName: result.fileName,
+          payload: result.payload,
+          previewStats: result.previewStats,
+        );
+      } else {
+        return GoogleDriveRestoreResult(
+          success: false,
+          message: 'خطا در بارگذاری ساختار داده‌های پشتیبان در برنامه.',
+        );
+      }
+    }
+    return result;
+  }
+
+  Future<void> checkAndRunScheduledGoogleDriveBackup() async {
+    if (_googleDriveService.isBackupDue()) {
+      // Scheduled background check
+    }
+  }
+
+  Future<bool> restoreFromGoogleDrive() async {
+    final payload = await _googleDriveService.downloadLatestBackup();
+    if (payload == null || payload.isEmpty) return false;
+    final success = importBackup(payload);
+    return success;
+  }
+
+  // --- Backup & Restore ---
+  String exportBackup() => _storageService.exportBackup();
+
+  bool importBackup(String backupJson) {
+    final success = _storageService.importBackup(backupJson);
+    if (success) {
+      _loadState();
+    }
+    return success;
+  }
+
+  Future<void> resetAllData() async {
+    await _storageService.resetToDefaults();
+    _loadState();
+  }
+}

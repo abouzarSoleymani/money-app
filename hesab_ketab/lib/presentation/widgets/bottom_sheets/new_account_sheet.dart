@@ -1,0 +1,240 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/l10n.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/currency_formatter.dart';
+import '../../../data/models/account_model.dart';
+import '../../../providers/app_provider.dart';
+
+class NewAccountSheet extends StatefulWidget {
+  const NewAccountSheet({super.key});
+
+  @override
+  State<NewAccountSheet> createState() => _NewAccountSheetState();
+}
+
+class _NewAccountSheetState extends State<NewAccountSheet> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _balanceController = TextEditingController();
+  final TextEditingController _bankNameController = TextEditingController();
+  final TextEditingController _cardNumberController = TextEditingController();
+
+  AccountType _selectedType = AccountType.bankCard;
+  int _selectedColorValue = AppColors.entityColors[0].value;
+  bool _includeInTotal = true;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _balanceController.dispose();
+    _bankNameController.dispose();
+    _cardNumberController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveAccount() async {
+    final provider = context.read<AppProvider>();
+    final l10n = context.l10n;
+    final name = _nameController.text.trim();
+    if (name.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.enterAccountNamePrompt)),
+      );
+      return;
+    }
+
+    final balance = CurrencyFormatter.parseAmount(_balanceController.text);
+
+    final newAccount = AccountModel(
+      id: 'acc_${DateTime.now().millisecondsSinceEpoch}',
+      name: name,
+      type: _selectedType,
+      balance: balance,
+      currency: provider.currency,
+      colorValue: _selectedColorValue,
+      bankName: _bankNameController.text.trim().isNotEmpty ? _bankNameController.text.trim() : null,
+      cardNumber: _cardNumberController.text.trim().isNotEmpty ? _cardNumberController.text.trim() : null,
+      includeInTotal: _includeInTotal,
+      bookId: provider.activeBookId,
+    );
+
+    await provider.addAccount(newAccount);
+    if (!mounted) return;
+    Navigator.of(context).pop();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.accountCreatedSuccess)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<AppProvider>();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = context.l10n;
+    final currency = provider.currencyName;
+
+    return Padding(
+      padding: EdgeInsetsDirectional.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+        start: 20,
+        end: 20,
+        top: 12,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.emerald.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.account_balance_rounded, color: AppColors.emerald, size: 22),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  l10n.newAccountSheetTitle,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            // Account Name
+            TextField(
+              controller: _nameController,
+              decoration: InputDecoration(
+                labelText: l10n.accountNameLabel,
+                prefixIcon: const Icon(Icons.label_outline_rounded, size: 20),
+              ),
+            ),
+            const SizedBox(height: 14),
+            // Account Type Selector
+            DropdownButtonFormField<AccountType>(
+              value: _selectedType,
+              decoration: InputDecoration(
+                labelText: l10n.accountTypeLabel,
+                prefixIcon: const Icon(Icons.category_outlined, size: 20),
+              ),
+              dropdownColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+              items: [
+                DropdownMenuItem(value: AccountType.bankCard, child: Text(l10n.typeBankCard)),
+                DropdownMenuItem(value: AccountType.cash, child: Text(l10n.typeCash)),
+                DropdownMenuItem(value: AccountType.wallet, child: Text(l10n.typeWallet)),
+                DropdownMenuItem(value: AccountType.gold, child: Text(l10n.typeGold)),
+                DropdownMenuItem(value: AccountType.crypto, child: Text(l10n.typeCrypto)),
+                DropdownMenuItem(value: AccountType.savings, child: Text(l10n.typeSavings)),
+              ],
+              onChanged: (val) {
+                if (val != null) setState(() => _selectedType = val);
+              },
+            ),
+            const SizedBox(height: 14),
+            // Initial Balance
+            TextField(
+              controller: _balanceController,
+              keyboardType: TextInputType.number,
+              inputFormatters: const [ThousandsSeparatorInputFormatter()],
+              decoration: InputDecoration(
+                labelText: l10n.initialBalanceLabel,
+                hintText: '۰',
+                suffixText: currency,
+                prefixIcon: const Icon(Icons.money_rounded, size: 20),
+              ),
+            ),
+            if (_selectedType == AccountType.bankCard) ...[
+              const SizedBox(height: 14),
+              TextField(
+                controller: _bankNameController,
+                decoration: InputDecoration(
+                  labelText: l10n.bankNameOptional,
+                  prefixIcon: const Icon(Icons.account_balance_rounded, size: 20),
+                ),
+              ),
+              const SizedBox(height: 14),
+              TextField(
+                controller: _cardNumberController,
+                decoration: InputDecoration(
+                  labelText: l10n.cardNumberOptional,
+                  prefixIcon: const Icon(Icons.credit_card_rounded, size: 20),
+                ),
+              ),
+            ],
+            const SizedBox(height: 16),
+            // Color Selector
+            Text(
+              l10n.accountColorLabel,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 40,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: AppColors.entityColors.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (context, idx) {
+                  final color = AppColors.entityColors[idx];
+                  final isSelected = color.value == _selectedColorValue;
+                  return InkWell(
+                    onTap: () => setState(() => _selectedColorValue = color.value),
+                    customBorder: const CircleBorder(),
+                    child: Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: color,
+                        shape: BoxShape.circle,
+                        border: isSelected ? Border.all(color: Colors.white, width: 3) : null,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 16),
+            // Include In Total Switch
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.includeInTotalBalance, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+              subtitle: Text(
+                l10n.includeInTotalDesc,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? AppColors.textTertiaryDark : AppColors.textTertiaryLight,
+                ),
+              ),
+              value: _includeInTotal,
+              activeColor: AppColors.emerald,
+              onChanged: (val) => setState(() => _includeInTotal = val),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _saveAccount,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.emerald,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                elevation: 0,
+              ),
+              child: Text(l10n.saveAndCreateAccount, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
+      ),
+    );
+  }
+}
