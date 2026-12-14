@@ -226,7 +226,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
 
               // List Count Header
               Text(
-                '${l10n.transactionsCount}: ${CurrencyFormatter.formatNumber(displayTxs.length, usePersianDigits: isPersian)}',
+                '${l10n.transactionsCount}: ${CurrencyFormatter.formatDigits(displayTxs.length, usePersianDigits: isPersian)}',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

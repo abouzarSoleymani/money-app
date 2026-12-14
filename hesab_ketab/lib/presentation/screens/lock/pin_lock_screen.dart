@@ -240,7 +240,7 @@ class _PinLockScreenState extends State<PinLockScreen> with SingleTickerProvider
                     child: Text(
                       pinLength == 0
                           ? l10n.enter4Digits
-                          : l10n.digitsRemaining(CurrencyFormatter.formatNumber(4 - pinLength, usePersianDigits: isPersian)),
+                          : l10n.digitsRemaining(CurrencyFormatter.formatDigits(4 - pinLength, usePersianDigits: isPersian)),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

@@ -1,0 +1,398 @@
+{
+  "timestamp": "20261214-142428-aef4a2",
+  "created_at": "2026-12-14T10:54:28Z",
+  "reason": "install",
+  "lock_before": null,
+  "entries": [
+    {
+      "path": "AGENTS.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/kernel/AUDIT.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/kernel/DEEP-REFERENCE.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": "scripts/env_doctor.py",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/architecture",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/code-quality",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/testing",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/debugging",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/security",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/production",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/tool-checks/bmad.py",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": "_bmad/custom/rules.toml",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/tool-checks/rtk.py",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".rtk/filters.toml",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/tool-checks/caveman.py",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/tool-checks/graphify.py",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".graphifyignore",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/composition-patterns",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/react-best-practices",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/react-expert",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/react-forms-validation",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/react-server-state",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/react-testing",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/react-ui-architecture",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/web-design-guidelines",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/web-design-guidelines-offline",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/rules/react-rules.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/rules/web-bilingual-rtl.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": "scripts/check_web_l10n_integrity.py",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/api-design",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/next-app-router-expert",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/next-bundle-optimizer",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/next-cache-components-adoption",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/rules/nextjs-rules.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/angular-architecture",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/angular-forms-state",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/angular-performance-a11y",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/angular-signals-rxjs",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/angular-testing",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/rules/angular-rules.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/knowledge/database",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/dart-add-unit-test",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/dart-fix-runtime-errors",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/dart-run-static-analysis",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/dart-use-pattern-matching",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-add-integration-test",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-add-widget-test",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-apply-architecture-best-practices",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-build-responsive-layout",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-expert",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-fix-layout-issues",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-implement-json-serialization",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-local-first-drift",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/flutter-networking-auth",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/ui-ux-pro-max",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/rules/flutter-rules.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/rules/flutter-bilingual-rtl.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": "scripts/check_l10n_integrity.py",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/nestjs-database",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/nestjs-expert",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/nestjs-production",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/nestjs-security-auth",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/skills/nestjs-testing-e2e",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agents/rules/nestjs-rules.md",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    },
+    {
+      "path": ".agent",
+      "existed": false,
+      "is_symlink": false,
+      "is_dir": false
+    }
+  ]
+}

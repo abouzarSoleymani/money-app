@@ -39,19 +39,40 @@ class LoanModel {
   bool get isFullyPaid => paidInstallments >= totalInstallments;
   double get progressRatio => totalInstallments > 0 ? (paidInstallments / totalInstallments) : 0.0;
 
-  DateTime get endDate => DateTime(startDate.year, startDate.month + totalInstallments, startDate.day);
-
-  DateTime get nextDueDate {
-    final nextMonthIndex = paidInstallments;
-    final year = startDate.year + (startDate.month + nextMonthIndex - 1) ~/ 12;
-    final month = ((startDate.month + nextMonthIndex - 1) % 12) + 1;
-    final day = dueDay.clamp(1, 28);
-    return DateTime(year, month, day);
+  /// Computes the Gregorian date for an installment at [installmentOffset] (0 = 1st installment)
+  /// from [startDate], shifting the 1st installment to next month if [dueDay] already passed in
+  /// [startDate]'s month, and clamping [dueDay] to the actual length of the target month.
+  static DateTime computeGregorianInstallmentDate(DateTime startDate, int installmentOffset, int dueDay) {
+    final startMonthDays = DateTime(startDate.year, startDate.month + 1, 0).day;
+    final clampedStartDue = dueDay.clamp(1, startMonthDays);
+    final firstOffset = clampedStartDue < startDate.day ? 1 : 0;
+    final firstOfTarget = DateTime(startDate.year, startDate.month + firstOffset + installmentOffset, 1);
+    final daysInMonth = DateTime(firstOfTarget.year, firstOfTarget.month + 1, 0).day;
+    return DateTime(firstOfTarget.year, firstOfTarget.month, dueDay.clamp(1, daysInMonth));
   }
 
+  /// Computes the Jalali date for an installment at [installmentOffset] (0 = 1st installment)
+  /// from [startDate], shifting the 1st installment to next month if [dueDay] already passed in
+  /// [startDate]'s month, and clamping [dueDay] to the actual length of the target month.
+  static JalaliDate computeJalaliInstallmentDate(DateTime startDate, int installmentOffset, int dueDay) {
+    final startJ = JalaliDate.fromDateTime(startDate);
+    final startMonthDays = JalaliDate.daysInMonth(startJ.year, startJ.month);
+    final clampedStartDue = dueDay.clamp(1, startMonthDays);
+    final firstOffset = clampedStartDue < startJ.day ? 1 : 0;
+    final baseJ = startJ.addMonths(firstOffset + installmentOffset);
+    final maxD = JalaliDate.daysInMonth(baseJ.year, baseJ.month);
+    return JalaliDate(baseJ.year, baseJ.month, dueDay.clamp(1, maxD));
+  }
+
+  int get _lastInstallmentOffset => totalInstallments > 0 ? totalInstallments - 1 : 0;
+
+  DateTime get endDate => computeGregorianInstallmentDate(startDate, _lastInstallmentOffset, dueDay);
+
+  DateTime get nextDueDate => computeGregorianInstallmentDate(startDate, paidInstallments, dueDay);
+
   String get jalaliStartDate => JalaliDate.fromDateTime(startDate).formatShort();
-  String get jalaliEndDate => JalaliDate.fromDateTime(endDate).formatShort();
-  String get jalaliNextDueDate => JalaliDate.fromDateTime(nextDueDate).formatShort();
+  String get jalaliEndDate => computeJalaliInstallmentDate(startDate, _lastInstallmentOffset, dueDay).formatShort();
+  String get jalaliNextDueDate => computeJalaliInstallmentDate(startDate, paidInstallments, dueDay).formatShort();
 
   LoanModel copyWith({
     String? id,

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0c141d;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#29313b", "on-primary-container": "#004736", "primary-container": "#3fbc99", "outline": "#86948d", "tertiary-container": "#c9a437", "surface": "#0c141d", "on-surface-variant": "#bccac2", "tertiary": "#eac252", "on-secondary-fixed-variant": "#852400", "primary": "#63dbb6", "outline-variant": "#3d4944", "surface-container-high": "#232b34", "on-secondary": "#5e1700", "on-tertiary-fixed-variant": "#584400", "error-container": "#93000a", "surface-bright": "#323a44", "secondary": "#ffb59e", "on-secondary-container": "#ffa083", "primary-fixed-dim": "#63dbb6", "on-tertiary": "#3d2e00", "on-secondary-fixed": "#3a0b00", "surface-container-highest": "#2d353f", "surface-container-low": "#141c25", "secondary-fixed-dim": "#ffb59e", "surface-dim": "#0c141d", "surface-variant": "#2d353f", "error": "#ffb4ab", "on-background": "#dbe3f0", "tertiary-fixed-dim": "#eac252", "on-primary-fixed-variant": "#00513f", "on-primary": "#00382a", "on-tertiary-container": "#4d3b00", "surface-container-lowest": "#070f18", "on-primary-fixed": "#002118", "surface-tint": "#63dbb6", "on-tertiary-fixed": "#241a00", "inverse-primary": "#006b54", "secondary-container": "#892500", "inverse-surface": "#dbe3f0", "secondary-fixed": "#ffdbd0", "on-surface": "#dbe3f0", "tertiary-fixed": "#ffdf90", "on-error": "#690005", "surface-container": "#18202a", "on-error-container": "#ffdad6", "background": "#0c141d", "primary-fixed": "#81f8d2" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "gutter-mobile": "0.75rem", "space-xl": "2.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin-mobile": "1rem" }, "fontFamily": { "display-hero-mobile": ["Plus Jakarta Sans"], "body-sm": ["Be Vietnam Pro"], "currency-numeral": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Be Vietnam Pro"], "body-lg": ["Be Vietnam Pro"] }, "fontSize": { "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "currency-numeral": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "600" }], "display-hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><img alt="HesabKetab Brand Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Ww0zsdep3G4JtNAMgJQFLtXl6nyuAz1tE3lc1JJlqATm3LECtSsR22VMEMdddTtOF42t4lgu9oNEjkI6tWbw9JWK_Kbeup_7mNmXrfK85ULiNkyLYdfPD2a_T37HjKrUgIs-dD-4_a70R2r5LFFok7Fjr64GGj4Fg4EBNuFEphlNhvXVtFVImHMQfFG7-Hi8BoukYnRhXrAtxuK8g_DMMoip7FZw4npnyYYut9LNgHvA"/><span class="font-headline-sm text-headline-sm text-on-surface font-bold">حساب کتاب</span><span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:inline">| Transactions</span></div><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high/80 text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-primary">book_2</span><span>دفتر شخصی</span></div><div class="hidden xs:flex items-center px-2 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] ml-1 text-tertiary">calendar_today</span><span>۲۸ اردیبهشت</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 px-gutter-mobile bg-surface"><div class="flex flex-col w-full gap-space-md">
+<!-- Search & Receipt OCR Bar -->
+<section class="flex items-center gap-space-xs mt-space-xs">
+<div class="flex-1 flex items-center bg-surface-container-high rounded-full px-space-md py-2.5 shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] ml-space-xs">search</span>
+<input class="w-full bg-transparent text-on-surface placeholder:text-on-surface-variant text-body-sm font-body-sm focus:outline-none" id="txSearchInput" placeholder="جستجو در شرح، مبلغ، یا دسته‌بندی..." type="text"/>
+<button aria-label="پاک کردن" class="text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<button class="w-11 h-11 rounded-full bg-surface-container-high text-primary flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="simulateOcrScan()" title="اسکن هوشمند فاکتور یا رسید" type="button">
+<span class="material-symbols-outlined text-[22px]">document_scanner</span>
+</button>
+</section>
+<!-- Filter Chips (Horizontal Scroll) -->
+<section class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
+<button class="filter-chip px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0 transition-transform active:scale-95" data-filter="all">
+      همه تراکنش‌ها
+    </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-transform active:scale-95 flex items-center gap-1" data-filter="expense">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+      هزینه‌ها
+    </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-transform active:scale-95 flex items-center gap-1" data-filter="income">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+      درآمدها
+    </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-transform active:scale-95" data-filter="transfer">
+      انتقال‌ها
+    </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-transform active:scale-95" data-filter="debt">
+      قرض و بدهی
+    </button>
+</section>
+<!-- Segmented View Toggle (Calendar Matrix vs Timeline) -->
+<div class="p-1 rounded-full bg-surface-container-lowest flex items-center shadow-inner">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-primary shadow-sm transition-all" id="btnCalendarView" onclick="toggleView('calendar')">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>تقویم جلالی</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-label-md text-label-md text-on-surface-variant transition-all hover:text-on-surface" id="btnListView" onclick="toggleView('list')">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+<span>فهرست روزانه</span>
+</button>
+</div>
+<!-- Jalali 33-Year Precise Calendar Card Module -->
+<section class="bg-surface-container-low rounded-lg p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden" id="calendarMatrixCard">
+<!-- Atmospheric Brand Glow in Calendar Backdrop -->
+<div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<!-- Month & Navigation Bar -->
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">آبان ۱۴۰۴</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-tertiary">سال عادی جلالی</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center hover:text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center hover:text-on-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+</div>
+</div>
+<!-- Weekday Header Row -->
+<div class="grid grid-cols-7 gap-1 text-center font-label-md text-label-md text-on-surface-variant py-1 bg-surface-container-lowest/50 rounded">
+<span>ش</span>
+<span>ی</span>
+<span>د</span>
+<span>س</span>
+<span>چ</span>
+<span>پ</span>
+<span class="text-secondary font-bold">ج</span>
+</div>
+<!-- Jalali Day Grid Matrix -->
+<div class="grid grid-cols-7 gap-1 text-center font-body-sm text-body-sm pt-1">
+<!-- Trailing from previous month -->
+<div class="py-2 rounded flex flex-col items-center justify-center opacity-30 text-on-surface-variant">
+<span>۲۷</span>
+</div>
+<div class="py-2 rounded flex flex-col items-center justify-center opacity-30 text-on-surface-variant">
+<span>۲۸</span>
+</div>
+<div class="py-2 rounded flex flex-col items-center justify-center opacity-30 text-on-surface-variant">
+<span>۲۹</span>
+</div>
+<div class="py-2 rounded flex flex-col items-center justify-center opacity-30 text-on-surface-variant">
+<span>۳۰</span>
+</div>
+<!-- Days of Aban -->
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5 text-secondary">
+<span class="font-label-md text-label-md font-bold">۳</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<!-- Current Day: دوشنبه ۴ آبان (Active Highlighted Glass Cell) -->
+<div class="py-1.5 rounded-lg bg-surface-container-high flex flex-col items-center justify-center gap-0.5 shadow-sm ring-2 ring-primary">
+<span class="font-label-md text-label-md font-bold text-primary">۴</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary animate-pulse"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۵</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۶</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۷</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۸</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۹</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5 text-secondary">
+<span class="font-label-md text-label-md font-bold">۱۰</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۱</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۲</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۳</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۴</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۵</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۶</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5 text-secondary">
+<span class="font-label-md text-label-md font-bold">۱۷</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۸</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۱۹</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۰</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۱</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۲</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۳</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5 text-secondary">
+<span class="font-label-md text-label-md font-bold">۲۴</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۵</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۶</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۷</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۸</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۲۹</span>
+<div class="h-1"></div>
+</div>
+<div class="py-1.5 rounded bg-surface-container/40 flex flex-col items-center justify-center gap-0.5">
+<span class="font-label-md text-label-md">۳۰</span>
+<div class="flex gap-0.5 h-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+</div>
+</div>
+<!-- Next month pad -->
+<div class="py-2 rounded flex flex-col items-center justify-center opacity-30 text-on-surface-variant">
+<span>۱</span>
+</div>
+</div>
+<!-- Calendar Legend & Month Summary Pill -->
+<div class="flex items-center justify-between pt-space-xs text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span>درآمد</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span>هزینه</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface">خالص آبان: <span class="text-primary font-bold dir-ltr">+۴۱,۸۰۰,۰۰۰</span> تومان</span>
+</div>
+</section>
+<!-- Grouped Daily Transactions Breakdown -->
+<section class="flex flex-col gap-space-md">
+<!-- Day Group 1: امروز (دوشنبه ۴ آبان) -->
+<div class="flex flex-col gap-space-xs">
+<!-- Group Header -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">امروز - دوشنبه ۴ آبان</span>
+</div>
+<div class="px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">
+          مجموع: -۱,۷۰۰,۰۰۰ تومان
+        </div>
+</div>
+<!-- Transaction Card 1: تره‌بار -->
+<div class="group relative bg-surface-container-low hover:bg-surface-container rounded-lg p-space-md shadow-sm transition-all flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">میوه و تره‌بار تجریش</span>
+<span class="material-symbols-outlined text-[14px] text-tertiary" title="دارای فاکتور تصویری">receipt</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>۱۴:۲۲</span>
+<span>•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm">کارت سامان</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-1">
+<span class="font-currency-numeral text-currency-numeral text-on-surface font-bold text-left">-۴۸۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+<!-- Transaction Card 2: اسنپ و تپسی -->
+<div class="group relative bg-surface-container-low hover:bg-surface-container rounded-lg p-space-md shadow-sm transition-all flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[22px]">local_taxi</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">سفر با اسنپ (ونک به جردن)</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>۱۱:۰۵</span>
+<span>•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm">پرداخت نقد</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-1">
+<span class="font-currency-numeral text-currency-numeral text-on-surface font-bold text-left">-۱۲۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+<!-- Transaction Card 3: پرداخت قسط وام -->
+<div class="group relative bg-surface-container-low hover:bg-surface-container rounded-lg p-space-md shadow-sm transition-all flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[22px]">account_balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">قسط وام قرض‌الحسنه مهر</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>۰۹:۱۵</span>
+<span>•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm">بدهی بانکی</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-1">
+<span class="font-currency-numeral text-currency-numeral text-on-surface font-bold text-left">-۱,۱۰۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+</div>
+<!-- Day Group 2: دیروز (یکشنبه ۳ آبان) -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<!-- Group Header -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant"></span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">دیروز - یکشنبه ۳ آبان</span>
+</div>
+<div class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
+          مجموع: +۴۳,۵۰۰,۰۰۰ توما��
+        </div>
+</div>
+<!-- Transaction Card 4: حقوق و پاداش دریافتی (Large Income Highlight) -->
+<div class="group relative bg-surface-container-low hover:bg-surface-container rounded-lg p-space-md shadow-sm transition-all flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">حقوق و پاداش مهرماه</span>
+<span class="w-2 h-2 rounded-full bg-primary" title="واریز قطعی شاپرک"></span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>۱۸:۴۵</span>
+<span>•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm">بانک پاسارگاد</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-1">
+<span class="font-currency-numeral text-currency-numeral text-primary font-bold text-left">+۴۵,۰۰۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+<!-- Transaction Card 5: خرید کتاب و آموزش -->
+<div class="group relative bg-surface-container-low hover:bg-surface-container rounded-lg p-space-md shadow-sm transition-all flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">خرید دوره طراحی دیزاین سیستم</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>۱۴:۱۰</span>
+<span>•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm">آموزش و رشد فردی</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-1">
+<span class="font-currency-numeral text-currency-numeral text-on-surface font-bold text-left">-۱,۵۰۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+</div>
+<!-- Receipt Thumbnail Preview & Quick Note Trigger Banner -->
+<div class="bg-surface-container-high/60 rounded-lg p-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-DEFAULT bg-surface-container-highest overflow-hidden flex items-center justify-center shrink-0">
+<img class="w-full h-full object-cover opacity-80" data-alt="Close up dark glass aesthetic of a thermal printed paper receipt folded carefully with crisp Persian numerals and green verified stamp on obsidian stone surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtNFUTmIOtKIoZMYGZEXve14XJNf_0jyASshUrc4ti44U03yKpnNbm7TL_I-h2ClAWqJ5DMzP4PR9OID4q0j9oO9SFa5Kes1cEUOb3v8b31M3QMJTJpHB4ukO0E-IUw2x0a9SfGHeGN4KhCv7Oa2OunfKbIGGTP2wLuQYFq1dSgRK9uRHR2lnnOZ_-vqvquodFTtw9DA7le2GgEeZHwKjHR487Kl_3kzfY6M3apvSN"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">آخرین رسید ثبت‌شده</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">فاکتور سوپرمارکت به مبلغ ۴۸۰,۰۰۰ تومان تایید شد</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm shrink-0 flex items-center gap-1 active:scale-95 transition-transform">
+<span>مشاهده</span>
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+</button>
+</div>
+</section>
+</div>
+<script>
+  function toggleView(mode) {
+    const calendarCard = document.getElementById('calendarMatrixCard');
+    const btnCal = document.getElementById('btnCalendarView');
+    const btnList = document.getElementById('btnListView');
+
+    if (mode === 'calendar') {
+      calendarCard.classList.remove('hidden');
+      btnCal.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-primary shadow-sm transition-all';
+      btnList.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-label-md text-label-md text-on-surface-variant transition-all hover:text-on-surface';
+    } else {
+      calendarCard.classList.add('hidden');
+      btnList.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-primary shadow-sm transition-all';
+      btnCal.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-label-md text-label-md text-on-surface-variant transition-all hover:text-on-surface';
+    }
+  }
+
+  // Filter chips active toggle
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        c.className = 'filter-chip px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-transform active:scale-95 flex items-center gap-1';
+      });
+      this.className = 'filter-chip px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0 transition-transform active:scale-95';
+    });
+  });
+
+  function simulateOcrScan() {
+    const input = document.getElementById('txSearchInput');
+    input.placeholder = 'در حال پردازش تصویر رسید...';
+    setTimeout(() => {
+      input.placeholder = 'رسید تایید شد: هایپراستار (۶۵۰,۰۰۰ تومان)';
+      setTimeout(() => {
+        input.placeholder = 'جستجو در شرح، مبلغ، یا دسته‌بندی...';
+      }, 3000);
+    }, 1200);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.35)]" data-active-classes="text-primary font-bold"><div class="relative flex items-center justify-around h-16 px-gutter-mobile"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">خانه</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-14 transition-colors text-primary font-bold" data-path="transactions" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">تراکنش‌ها</span></a><div class="relative -top-5 flex items-center justify-center"><a aria-label="تراکنش جدید" class="w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_0_24px_rgba(99,219,182,0.45)] flex items-center justify-center transition-transform active:scale-95" data-path="quick-add" href="#"><span class="material-symbols-outlined text-[30px]">add</span></a></div><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[24px]">donut_large</span><span class="font-label-sm text-label-sm mt-0.5">گزارش‌ها</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="font-label-sm text-label-sm mt-0.5">تنظیمات</span></a></div></nav></body></html>

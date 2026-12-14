@@ -42,11 +42,11 @@ class JalaliCalendarWidget extends StatelessWidget {
 
     // Header Month/Year display
     final String headerMonthYear = isJalali
-        ? '${selectedMonth.monthName} ${CurrencyFormatter.formatNumber(selectedMonth.year, usePersianDigits: isPersian)}'
+        ? '${selectedMonth.monthName} ${CurrencyFormatter.formatDigits(selectedMonth.year, usePersianDigits: isPersian)}'
         : () {
             final dt = selectedMonth.toDateTime();
             final monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            return '${monthsEn[dt.month - 1]} ${dt.year}';
+            return '${monthsEn[dt.month - 1]} ${CurrencyFormatter.formatDigits(dt.year, usePersianDigits: isPersian)}';
           }();
 
     return Container(
@@ -168,7 +168,7 @@ class JalaliCalendarWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        CurrencyFormatter.formatNumber(dayNumber, usePersianDigits: isPersian),
+                        CurrencyFormatter.formatDigits(dayNumber, usePersianDigits: isPersian),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: (isSelected || isToday) ? FontWeight.w700 : FontWeight.w500,

@@ -59,6 +59,13 @@ class CurrencyFormatter {
     return res;
   }
 
+  /// Format a non-monetary integer/identifier (e.g. calendar year, day, count, index)
+  /// with optional Persian digits and NO thousands comma separator.
+  static String formatDigits(dynamic value, {bool usePersianDigits = true}) {
+    final raw = value.toString();
+    return usePersianDigits ? toPersianDigits(raw) : raw;
+  }
+
   /// Format a numeric amount with thousands comma separators and optional Persian digits
   static String formatNumber(num amount, {bool usePersianDigits = true, int decimalDigits = 0}) {
     final formatter = NumberFormat.decimalPattern();

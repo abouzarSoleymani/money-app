@@ -1,0 +1,68 @@
+# Merged Project-Local RTK Filters (multi-stack install, md-files v4.0.10)
+# Activate once with: `rtk trust`
+
+schema_version = 1
+# Project-local RTK custom filters for React / Next.js / Vite repositories (md-files v4.0.0)
+# Deployed to `.rtk/filters.toml`. Activate once with: `rtk trust`
+
+
+[filters.vite-or-next-build]
+match_command = '^(npx |pnpm |yarn |npm run )?(vite|next) build'
+strip_ansi = true
+strip_lines_matching = ['^\s*$', '^\s*transforming \(\d+\)']
+max_lines = 70
+
+[filters.vitest-run]
+match_command = '^(npx |pnpm |yarn )?vitest'
+strip_ansi = true
+strip_lines_matching = ['^\s*$']
+max_lines = 80
+
+# Project-local RTK custom filters for Angular / TypeScript repositories (md-files v3.3.0)
+# Deployed to `.rtk/filters.toml`. Activate once with: `rtk trust`
+
+
+[filters.ng-build]
+match_command = '^(npx )?ng build'
+strip_ansi = true
+strip_lines_matching = ['^\s*- Generating ', '^\s*✔ Browser application bundle', '^\s*$']
+max_lines = 60
+
+[filters.ng-lint]
+match_command = '^(npx )?ng lint'
+strip_ansi = true
+max_lines = 80
+on_empty = "ng lint: 0 issues"
+
+# Project-local RTK custom filters for Flutter / Dart repositories (md-files v3.3.0)
+# Deployed to `.rtk/filters.toml`. Activate once with: `rtk trust`
+
+
+[filters.flutter-analyze]
+match_command = '^flutter analyze'
+strip_ansi = true
+strip_lines_matching = ['^Analyzing ', '^\s*$']
+max_lines = 80
+on_empty = "flutter analyze: 0 issues"
+
+[filters.dart-format-check]
+match_command = '^dart format --output=none --set-exit-if-changed'
+strip_ansi = true
+max_lines = 40
+on_empty = "dart format: clean"
+
+# Project-local RTK custom filters for NestJS / TypeScript Backend repositories (md-files v4.0.0)
+# Deployed to `.rtk/filters.toml`. Activate once with: `rtk trust`
+
+
+[filters.nest-build]
+match_command = '^(npx |pnpm |yarn )?nest build'
+strip_ansi = true
+strip_lines_matching = ['^\s*$']
+max_lines = 60
+
+[filters.jest-run]
+match_command = '^(npx |pnpm |yarn )?jest'
+strip_ansi = true
+strip_lines_matching = ['^\s*$']
+max_lines = 80

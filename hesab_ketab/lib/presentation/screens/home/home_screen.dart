@@ -989,7 +989,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     if (provider.accounts.isNotEmpty)
                       Text(
-                        '(${CurrencyFormatter.formatNumber(provider.accounts.length, usePersianDigits: isPersian)} ${l10n.accountsCount})',
+                        '(${CurrencyFormatter.formatDigits(provider.accounts.length, usePersianDigits: isPersian)} ${l10n.accountsCount})',
                         style: TextStyle(
                           fontSize: 12,
                           color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
@@ -1731,7 +1731,7 @@ class HomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${l10n.budgetSpent}: ${CurrencyFormatter.formatAmount(spent, currency: currency, usePersianDigits: isPersian)} (${CurrencyFormatter.formatNumber((progress * 100).toInt(), usePersianDigits: isPersian)}٪)',
+                '${l10n.budgetSpent}: ${CurrencyFormatter.formatAmount(spent, currency: currency, usePersianDigits: isPersian)} (${CurrencyFormatter.formatDigits((progress * 100).toInt(), usePersianDigits: isPersian)}٪)',
                 style: TextStyle(
                   fontSize: 11,
                   color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
@@ -2202,7 +2202,7 @@ class HomeScreen extends StatelessWidget {
                               style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.emerald),
                             ),
                             Text(
-                              '${CurrencyFormatter.formatNumber((progress * 100).toInt(), usePersianDigits: isPersian)}٪',
+                              '${CurrencyFormatter.formatDigits((progress * 100).toInt(), usePersianDigits: isPersian)}٪',
                               style: TextStyle(fontSize: 10, color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight),
                             ),
                           ],

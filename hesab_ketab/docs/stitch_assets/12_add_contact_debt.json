@@ -1,0 +1,17 @@
+{
+  "name": "projects/12694634887933147315/screens/01d2eec22a0c4a0ab48694de2fc7d241",
+  "title": "کشوی ثبت شخص و طرف حساب (Add Contact & Debt)",
+  "screenshot": {
+    "name": "projects/12694634887933147315/screens/01d2eec22a0c4a0ab48694de2fc7d241/fileEntries/screenshot",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f28c6abe10e023bda62a03a434d:download",
+    "mimeType": "image/png"
+  },
+  "htmlCode": {
+    "name": "projects/12694634887933147315/screens/01d2eec22a0c4a0ab48694de2fc7d241/fileEntries/html",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/01d2eec22a0c4a0ab48694de2fc7d241:download",
+    "mimeType": "text/html"
+  },
+  "width": "780",
+  "height": "2732",
+  "deviceType": "MOBILE"
+}

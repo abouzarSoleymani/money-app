@@ -1,0 +1,17 @@
+{
+  "deviceType": "MOBILE",
+  "height": "1768",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/1435308cafbd4631803b3c7cc31e5d42:download",
+    "mimeType": "text/html",
+    "name": "projects/12694634887933147315/screens/1435308cafbd4631803b3c7cc31e5d42/fileEntries/html"
+  },
+  "name": "projects/12694634887933147315/screens/1435308cafbd4631803b3c7cc31e5d42",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f8958e8faf00479fc6e3d3d04fd:download",
+    "mimeType": "image/png",
+    "name": "projects/12694634887933147315/screens/1435308cafbd4631803b3c7cc31e5d42/fileEntries/screenshot"
+  },
+  "title": "پد امنیتی و پین‌کد لمسی (Tactile PIN Keypad)",
+  "width": "780"
+}

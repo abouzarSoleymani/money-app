@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0c141d;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#29313b", "on-primary-container": "#004736", "primary-container": "#3fbc99", "outline": "#86948d", "tertiary-container": "#c9a437", "surface": "#0c141d", "on-surface-variant": "#bccac2", "tertiary": "#eac252", "on-secondary-fixed-variant": "#852400", "primary": "#63dbb6", "outline-variant": "#3d4944", "surface-container-high": "#232b34", "on-secondary": "#5e1700", "on-tertiary-fixed-variant": "#584400", "error-container": "#93000a", "surface-bright": "#323a44", "secondary": "#ffb59e", "on-secondary-container": "#ffa083", "primary-fixed-dim": "#63dbb6", "on-tertiary": "#3d2e00", "on-secondary-fixed": "#3a0b00", "surface-container-highest": "#2d353f", "surface-container-low": "#141c25", "secondary-fixed-dim": "#ffb59e", "surface-dim": "#0c141d", "surface-variant": "#2d353f", "error": "#ffb4ab", "on-background": "#dbe3f0", "tertiary-fixed-dim": "#eac252", "on-primary-fixed-variant": "#00513f", "on-primary": "#00382a", "on-tertiary-container": "#4d3b00", "surface-container-lowest": "#070f18", "on-primary-fixed": "#002118", "surface-tint": "#63dbb6", "on-tertiary-fixed": "#241a00", "inverse-primary": "#006b54", "secondary-container": "#892500", "inverse-surface": "#dbe3f0", "secondary-fixed": "#ffdbd0", "on-surface": "#dbe3f0", "tertiary-fixed": "#ffdf90", "on-error": "#690005", "surface-container": "#18202a", "on-error-container": "#ffdad6", "background": "#0c141d", "primary-fixed": "#81f8d2" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "gutter-mobile": "0.75rem", "space-xl": "2.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin-mobile": "1rem" }, "fontFamily": { "display-hero-mobile": ["Plus Jakarta Sans"], "body-sm": ["Be Vietnam Pro"], "currency-numeral": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Be Vietnam Pro"], "body-lg": ["Be Vietnam Pro"] }, "fontSize": { "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "currency-numeral": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "600" }], "display-hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><img alt="HesabKetab Brand Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Ww0zsdep3G4JtNAMgJQFLtXl6nyuAz1tE3lc1JJlqATm3LECtSsR22VMEMdddTtOF42t4lgu9oNEjkI6tWbw9JWK_Kbeup_7mNmXrfK85ULiNkyLYdfPD2a_T37HjKrUgIs-dD-4_a70R2r5LFFok7Fjr64GGj4Fg4EBNuFEphlNhvXVtFVImHMQfFG7-Hi8BoukYnRhXrAtxuK8g_DMMoip7FZw4npnyYYut9LNgHvA"/><span class="font-headline-sm text-headline-sm text-on-surface font-bold">حساب کتاب</span><span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:inline">| Analytics</span></div><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high/80 text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-primary">book_2</span><span>دفتر شخصی</span></div><div class="hidden xs:flex items-center px-2 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] ml-1 text-tertiary">calendar_today</span><span>۲۸ اردیبهشت</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 px-gutter-mobile bg-surface"><div class="flex flex-col w-full pb-6 space-y-space-md">
+<!-- Timeframe Selector Tabs -->
+<div class="w-full flex items-center justify-between overflow-x-auto no-scrollbar py-1 gap-space-xs" id="timeframe-container">
+<button class="timeframe-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0 shadow-sm transition-all transform active:scale-95" data-period="month" type="button">
+      این ماه
+    </button>
+<button class="timeframe-btn px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all hover:text-on-surface active:scale-95" data-period="3months" type="button">
+      ۳ ماه اخیر
+    </button>
+<button class="timeframe-btn px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all hover:text-on-surface active:scale-95" data-period="6months" type="button">
+      ۶ ماه اخیر
+    </button>
+<button class="timeframe-btn px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all hover:text-on-surface active:scale-95" data-period="year" type="button">
+      امسال
+    </button>
+</div>
+<!-- Executive Summary Spotlight -->
+<div class="w-full p-4 rounded-lg bg-surface-container-low shadow-sm relative overflow-hidden">
+<div class="absolute -top-10 -left-10 w-36 h-36 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">تحلیل هوشمند وضعیت</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-primary/15 text-primary">آبان ۱۴۰۳</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">کل مخارج این دوره</p>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">۲۶,۸۰۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+<div class="text-left">
+<div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span>۴.۸٪ نسبت به مهر</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 4 Key Performance Indicators Grid -->
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- KPI 1 -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col justify-between relative overflow-hidden transition-transform active:scale-[0.98]">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_view_day</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">روزانه</span>
+</div>
+<div class="mt-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">میانگین خرج روزانه</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">۸۹۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-1 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+<span>در محدوده سقف بودجه</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col justify-between relative overflow-hidden transition-transform active:scale-[0.98]">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-tertiary">savings</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary px-2 py-0.5 rounded-full bg-tertiary/10 font-bold">عالی</span>
+</div>
+<div class="mt-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">نرخ پس‌انداز ماه</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">۴۰.۴٪</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">کل درآمد</span>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px] text-tertiary">trending_up</span>
+<span>+۵.۲٪ بالاتر از هدف</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col justify-between relative overflow-hidden transition-transform active:scale-[0.98]">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">payments</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">بزرگ‌ترین</span>
+</div>
+<div class="mt-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">سنگین‌ترین هزینه ماه</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">۴,۲۰۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm truncate">
+<span class="material-symbols-outlined text-[12px] text-secondary">account_balance</span>
+<span class="truncate">قسط وام مسکن</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col justify-between relative overflow-hidden transition-transform active:scale-[0.98]">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary">online_prediction</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary/10 text-primary">هوش محاسب</span>
+</div>
+<div class="mt-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">پیش‌بینی خرج پایان ماه</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">۳۲,۴۰۰,۰۰۰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">تومان</span>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px] text-primary">auto_awesome</span>
+<span>مطابق الگوی جاری</span>
+</div>
+</div>
+</div>
+<!-- Income vs Expense Bar Chart Section -->
+<div class="w-full p-4 rounded-lg bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">تراز ماهانه (دخل و خرج)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">مقایسه ۵ ماه اخیر بر مبنای میلیون تومان</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">درآمد</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">هزینه</span>
+</div>
+</div>
+</div>
+<!-- Interactive Bar Visualization -->
+<div class="w-full h-44 flex items-end justify-between px-2 pt-4 pb-2 bg-surface-container/50 rounded-lg relative">
+<!-- Background Guide Lines -->
+<div class="absolute inset-x-2 top-4 border-b border-outline-variant/20 h-0"></div>
+<div class="absolute inset-x-2 top-16 border-b border-outline-variant/20 h-0"></div>
+<div class="absolute inset-x-2 top-28 border-b border-outline-variant/20 h-0"></div>
+<!-- Month 1: تیر -->
+<div class="flex flex-col items-center gap-1.5 z-10 w-1/5 group cursor-pointer" onclick="highlightMonth('تیر', '۳۸', '۲۴')">
+<div class="flex items-end gap-1 h-32 w-full justify-center">
+<div class="w-2.5 sm:w-3.5 bg-primary/70 rounded-t-sm transition-all group-hover:bg-primary group-hover:brightness-110" style="height: 72%;"></div>
+<div class="w-2.5 sm:w-3.5 bg-secondary/70 rounded-t-sm transition-all group-hover:bg-secondary group-hover:brightness-110" style="height: 52%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">تیر</span>
+</div>
+<!-- Month 2: مرداد -->
+<div class="flex flex-col items-center gap-1.5 z-10 w-1/5 group cursor-pointer" onclick="highlightMonth('مرداد', '۴۱', '۲۹')">
+<div class="flex items-end gap-1 h-32 w-full justify-center">
+<div class="w-2.5 sm:w-3.5 bg-primary/70 rounded-t-sm transition-all group-hover:bg-primary group-hover:brightness-110" style="height: 78%;"></div>
+<div class="w-2.5 sm:w-3.5 bg-secondary/70 rounded-t-sm transition-all group-hover:bg-secondary group-hover:brightness-110" style="height: 62%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">مرداد</span>
+</div>
+<!-- Month 3: شهریور -->
+<div class="flex flex-col items-center gap-1.5 z-10 w-1/5 group cursor-pointer" onclick="highlightMonth('شهریور', '۴۰', '۳۱')">
+<div class="flex items-end gap-1 h-32 w-full justify-center">
+<div class="w-2.5 sm:w-3.5 bg-primary/70 rounded-t-sm transition-all group-hover:bg-primary group-hover:brightness-110" style="height: 76%;"></div>
+<div class="w-2.5 sm:w-3.5 bg-secondary/70 rounded-t-sm transition-all group-hover:bg-secondary group-hover:brightness-110" style="height: 68%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">شهریور</span>
+</div>
+<!-- Month 4: مهر -->
+<div class="flex flex-col items-center gap-1.5 z-10 w-1/5 group cursor-pointer" onclick="highlightMonth('مهر', '۴۳', '۲۸')">
+<div class="flex items-end gap-1 h-32 w-full justify-center">
+<div class="w-2.5 sm:w-3.5 bg-primary/70 rounded-t-sm transition-all group-hover:bg-primary group-hover:brightness-110" style="height: 82%;"></div>
+<div class="w-2.5 sm:w-3.5 bg-secondary/70 rounded-t-sm transition-all group-hover:bg-secondary group-hover:brightness-110" style="height: 60%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface">مهر</span>
+</div>
+<!-- Month 5: آبان (Current Active) -->
+<div class="flex flex-col items-center gap-1.5 z-10 w-1/5 group cursor-pointer relative" onclick="highlightMonth('آبان', '۴۵', '۲۶.۸')">
+<div class="absolute -top-3 px-1.5 py-0.2 rounded-full bg-primary/20 text-primary font-label-sm text-[9px]">جاری</div>
+<div class="flex items-end gap-1 h-32 w-full justify-center">
+<div class="w-2.5 sm:w-3.5 bg-primary rounded-t-sm shadow-[0_0_8px_rgba(99,219,182,0.5)]" style="height: 88%;"></div>
+<div class="w-2.5 sm:w-3.5 bg-secondary rounded-t-sm shadow-[0_0_8px_rgba(255,181,158,0.4)]" style="height: 56%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">آبان</span>
+</div>
+</div>
+<!-- Active Bar Details Display Tooltip -->
+<div class="mt-3 py-2 px-3 rounded bg-surface-container flex items-center justify-between text-on-surface" id="bar-details-toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">insights</span>
+<span class="font-label-md text-label-md" id="toast-month-title">آبان ۱۴۰۳:</span>
+</div>
+<div class="flex items-center gap-4 font-body-sm text-body-sm">
+<span class="text-primary">درآمد: <b class="font-headline-sm text-headline-sm" id="toast-inc">۴۵</b> م.ت</span>
+<span class="text-secondary">مخارج: <b class="font-headline-sm text-headline-sm" id="toast-exp">۲۶.۸</b> م.ت</span>
+</div>
+</div>
+</div>
+<!-- Category Spending Breakdown (Donut + Details) -->
+<div class="w-full p-4 rounded-lg bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">سهم دسته‌بندی مخارج</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">توزیع ۲۶,۸۰۰,۰۰۰ تومان در آبان</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="فیلتر دسته‌بندی" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Donut Chart & Category Cards Stack -->
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<!-- SVG Donut Chart with Persian Center Counter -->
+<div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<!-- Background circle track -->
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<!-- Segment 1: خوراک و خواربار 32% (Primary #63dbb6) -->
+<path class="text-primary transition-all duration-500 hover:opacity-80" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="32, 100" stroke-dashoffset="0" stroke-linecap="round" stroke-width="3.8"></path>
+<!-- Segment 2: مسکن و اقساط 28% (#3fbc99) -->
+<path class="text-primary-container transition-all duration-500 hover:opacity-80" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="28, 100" stroke-dashoffset="-32" stroke-linecap="round" stroke-width="3.8"></path>
+<!-- Segment 3: حمل و نقل 12% (Tertiary #eac252) -->
+<path class="text-tertiary transition-all duration-500 hover:opacity-80" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="12, 100" stroke-dashoffset="-60" stroke-linecap="round" stroke-width="3.8"></path>
+<!-- Segment 4: تفریح و سرگرمی 10% (Secondary #ffb59e) -->
+<path class="text-secondary transition-all duration-500 hover:opacity-80" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="10, 100" stroke-dashoffset="-72" stroke-linecap="round" stroke-width="3.8"></path>
+<!-- Segment 5: سایر 18% (Outline #86948d) -->
+<path class="text-outline transition-all duration-500 hover:opacity-80" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="18, 100" stroke-dashoffset="-82" stroke-linecap="round" stroke-width="3.8"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">بزرگ‌ترین سهم</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">۳۲٪</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">خوراک</span>
+</div>
+</div>
+<!-- Categories List Breakdown -->
+<div class="w-full flex flex-col gap-2">
+<!-- Category 1 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">shopping_basket</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">خوراک و خواربار</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۸,۵۰۰,۰۰۰ تومان</span>
+</div>
+</div>
+<div class="text-left">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">۳۲٪</span>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">home</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">مسکن و اقساط</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۷,۵۰۰,۰۰۰ تومان</span>
+</div>
+</div>
+<div class="text-left">
+<span class="font-headline-sm text-headline-sm text-primary-container font-bold">۲۸٪</span>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">حمل‌ونقل و سوخت</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۳,۲۰۰,۰۰۰ تومان</span>
+</div>
+</div>
+<div class="text-left">
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">۱۲٪</span>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">sports_esports</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">سرگرمی و تفریح</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۲,۷۰۰,۰۰۰ تومان</span>
+</div>
+</div>
+<div class="text-left">
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">۱۰٪</span>
+</div>
+</div>
+<!-- Category 5 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-outline/20 text-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">سایر دسته‌ها</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۴,۹۰۰,۰۰۰ تومان</span>
+</div>
+</div>
+<div class="text-left">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">۱۸٪</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Smart Financial Health Insight Banner -->
+<div class="w-full p-4 rounded-lg bg-surface-container-high flex items-start gap-3 relative overflow-hidden">
+<div class="w-9 h-9 rounded-full bg-tertiary/20 text-tertiary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">پیشنهاد هوش مالی حساب‌کتاب</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+        شما در مقایسه با ماه گذشته در دسته <b class="text-primary font-semibold">«خوراک و خواربار»</b> حدود ۸٪ صرفه‌جویی کرده‌اید. انتقال مازاد این مبلغ به صندوق درآمد ثابت می‌تواند سود سالانه شما را افزایش دهد.
+      </p>
+</div>
+</div>
+<!-- Floating Export & Share Actions Tray -->
+<div class="w-full pt-2">
+<div class="p-3 rounded-lg bg-surface-container-low shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<div class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">خروجی و مستندسازی مالی</span>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<!-- PDF Export Button -->
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md transition-all active:scale-95 shadow-sm" onclick="triggerExport('PDF')" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>گزارش PDF</span>
+</button>
+<!-- CSV Export Button -->
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md transition-all active:scale-95 hover:bg-surface-bright" onclick="triggerExport('CSV')" type="button">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+<span>اکسل (CSV)</span>
+</button>
+<!-- Share Button -->
+<button class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center transition-all active:scale-95 hover:bg-surface-bright" onclick="triggerShare()" title="اشتراک‌گذاری" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Micro-notification toast feedback element -->
+<div class="fixed bottom-24 right-4 left-4 max-w-sm mx-auto p-3 rounded-lg bg-surface-bright text-on-surface shadow-xl flex items-center justify-between transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 z-50" id="export-toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-message">فایل با موفقیت آماده شد.</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] cursor-pointer" onclick="hideToast()">close</span>
+</div>
+</div>
+<script>
+  // Interactive month indicator switcher
+  function highlightMonth(month, inc, exp) {
+    const titleEl = document.getElementById('toast-month-title');
+    const incEl = document.getElementById('toast-inc');
+    const expEl = document.getElementById('toast-exp');
+    
+    if (titleEl && incEl && expEl) {
+      titleEl.innerText = month + ' ۱۴۰۳:';
+      incEl.innerText = inc;
+      expEl.innerText = exp;
+    }
+  }
+
+  // Timeframe selector interaction
+  const buttons = document.querySelectorAll('.timeframe-btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      buttons.forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      this.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      this.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+
+  // Action toasts for export & sharing
+  function triggerExport(format) {
+    showToast('نسخه رسمی ' + format + ' آماده و دانلود شد.');
+  }
+
+  function triggerShare() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'گزارش مالی حساب‌کتاب',
+        text: 'گزارش تحلیلی آبان ۱۴۰۳ - حساب‌کتاب',
+        url: window.location.href,
+      }).catch(() => {
+        showToast('پیوند گزارش برای اشتراک‌گذاری کپی شد.');
+      });
+    } else {
+      showToast('پیوند گزارش برای اشتراک‌گذاری کپی شد.');
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('export-toast');
+    const text = document.getElementById('toast-message');
+    if (toast && text) {
+      text.innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(hideToast, 2600);
+    }
+  }
+
+  function hideToast() {
+    const toast = document.getElementById('export-toast');
+    if (toast) {
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.35)]" data-active-classes="text-primary font-bold"><div class="relative flex items-center justify-around h-16 px-gutter-mobile"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">خانه</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant transition-colors" data-path="transactions" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">تراکنش‌ها</span></a><div class="relative -top-5 flex items-center justify-center"><a aria-label="تراکنش جدید" class="w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_0_24px_rgba(99,219,182,0.45)] flex items-center justify-center transition-transform active:scale-95" data-path="quick-add" href="#"><span class="material-symbols-outlined text-[30px]">add</span></a></div><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-14 transition-colors text-primary font-bold" data-path="analytics" href="#"><span class="material-symbols-outlined text-[24px]">donut_large</span><span class="font-label-sm text-label-sm mt-0.5">گزارش‌ها</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="font-label-sm text-label-sm mt-0.5">تنظیمات</span></a></div></nav></body></html>

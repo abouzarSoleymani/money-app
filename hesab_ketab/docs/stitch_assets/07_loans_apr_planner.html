@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0c141d;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#29313b", "on-primary-container": "#004736", "primary-container": "#3fbc99", "outline": "#86948d", "tertiary-container": "#c9a437", "surface": "#0c141d", "on-surface-variant": "#bccac2", "tertiary": "#eac252", "on-secondary-fixed-variant": "#852400", "primary": "#63dbb6", "outline-variant": "#3d4944", "surface-container-high": "#232b34", "on-secondary": "#5e1700", "on-tertiary-fixed-variant": "#584400", "error-container": "#93000a", "surface-bright": "#323a44", "secondary": "#ffb59e", "on-secondary-container": "#ffa083", "primary-fixed-dim": "#63dbb6", "on-tertiary": "#3d2e00", "on-secondary-fixed": "#3a0b00", "surface-container-highest": "#2d353f", "surface-container-low": "#141c25", "secondary-fixed-dim": "#ffb59e", "surface-dim": "#0c141d", "surface-variant": "#2d353f", "error": "#ffb4ab", "on-background": "#dbe3f0", "tertiary-fixed-dim": "#eac252", "on-primary-fixed-variant": "#00513f", "on-primary": "#00382a", "on-tertiary-container": "#4d3b00", "surface-container-lowest": "#070f18", "on-primary-fixed": "#002118", "surface-tint": "#63dbb6", "on-tertiary-fixed": "#241a00", "inverse-primary": "#006b54", "secondary-container": "#892500", "inverse-surface": "#dbe3f0", "secondary-fixed": "#ffdbd0", "on-surface": "#dbe3f0", "tertiary-fixed": "#ffdf90", "on-error": "#690005", "surface-container": "#18202a", "on-error-container": "#ffdad6", "background": "#0c141d", "primary-fixed": "#81f8d2" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "gutter-mobile": "0.75rem", "space-xl": "2.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin-mobile": "1rem" }, "fontFamily": { "display-hero-mobile": ["Plus Jakarta Sans"], "body-sm": ["Be Vietnam Pro"], "currency-numeral": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Be Vietnam Pro"], "body-lg": ["Be Vietnam Pro"] }, "fontSize": { "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }], "currency-numeral": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "600" }], "display-hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="بازگشت" class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full active:bg-surface-container-high" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_forward</span></button><img alt="HesabKetab Brand Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Ww0zsdep3G4JtNAMgJQFLtXl6nyuAz1tE3lc1JJlqATm3LECtSsR22VMEMdddTtOF42t4lgu9oNEjkI6tWbw9JWK_Kbeup_7mNmXrfK85ULiNkyLYdfPD2a_T37HjKrUgIs-dD-4_a70R2r5LFFok7Fjr64GGj4Fg4EBNuFEphlNhvXVtFVImHMQfFG7-Hi8BoukYnRhXrAtxuK8g_DMMoip7FZw4npnyYYut9LNgHvA"/><h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Quick Add</h1></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe px-gutter-mobile bg-surface"><div class="flex flex-col w-full pb-10 space-y-space-md">
+<!-- Top Tab Capsule Switcher -->
+<div class="p-1 rounded-full bg-surface-container-high flex items-center shadow-inner">
+<button class="flex-1 py-2 px-3 rounded-full font-label-md text-label-md font-semibold text-center transition-all duration-300 bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1.5" id="tab-loans" onclick="switchView('loans')">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+<span>وام‌ها و اقساط ماهانه</span>
+</button>
+<button class="flex-1 py-2 px-3 rounded-full font-label-md text-label-md font-semibold text-center transition-all duration-300 text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1.5" id="tab-planner" onclick="switchView('planner')">
+<span class="material-symbols-outlined text-[18px]">crisis_alert</span>
+<span>رهایی از بدهی (Payoff)</span>
+</button>
+</div>
+<!-- VIEW 1: ACTIVE LOANS & REAL APR CALCULATOR -->
+<section class="flex flex-col space-y-space-md" id="view-loans-container">
+<!-- Total Debt Executive Glance -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex items-center justify-between">
+<div>
+<p class="text-on-surface-variant font-label-sm text-label-sm">مجموع مانده بدهی فعال</p>
+<h2 class="text-on-surface font-currency-numeral text-currency-numeral mt-0.5 tracking-tight">۱۱۴,۲۰۰,۰۰۰ <span class="font-label-sm text-label-sm text-on-surface-variant font-normal">تومان</span></h2>
+</div>
+<div class="text-left">
+<span class="inline-flex items-center gap-1 py-1 px-2.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">auto_graph</span>
+          میانگین APR: ۱۷.۶٪
+        </span>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-1">مجموع اقساط: ۵,۳۰۰,۰۰۰ ت/ماه</p>
+</div>
+</div>
+<!-- Loan 1: Bank Maskan Mortgage Card (Prominent Card) -->
+<div class="relative overflow-hidden p-space-md rounded-2xl bg-surface-container shadow-md flex flex-col space-y-space-sm">
+<div class="absolute -top-10 -left-10 w-28 h-28 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[22px]">real_estate_agent</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline-sm text-headline-sm font-bold">تسهیلات مسکن یکم</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">بانک مسکن • قرارداد ۱۲/۴۰۳</p>
+</div>
+</div>
+<span class="py-1 px-2 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">
+          ۱۲ از ۳۶ قسط
+        </span>
+</div>
+<!-- Financial Metrics Breakdown -->
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<div class="p-2.5 rounded-xl bg-surface-container-low">
+<span class="text-on-surface-variant font-label-sm text-label-sm block">اصل تسهیلات</span>
+<span class="text-on-surface font-label-lg text-label-lg font-bold">۱۲۰,۰۰۰,۰۰۰ <span class="text-[10px] text-on-surface-variant">تومان</span></span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low">
+<span class="text-on-surface-variant font-label-sm text-label-sm block">مبلغ قسط ماهیانه</span>
+<span class="text-on-surface font-label-lg text-label-lg font-bold">۴,۲۰۰,۰۰۰ <span class="text-[10px] text-on-surface-variant">تومان</span></span>
+</div>
+</div>
+<!-- Progress Track -->
+<div class="space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">میزان بازپرداخت</span>
+<span class="text-primary font-bold">۳۳٪ تسویه شده</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-700" style="width: 33.33%;"></div>
+</div>
+</div>
+<!-- Implied APR Engine Insight -->
+<div class="p-2.5 rounded-xl bg-primary-container/10 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<div>
+<span class="text-on-surface font-label-sm text-label-sm font-semibold">نرخ سود موثر (Implied APR):</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm block text-[11px]">محاسبه الگوریتم تنصیف تنزیلی</span>
+</div>
+</div>
+<span class="text-primary font-headline-sm text-headline-sm font-extrabold tracking-tight">۲۱.۴٪</span>
+</div>
+<!-- Due Date & Micro Payment Action -->
+<div class="pt-1 flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">calendar_clock</span>
+<span class="font-label-sm text-label-sm font-medium">سررسید: ۱۲ آبان (۸ روز مانده)</span>
+</div>
+<button class="py-2 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm active:scale-95 transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">credit_card</span>
+          پرداخت قسط
+        </button>
+</div>
+</div>
+<!-- Loan 2: Marriage Loan (Gharz-al-Hasaneh) -->
+<div class="p-space-md rounded-2xl bg-surface-container shadow-md flex flex-col space-y-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[22px]">diversity_1</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline-sm text-headline-sm font-bold">وام قرض‌الحسنه ازدواج</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">بانک ملی • کارمزد سالانه ۴٪</p>
+</div>
+</div>
+<span class="py-1 px-2.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          منظم و پایدار
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-2.5 rounded-xl bg-surface-container-low">
+<span class="text-on-surface-variant font-label-sm text-label-sm block">اصل مبلغ وام</span>
+<span class="text-on-surface font-label-lg text-label-lg font-bold">۵۰,۰۰۰,۰۰۰ <span class="text-[10px] text-on-surface-variant">تومان</span></span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low">
+<span class="text-on-surface-variant font-label-sm text-label-sm block">قسط ماهانه</span>
+<span class="text-on-surface font-label-lg text-label-lg font-bold">۱,۱۰۰,۰۰۰ <span class="text-[10px] text-on-surface-variant">تومان</span></span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-1 font-label-sm text-label-sm">
+<span class="text-on-surface-variant">وضعیت بازپرداخت: ۳۸ از ۵۰ قسط</span>
+<span class="text-tertiary font-bold">۷۶٪ پرداخت شده</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 76%;"></div>
+</div>
+</div>
+<!-- Interactive Section: Implied APR Dynamic Calculator & Add Loan Trigger -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">calculate</span>
+</div>
+<span class="text-on-surface font-headline-sm text-headline-sm font-bold">محاسبه‌گر سریع APR و ثبت وام</span>
+</div>
+<button class="text-primary font-label-md text-label-md font-semibold flex items-center gap-0.5" id="toggle-calc-btn" onclick="toggleQuickCalc()">
+<span id="calc-toggle-label">باز کردن فرم</span>
+<span class="material-symbols-outlined text-[18px]" id="calc-toggle-icon">expand_more</span>
+</button>
+</div>
+<!-- Collapsible Calculator Form -->
+<div class="hidden flex-col space-y-space-sm pt-2" id="calc-form">
+<div class="space-y-1">
+<label class="text-on-surface-variant font-label-sm text-label-sm">مبلغ اصل وام دریافتی (تومان - P)</label>
+<input class="w-full py-2.5 px-3 rounded-xl bg-surface-container-high text-on-surface font-currency-numeral text-[16px] outline-none placeholder:text-on-surface-variant/40" id="input-principal" oninput="calculateAPR()" placeholder="مثال: ۸۰,۰۰۰,۰۰۰" type="number" value="80000000"/>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="space-y-1">
+<label class="text-on-surface-variant font-label-sm text-label-sm">مبلغ هر قسط (A)</label>
+<input class="w-full py-2.5 px-3 rounded-xl bg-surface-container-high text-on-surface font-currency-numeral text-[16px] outline-none" id="input-payment" oninput="calculateAPR()" placeholder="مثال: ۳,۱۰۰,۰۰۰" type="number" value="3100000"/>
+</div>
+<div class="space-y-1">
+<label class="text-on-surface-variant font-label-sm text-label-sm">تعداد اقساط (ماه - n)</label>
+<input class="w-full py-2.5 px-3 rounded-xl bg-surface-container-high text-on-surface font-currency-numeral text-[16px] outline-none" id="input-months" oninput="calculateAPR()" placeholder="مثال: ۳۶" type="number" value="36"/>
+</div>
+</div>
+<!-- Dynamic Output Box -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div>
+<span class="text-on-surface font-label-md text-label-md font-bold block">نرخ سود واقعی محاسبه‌شده:</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">بر اساس مدل جریان نقدینگی ماهانه</span>
+</div>
+<span class="py-1 px-3 rounded-full bg-primary/10 text-primary font-headline-sm text-headline-sm font-extrabold tracking-tight" id="output-apr-badge">۲۳.۱٪ سالانه</span>
+</div>
+<button class="w-full py-3 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-98 transition-all">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+          ثبت نهایی در سبد وام‌ها
+        </button>
+</div>
+</div>
+</section>
+<!-- VIEW 2: DEBT PAYOFF PLANNER (SNOWBALL & AVALANCHE) -->
+<section class="hidden flex-col space-y-space-md" id="view-planner-container">
+<!-- Strategy Toggle Switcher -->
+<div class="p-3 rounded-2xl bg-surface-container-low shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface font-headline-sm text-headline-sm font-bold">الگوریتم تسویه بدهی</span>
+<span class="material-symbols-outlined text-primary text-[20px]">psychology</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold text-right transition-all flex flex-col justify-between space-y-2" id="strategy-snowball" onclick="selectStrategy('snowball')">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[20px]">ac_unit</span>
+<span class="w-2 h-2 rounded-full bg-on-primary"></span>
+</div>
+<div>
+<span class="font-bold block">گلوله برفی (Snowball)</span>
+<span class="text-[11px] opacity-90 block mt-0.5">تسویه اول بدهی‌های سبک جهت انگیزه ذهنی</span>
+</div>
+</button>
+<button class="p-3 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold text-right transition-all flex flex-col justify-between space-y-2" id="strategy-avalanche" onclick="selectStrategy('avalanche')">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[20px]">landslide</span>
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<div>
+<span class="font-bold block">بهمن (Avalanche)</span>
+<span class="text-[11px] text-on-surface-variant block mt-0.5">تسویه اول بالاترین سود جهت کاهش ه��ینه</span>
+</div>
+</button>
+</div>
+</div>
+<!-- AI & Mathematical Strategic Payoff Insight -->
+<div class="p-space-md rounded-2xl bg-surface-container shadow-md space-y-3 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1.5 h-full bg-tertiary"></div>
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-[22px]">lightbulb</span>
+<h4 class="font-headline-sm text-headline-sm font-bold">فرصت هوشمند تسریع تسویه</h4>
+</div>
+<p class="text-on-surface font-body-md text-body-md leading-relaxed" id="strategy-explanation">
+        با آزادسازی قسط وام ۱,۱۰۰,۰۰۰ تومانی در <span class="text-tertiary font-bold">آذرماه</span>، امکان تزریق مستقیم آن و تسریع در تسویه وام مسکن تا <span class="text-primary font-bold">۸ ماه ز��دتر</span> و صرفه‌جویی در <span class="font-bold">۱۴,۸۰۰,۰۰۰ تومان</span> سود فراهم خواهد شد.
+      </p>
+<!-- Payoff Timeline Simulation Bar -->
+<div class="p-3 rounded-xl bg-surface-container-low space-y-2">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">زمان تخمینی رهایی کامل از بدهی‌ها</span>
+<span class="text-primary font-bold" id="strategy-duration">۱۸ ماه (فروردین ۱۴۰۵)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-tertiary w-1/3" title="وام ازدواج (تسویه سریع)"></div>
+<div class="h-full bg-primary w-2/3" title="وام مسکن با روش انتخابی"></div>
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant pt-0.5">
+<span>امروز</span>
+<span>آذر ۱۴۰۳ (رهایی وام ۱)</span>
+<span>پایان بدهی‌ها</span>
+</div>
+</div>
+</div>
+<!-- Priority Queue Cards -->
+<div class="space-y-space-xs">
+<h5 class="text-on-surface-variant font-label-md text-label-md font-semibold px-1">اولویت‌بندی پرداخت‌ها طبق استراتژی</h5>
+<!-- Step 1 in queue -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center">۱</span>
+<div>
+<span class="text-on-surface font-label-lg text-label-lg font-bold block" id="queue-item-1-title">وام قرض‌الحسنه ازدواج</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm" id="queue-item-1-desc">مانده: ۱۲ قسط • اولویت مانده کم‌تر</span>
+</div>
+</div>
+<span class="py-1 px-2.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm font-bold">تمرکز جاری</span>
+</div>
+<!-- Step 2 in queue -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between opacity-85">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold flex items-center justify-center">۲</span>
+<div>
+<span class="text-on-surface font-label-lg text-label-lg font-bold block" id="queue-item-2-title">وام مسکن یکم</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm" id="queue-item-2-desc">پرداخت پایه تا پایان بدهی شماره ۱</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm">گام بعدی</span>
+</div>
+</div>
+<!-- Extra Monthly Snowball Boost Simulator Slider -->
+<div class="p-space-md rounded-2xl bg-surface-container shadow-sm space-y-space-sm">
+<div class="flex justify-between items-center">
+<div>
+<span class="text-on-surface font-headline-sm text-headline-sm font-bold block">تزریق مازاد ماهیانه (Boost)</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">کاهش بیشتر زمان بدهی</span>
+</div>
+<span class="font-currency-numeral text-[18px] text-primary font-bold" id="boost-display">۱,۰۰۰,۰۰۰ <span class="font-normal text-[11px] text-on-surface-variant">تومان</span></span>
+</div>
+<input class="w-full accent-primary h-2 bg-surface-container-high rounded-lg cursor-pointer" id="boost-range" max="5000000" min="0" oninput="updateBoost(this.value)" step="500000" type="range" value="1000000"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>۰ تومان</span>
+<span>۲.۵ م</span>
+<span>۵ م تومان/ماه</span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  function switchView(tab) {
+    const loansContainer = document.getElementById('view-loans-container');
+    const plannerContainer = document.getElementById('view-planner-container');
+    const tabLoans = document.getElementById('tab-loans');
+    const tabPlanner = document.getElementById('tab-planner');
+
+    if (tab === 'loans') {
+      loansContainer.classList.remove('hidden');
+      plannerContainer.classList.add('hidden');
+
+      tabLoans.className = "flex-1 py-2 px-3 rounded-full font-label-md text-label-md font-semibold text-center transition-all duration-300 bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1.5";
+      tabPlanner.className = "flex-1 py-2 px-3 rounded-full font-label-md text-label-md font-semibold text-center transition-all duration-300 text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1.5";
+    } else {
+      loansContainer.classList.add('hidden');
+      plannerContainer.classList.remove('hidden');
+
+      tabPlanner.className = "flex-1 py-2 px-3 rounded-full font-label-md text-label-md font-semibold text-center transition-all duration-300 bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1.5";
+      tabLoans.className = "flex-1 py-2 px-3 rounded-full font-label-md text-label-md font-semibold text-center transition-all duration-300 text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1.5";
+    }
+  }
+
+  function toggleQuickCalc() {
+    const form = document.getElementById('calc-form');
+    const label = document.getElementById('calc-toggle-label');
+    const icon = document.getElementById('calc-toggle-icon');
+
+    if (form.classList.contains('hidden')) {
+      form.classList.remove('hidden');
+      form.classList.add('flex');
+      label.textContent = "بستن فرم";
+      icon.textContent = "expand_less";
+    } else {
+      form.classList.add('hidden');
+      form.classList.remove('flex');
+      label.textContent = "باز کردن فرم";
+      icon.textContent = "expand_more";
+    }
+  }
+
+  function calculateAPR() {
+    const p = parseFloat(document.getElementById('input-principal').value) || 0;
+    const a = parseFloat(document.getElementById('input-payment').value) || 0;
+    const n = parseFloat(document.getElementById('input-months').value) || 0;
+    const badge = document.getElementById('output-apr-badge');
+
+    if (p <= 0 || a <= 0 || n <= 0 || (a * n <= p)) {
+      badge.textContent = "نامعتبر";
+      return;
+    }
+
+    // Bisection numerical method for Loan Monthly Interest Rate
+    let low = 0.00001;
+    let high = 1.0;
+    let guess = 0.01;
+
+    for (let iter = 0; iter < 40; iter++) {
+      guess = (low + high) / 2;
+      // Formula: P = A * [1 - (1+r)^-n] / r
+      const estimatedP = (a * (1 - Math.pow(1 + guess, -n))) / guess;
+      if (estimatedP > p) {
+        low = guess;
+      } else {
+        high = guess;
+      }
+    }
+
+    const annualAPR = (guess * 12 * 100).toFixed(1);
+    badge.textContent = annualAPR + "٪ سالانه";
+  }
+
+  function selectStrategy(type) {
+    const snowballBtn = document.getElementById('strategy-snowball');
+    const avalancheBtn = document.getElementById('strategy-avalanche');
+    const explanation = document.getElementById('strategy-explanation');
+    const duration = document.getElementById('strategy-duration');
+    const q1Title = document.getElementById('queue-item-1-title');
+    const q1Desc = document.getElementById('queue-item-1-desc');
+    const q2Title = document.getElementById('queue-item-2-title');
+    const q2Desc = document.getElementById('queue-item-2-desc');
+
+    if (type === 'snowball') {
+      snowballBtn.className = "p-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold text-right transition-all flex flex-col justify-between space-y-2";
+      avalancheBtn.className = "p-3 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold text-right transition-all flex flex-col justify-between space-y-2";
+
+      explanation.innerHTML = 'با آزادسازی قسط وام ۱,۱۰۰,۰۰۰ تومانی در <span class="text-tertiary font-bold">آذرماه</span>، امکان تزریق مستقیم آن و تسریع در تسویه وام مسکن تا <span class="text-primary font-bold">۸ ماه زودتر</span> و صرفه‌جویی در <span class="font-bold">۱۴,۸۰۰,۰۰۰ تومان</span> سود فراهم خواهد شد.';
+      duration.textContent = '۱۸ ماه (فروردین ۱۴۰۵)';
+
+      q1Title.textContent = 'وام قرض‌الحسنه ازدواج';
+      q1Desc.textContent = 'مانده: ۱۲ قسط • اولویت مانده کم‌تر';
+      q2Title.textContent = 'وام مسکن یکم';
+      q2Desc.textContent = 'پرداخت پایه تا پایان بدهی شماره ۱';
+    } else {
+      avalancheBtn.className = "p-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold text-right transition-all flex flex-col justify-between space-y-2";
+      snowballBtn.className = "p-3 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold text-right transition-all flex flex-col justify-between space-y-2";
+
+      explanation.innerHTML = 'در روش بهمن، تمرکز مازاد بر روی <span class="text-primary font-bold">وام مسکن (نرخ ۲۱.۴٪)</span> قرار می‌گیرد تا حداکثر سود تنزیلی سالانه کاهش یابد. صرفه‌جویی کل سود: <span class="text-primary font-bold">۱۹,۳۰۰,۰۰۰ تومان</span>.';
+      duration.textContent = '۱۶ ماه (بهمن ۱۴۰۴)';
+
+      q1Title.textContent = 'وام مسکن یکم (APR ۲۱.۴٪)';
+      q1Desc.textContent = 'اولویت بالاترین نرخ سود واقعی';
+      q2Title.textContent = 'وام قرض‌الحسنه ازدواج (۴٪)';
+      q2Desc.textContent = 'حفظ اقساط عادی ماهیانه';
+    }
+  }
+
+  function updateBoost(val) {
+    const formatted = parseInt(val).toLocaleString('fa-IR');
+    document.getElementById('boost-display').innerHTML = `${formatted} <span class="font-normal text-[11px] text-on-surface-variant">تومان</span>`;
+  }
+</script></main></body></html>

@@ -1,0 +1,17 @@
+{
+  "deviceType": "MOBILE",
+  "height": "3698",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/ca59854e0f404defa4ad6499e789ae62:download",
+    "mimeType": "text/html",
+    "name": "projects/12694634887933147315/screens/ca59854e0f404defa4ad6499e789ae62/fileEntries/html"
+  },
+  "name": "projects/12694634887933147315/screens/ca59854e0f404defa4ad6499e789ae62",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f8c94993d0c023be772531fba56:download",
+    "mimeType": "image/png",
+    "name": "projects/12694634887933147315/screens/ca59854e0f404defa4ad6499e789ae62/fileEntries/screenshot"
+  },
+  "title": "تنظیمات و پشتیبان‌گیری ابری گوگل درایو (Light Mode)",
+  "width": "780"
+}

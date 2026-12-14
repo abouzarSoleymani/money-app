@@ -1083,7 +1083,7 @@ class SettingsScreen extends StatelessWidget {
                         if (val != null) {
                           provider.setLoanNotificationLeadDays(val);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.reminderSetToast(CurrencyFormatter.formatNumber(val, usePersianDigits: isPersian)))),
+                            SnackBar(content: Text(l10n.reminderSetToast(CurrencyFormatter.formatDigits(val, usePersianDigits: isPersian)))),
                           );
                         }
                       },
@@ -1566,7 +1566,7 @@ class SettingsScreen extends StatelessWidget {
                   leading: const Icon(Icons.account_balance_rounded, color: AppColors.emerald),
                   title: Text(l10n.manageBankAccounts),
                   subtitle: Text(
-                    '${CurrencyFormatter.formatNumber(provider.accounts.length, usePersianDigits: isPersian)} ${l10n.registeredAccounts}',
+                    '${CurrencyFormatter.formatDigits(provider.accounts.length, usePersianDigits: isPersian)} ${l10n.registeredAccounts}',
                     style: TextStyle(fontSize: 12, color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight),
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded),
@@ -1577,7 +1577,7 @@ class SettingsScreen extends StatelessWidget {
                   leading: const Icon(Icons.category_rounded, color: AppColors.coral),
                   title: Text(l10n.manageCategories),
                   subtitle: Text(
-                    '${CurrencyFormatter.formatNumber(provider.categories.length, usePersianDigits: isPersian)} ${l10n.expenseAndIncomeCategoriesSuffix}',
+                    '${CurrencyFormatter.formatDigits(provider.categories.length, usePersianDigits: isPersian)} ${l10n.expenseAndIncomeCategoriesSuffix}',
                     style: TextStyle(fontSize: 12, color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight),
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded),

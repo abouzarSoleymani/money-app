@@ -211,7 +211,7 @@ class _DebtPlannerScreenState extends State<DebtPlannerScreen> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            '${CurrencyFormatter.formatNumber(activeResult.totalMonths, usePersianDigits: isPersian)} ${l10n.monthSuffix}',
+                            '${CurrencyFormatter.formatDigits(activeResult.totalMonths, usePersianDigits: isPersian)} ${l10n.monthSuffix}',
                             style: TextStyle(
                               fontSize: 26,
                               fontWeight: FontWeight.w900,

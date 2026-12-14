@@ -124,6 +124,13 @@ void main() {
       final parsed = CurrencyFormatter.parseAmount('۱۲,۵۰۰,۰۰۰');
       expect(parsed, 12500000.0);
     });
+
+    test('formatDigits formats non-monetary numbers (years/counts) without commas', () {
+      expect(CurrencyFormatter.formatDigits(1405, usePersianDigits: true), '۱۴۰۵');
+      expect(CurrencyFormatter.formatDigits(2026, usePersianDigits: true), '۲۰۲۶');
+      expect(CurrencyFormatter.formatDigits(2026, usePersianDigits: false), '2026');
+      expect(CurrencyFormatter.formatNumber(1405, usePersianDigits: true), '۱,۴۰۵');
+    });
   });
 
   group('Crypto Utils Tests', () {
@@ -203,6 +210,81 @@ void main() {
 
       expect(loan.nextDueDate.day, 20);
       expect(loan.endDate.isAfter(loan.startDate), isTrue);
+    });
+
+    test('setLoanPaidInstallments toggles and clamps paid installments cleanly', () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+      final loan = LoanModel(
+        id: 'loan_toggle_1',
+        bookId: provider.activeBookId,
+        name: 'وام آزمایشی',
+        principal: 60000000,
+        totalInstallments: 6,
+        paidInstallments: 1,
+        installmentAmount: 10500000,
+        calculatedImpliedApr: 18.0,
+        startDate: DateTime(2026, 1, 1),
+        dueDay: 10,
+      );
+      await provider.addLoan(loan);
+
+      await provider.setLoanPaidInstallments(loan.id, 4);
+      expect(provider.loans.firstWhere((l) => l.id == loan.id).paidInstallments, 4);
+
+      await provider.setLoanPaidInstallments(loan.id, 3);
+      expect(provider.loans.firstWhere((l) => l.id == loan.id).paidInstallments, 3);
+
+      await provider.setLoanPaidInstallments(loan.id, 99);
+      expect(provider.loans.firstWhere((l) => l.id == loan.id).paidInstallments, 6);
+
+      await provider.setLoanPaidInstallments(loan.id, -5);
+      expect(provider.loans.firstWhere((l) => l.id == loan.id).paidInstallments, 0);
+    });
+
+    test('LoanModel jalaliEndDate and Gregorian endDate align with final installment and clamp month days', () {
+      // 1405/01/01 (2026-03-21), 12 installments, dueDay = 15 -> 12th installment is 1405/12/15
+      final start = JalaliDate(1405, 1, 1).toDateTime();
+      final loan = LoanModel(
+        id: 'loan_end_1',
+        name: 'وام تست',
+        principal: 120000000,
+        totalInstallments: 12,
+        installmentAmount: 11000000,
+        calculatedImpliedApr: 18.0,
+        startDate: start,
+        dueDay: 15,
+      );
+      expect(loan.jalaliEndDate, '1405/12/15');
+
+      // Gregorian February clamping: start 2026-01-10, 2 installments, dueDay = 30 -> 2026-02-28
+      final febLoan = LoanModel(
+        id: 'loan_end_2',
+        name: 'Feb Clamp',
+        principal: 20000000,
+        totalInstallments: 2,
+        installmentAmount: 10000000,
+        calculatedImpliedApr: 0.0,
+        startDate: DateTime(2026, 1, 10),
+        dueDay: 30,
+      );
+      expect(febLoan.endDate, DateTime(2026, 2, 28));
+
+      // When dueDay < startDate.day, 1st installment shifts to next month so it is never before startDate
+      final midMonthStart = JalaliDate(1405, 9, 23).toDateTime();
+      final shiftedLoan = LoanModel(
+        id: 'loan_end_3',
+        name: 'وام میانه ماه',
+        principal: 120000000,
+        totalInstallments: 12,
+        installmentAmount: 11000000,
+        calculatedImpliedApr: 18.0,
+        startDate: midMonthStart,
+        dueDay: 5,
+      );
+      expect(shiftedLoan.jalaliNextDueDate, '1405/10/05');
+      expect(shiftedLoan.jalaliEndDate, '1406/09/05');
     });
   });
 

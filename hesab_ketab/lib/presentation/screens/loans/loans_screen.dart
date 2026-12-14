@@ -86,8 +86,10 @@ class _LoansScreenState extends State<LoansScreen> {
         return StatefulBuilder(
           builder: (dialogContext, setDialogState) {
             final startJ = JalaliDate.fromDateTime(startDate);
-            final months = int.tryParse(monthsCtrl.text.trim()) ?? 0;
-            final endJ = JalaliDate.fromDateTime(DateTime(startDate.year, startDate.month + (months > 0 ? months : 1), dueDay));
+            final months = int.tryParse(CurrencyFormatter.toEnglishDigits(monthsCtrl.text.trim())) ?? 0;
+            final lastOffset = months > 0 ? months - 1 : 0;
+            final endJ = LoanModel.computeJalaliInstallmentDate(startDate, lastOffset, dueDay);
+            final endG = LoanModel.computeGregorianInstallmentDate(startDate, lastOffset, dueDay);
 
             return AlertDialog(
               backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
@@ -186,7 +188,7 @@ class _LoansScreenState extends State<LoansScreen> {
                           items: List.generate(31, (i) => i + 1).map((d) {
                             return DropdownMenuItem(
                               value: d,
-                              child: Text('${CurrencyFormatter.formatNumber(d, usePersianDigits: isPersian)} ${l10n.monthSuffix}'),
+                              child: Text('${CurrencyFormatter.formatDigits(d, usePersianDigits: isPersian)} ${l10n.monthSuffix}'),
                             );
                           }).toList(),
                           onChanged: (val) {
@@ -211,7 +213,10 @@ class _LoansScreenState extends State<LoansScreen> {
                           Text(
                             provider.isJalaliCalendar
                                 ? (isPersian ? CurrencyFormatter.toPersianDigits(endJ.formatShort()) : endJ.formatShort())
-                                : '${DateTime(startDate.year, startDate.month + (months > 0 ? months : 1), dueDay).year}/${DateTime(startDate.year, startDate.month + (months > 0 ? months : 1), dueDay).month.toString().padLeft(2, '0')}/$dueDay',
+                                : CurrencyFormatter.formatDigits(
+                                    '${endG.year}/${endG.month.toString().padLeft(2, '0')}/${endG.day.toString().padLeft(2, '0')}',
+                                    usePersianDigits: isPersian,
+                                  ),
                             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.violet),
                           ),
                         ],
@@ -440,20 +445,9 @@ class _LoansScreenState extends State<LoansScreen> {
     );
   }
 
-  void _showAmortizationSchedule(BuildContext context, LoanModel loan) {
+  void _showAmortizationSchedule(BuildContext context, LoanModel initialLoan) {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final provider = context.read<AppProvider>();
-    final isJalali = provider.isJalaliCalendar;
-    final isPersian = provider.isPersian;
-    final currency = provider.currencyName;
-
-    final schedule = FinancialMath.generateAmortizationSchedule(
-      principal: loan.principal,
-      monthlyPayment: loan.installmentAmount,
-      aprPercent: loan.calculatedImpliedApr,
-      months: loan.totalInstallments,
-    );
 
     showModalBottomSheet(
       context: context,
@@ -461,7 +455,24 @@ class _LoansScreenState extends State<LoansScreen> {
       backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       builder: (ctx) {
-        return DraggableScrollableSheet(
+        return Consumer<AppProvider>(
+          builder: (_, provider, __) {
+            final loan = provider.loans.firstWhere(
+              (l) => l.id == initialLoan.id,
+              orElse: () => initialLoan,
+            );
+            final isJalali = provider.isJalaliCalendar;
+            final isPersian = provider.isPersian;
+            final currency = provider.currencyName;
+
+            final schedule = FinancialMath.generateAmortizationSchedule(
+              principal: loan.principal,
+              monthlyPayment: loan.installmentAmount,
+              aprPercent: loan.calculatedImpliedApr,
+              months: loan.totalInstallments,
+            );
+
+            return DraggableScrollableSheet(
           initialChildSize: 0.85,
           maxChildSize: 0.96,
           minChildSize: 0.5,
@@ -498,7 +509,7 @@ class _LoansScreenState extends State<LoansScreen> {
                                 ),
                               ),
                               Text(
-                                '${CurrencyFormatter.formatNumber(loan.paidInstallments, usePersianDigits: isPersian)} ${l10n.installmentsOf} ${CurrencyFormatter.formatNumber(loan.totalInstallments, usePersianDigits: isPersian)} ${l10n.installmentsPaidLabel}',
+                                '${CurrencyFormatter.formatDigits(loan.paidInstallments, usePersianDigits: isPersian)} ${l10n.installmentsOf} ${CurrencyFormatter.formatDigits(loan.totalInstallments, usePersianDigits: isPersian)} ${l10n.installmentsPaidLabel}',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
@@ -571,61 +582,62 @@ class _LoansScreenState extends State<LoansScreen> {
 
                         String formattedDate = '';
                         if (isJalali) {
-                          final startJ = JalaliDate.fromDateTime(loan.startDate);
-                          final totalMonths = startJ.month + (row.monthIndex - 1);
-                          final y = startJ.year + (totalMonths - 1) ~/ 12;
-                          final m = ((totalMonths - 1) % 12) + 1;
-                          final maxD = JalaliDate.daysInMonth(y, m);
-                          final d = loan.dueDay.clamp(1, maxD);
-                          final jDate = JalaliDate(y, m, d);
+                          final jDate = LoanModel.computeJalaliInstallmentDate(loan.startDate, row.monthIndex - 1, loan.dueDay);
                           formattedDate = jDate.formatShort();
                           if (isPersian) {
                             formattedDate = CurrencyFormatter.toPersianDigits(formattedDate);
                           }
                         } else {
-                          final y = loan.startDate.year + (loan.startDate.month + row.monthIndex - 2) ~/ 12;
-                          final m = ((loan.startDate.month + row.monthIndex - 2) % 12) + 1;
-                          final d = loan.dueDay.clamp(1, 28);
-                          formattedDate = '$y/${m.toString().padLeft(2, '0')}/${d.toString().padLeft(2, '0')}';
+                          final gDate = LoanModel.computeGregorianInstallmentDate(loan.startDate, row.monthIndex - 1, loan.dueDay);
+                          formattedDate = '${gDate.year}/${gDate.month.toString().padLeft(2, '0')}/${gDate.day.toString().padLeft(2, '0')}';
+                          if (isPersian) {
+                            formattedDate = CurrencyFormatter.toPersianDigits(formattedDate);
+                          }
                         }
 
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 38,
-                                height: 38,
-                                decoration: BoxDecoration(
-                                  color: isPaid
-                                      ? AppColors.emerald.withOpacity(0.15)
-                                      : (isCurrent
-                                          ? AppColors.violet.withOpacity(0.18)
-                                          : (isDark ? AppColors.darkElevated : AppColors.lightElevated)),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () {
+                            final nextPaid = isPaid ? row.monthIndex - 1 : row.monthIndex;
+                            provider.setLoanPaidInstallments(loan.id, nextPaid);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 38,
+                                  height: 38,
+                                  decoration: BoxDecoration(
                                     color: isPaid
-                                        ? AppColors.emerald
+                                        ? AppColors.emerald.withOpacity(0.15)
                                         : (isCurrent
-                                            ? AppColors.violet
-                                            : (isDark ? AppColors.darkBorder : AppColors.lightBorder)),
-                                    width: isCurrent ? 1.5 : 1,
-                                  ),
-                                ),
-                                alignment: Alignment.center,
-                                child: isPaid
-                                    ? const Icon(Icons.check_rounded, color: AppColors.emerald, size: 20)
-                                    : Text(
-                                        CurrencyFormatter.formatNumber(row.monthIndex, usePersianDigits: isPersian),
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 13,
-                                          color: isCurrent
+                                            ? AppColors.violet.withOpacity(0.18)
+                                            : (isDark ? AppColors.darkElevated : AppColors.lightElevated)),
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: isPaid
+                                          ? AppColors.emerald
+                                          : (isCurrent
                                               ? AppColors.violet
-                                              : (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight),
+                                              : (isDark ? AppColors.darkBorder : AppColors.lightBorder)),
+                                      width: isCurrent ? 1.5 : 1,
+                                    ),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: isPaid
+                                      ? const Icon(Icons.check_rounded, color: AppColors.emerald, size: 20)
+                                      : Text(
+                                          CurrencyFormatter.formatDigits(row.monthIndex, usePersianDigits: isPersian),
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 13,
+                                            color: isCurrent
+                                                ? AppColors.violet
+                                                : (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight),
+                                          ),
                                         ),
-                                      ),
-                              ),
+                                ),
                               const SizedBox(width: 12),
 
                               Expanded(
@@ -635,7 +647,7 @@ class _LoansScreenState extends State<LoansScreen> {
                                     Row(
                                       children: [
                                         Text(
-                                          '${l10n.installmentNumber} ${CurrencyFormatter.formatNumber(row.monthIndex, usePersianDigits: isPersian)}',
+                                          '${l10n.installmentNumber} ${CurrencyFormatter.formatDigits(row.monthIndex, usePersianDigits: isPersian)}',
                                           style: TextStyle(
                                             fontWeight: FontWeight.w600,
                                             fontSize: 13,
@@ -715,7 +727,8 @@ class _LoansScreenState extends State<LoansScreen> {
                                   ),
                                 ],
                               ),
-                            ],
+                              ],
+                            ),
                           ),
                         );
                       },
@@ -724,6 +737,8 @@ class _LoansScreenState extends State<LoansScreen> {
                 ],
               ),
             );
+          },
+        );
           },
         );
       },
@@ -1098,7 +1113,7 @@ class _LoansScreenState extends State<LoansScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  '${l10n.endDatePrefix} ${isJalali ? (isPersian ? CurrencyFormatter.toPersianDigits(loan.jalaliEndDate) : loan.jalaliEndDate) : '${loan.startDate.add(Duration(days: loan.totalInstallments * 30)).year}/${loan.startDate.add(Duration(days: loan.totalInstallments * 30)).month.toString().padLeft(2, '0')}/${loan.startDate.day.toString().padLeft(2, '0')}'}',
+                                  '${l10n.endDatePrefix} ${isJalali ? (isPersian ? CurrencyFormatter.toPersianDigits(loan.jalaliEndDate) : loan.jalaliEndDate) : CurrencyFormatter.formatDigits('${loan.endDate.year}/${loan.endDate.month.toString().padLeft(2, '0')}/${loan.endDate.day.toString().padLeft(2, '0')}', usePersianDigits: isPersian)}',
                                   style: const TextStyle(fontSize: 11),
                                 ),
                               ],
@@ -1114,7 +1129,7 @@ class _LoansScreenState extends State<LoansScreen> {
                                   const Icon(Icons.event_available_rounded, size: 14, color: AppColors.gold),
                                   const SizedBox(width: 4),
                                   Text(
-                                    '${l10n.nextDueDatePrefix} ${isJalali ? (isPersian ? CurrencyFormatter.toPersianDigits(loan.jalaliNextDueDate) : loan.jalaliNextDueDate) : '${DateTime.now().year}/${DateTime.now().month.toString().padLeft(2, '0')}/${loan.dueDay.toString().padLeft(2, '0')}'}',
+                                    '${l10n.nextDueDatePrefix} ${isJalali ? (isPersian ? CurrencyFormatter.toPersianDigits(loan.jalaliNextDueDate) : loan.jalaliNextDueDate) : CurrencyFormatter.formatDigits('${loan.nextDueDate.year}/${loan.nextDueDate.month.toString().padLeft(2, '0')}/${loan.nextDueDate.day.toString().padLeft(2, '0')}', usePersianDigits: isPersian)}',
                                     style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.gold),
                                   ),
                                 ],
@@ -1139,7 +1154,7 @@ class _LoansScreenState extends State<LoansScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            '${l10n.installmentsCountLabel} ${CurrencyFormatter.formatNumber(loan.paidInstallments, usePersianDigits: isPersian)} ${l10n.installmentsOf} ${CurrencyFormatter.formatNumber(loan.totalInstallments, usePersianDigits: isPersian)}',
+                            '${l10n.installmentsCountLabel} ${CurrencyFormatter.formatDigits(loan.paidInstallments, usePersianDigits: isPersian)} ${l10n.installmentsOf} ${CurrencyFormatter.formatDigits(loan.totalInstallments, usePersianDigits: isPersian)}',
                             style: TextStyle(
                               fontSize: 12,
                               color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,

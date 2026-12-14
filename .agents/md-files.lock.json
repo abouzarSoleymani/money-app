@@ -1,0 +1,565 @@
+{
+  "schema_version": "4.0.10",
+  "md_files_version": "4.0.10",
+  "kit_root": "/home/iras/Public/projects/md-files",
+  "stack": "all",
+  "profile": "balanced",
+  "profile_config": {
+    "name": "balanced",
+    "version": "4.0.0",
+    "description": "Default recommended zero-conflict profile: BMAD v7.1.0 + RTK (>= v0.27.0) + Caveman v5.1.0 (skills-only Say Less) + Graphify v0.9.126 (lazy AST hook, 0 context bloat on small tasks).",
+    "tools": {
+      "bmad": {
+        "enabled": true,
+        "mode": "v7-native"
+      },
+      "rtk": {
+        "enabled": true,
+        "mode": "hook",
+        "min_version": "0.27.0",
+        "awareness_level": "high",
+        "deploy_project_filters": true
+      },
+      "caveman": {
+        "enabled": true,
+        "mode": "skills-only",
+        "read_less": false,
+        "blocks": false,
+        "browse": false,
+        "auto": false
+      },
+      "graphify": {
+        "enabled": true,
+        "mode": "lazy-ast-hook"
+      }
+    }
+  },
+  "install_mode": "symlink",
+  "agent": "auto",
+  "with_rtl": true,
+  "with_antd": false,
+  "unit_versions": {
+    "kernel": "4.0.10",
+    "knowledge": "4.0.0",
+    "tools": {
+      "bmad": "7.1.0",
+      "rtk": "0.27.0",
+      "caveman": "5.1.0",
+      "graphify": "0.9.126"
+    },
+    "stack": "4.0.10",
+    "re": "4.0.0"
+  },
+  "updated_at": "2026-12-14T10:54:28Z",
+  "managed_files": {
+    "AGENTS.md": {
+      "unit": "kernel",
+      "kind": "file",
+      "sha256": "db8e756af66562e9408cd7e6551f289c365835a0322dfcf9e7201ed8caa9c683",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    ".agents/kernel/AUDIT.md": {
+      "unit": "kernel",
+      "kind": "file",
+      "sha256": "95d44403ec4fade21a1689ae4622c53eeea505e588b4492c50c9a6490fc8351d",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/kernel/AUDIT.md"
+    },
+    ".agents/kernel/DEEP-REFERENCE.md": {
+      "unit": "kernel",
+      "kind": "file",
+      "sha256": "e1a93300dd5c5a200021f57aa9fef5722970f688e930dc513ea2fc9af5e0cdd5",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/kernel/DEEP-REFERENCE.md"
+    },
+    "scripts/env_doctor.py": {
+      "unit": "kernel",
+      "kind": "file",
+      "sha256": "d6484d714266fb013f8d245f3103f2891c05c4f115c7e091114524ec70cced70",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    ".agents/knowledge/architecture": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "674d03d08928703b32db8d7e5527079653a64355b4666a12758d5ac48bad8b63",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/architecture"
+    },
+    ".agents/knowledge/code-quality": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "301934dd29ff2e5e9dae67b1492b2e4cea58f94e8c42c06375a6a5a66be83b2b",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/code-quality"
+    },
+    ".agents/knowledge/testing": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "67962082293ad9033534f912b5c302507eaf6871ef850f93d5dd4042c8a2c55e",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/testing"
+    },
+    ".agents/knowledge/debugging": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "b8342a2742e6b1261c87b1e371e54adaa8c1c1973a6a0523e3bfd8009b216fed",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/debugging"
+    },
+    ".agents/knowledge/security": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "024b55734f404ff8c84e2ff74fb4bf4f27c68f64f68bfa664ac31a6b5f65f5a4",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/security"
+    },
+    ".agents/knowledge/production": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "8f2107dc5452b8380e75cdd69713dd7956214e0cee838bf3adc2f9c4b0529760",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/production"
+    },
+    ".agents/tool-checks/bmad.py": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "6436db7adb88e485fa0462ecc94c3628e9fdc2856537c2c97810f770af097d32",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    "_bmad/custom/rules.toml": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "e098bde51395b2624b2aaafbdea4eaf94a65b62f91cc78e29abcea6c539ed9b0",
+      "preserve_if_exists": true,
+      "symlink": false
+    },
+    "_bmad/custom/bmad-agent-dev.toml": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "6681ec976cb40470a26ca468c980226a75256439eeb3a18ab8ac8a3cf424f2db",
+      "preserve_if_exists": true,
+      "preexisting_user_owned": true,
+      "symlink": false
+    },
+    ".agents/tool-checks/rtk.py": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "a950f7ddf56a8f08d92c91d84d30eb908dc7cdfcc81ade5a4d82d15e31fd0e94",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    ".rtk/filters.toml": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "f956dd6170937f1b5d58bd66791147cf4ba55d7f5e7b3102f1c04094817d278c",
+      "preserve_if_exists": true,
+      "symlink": false
+    },
+    ".agents/tool-checks/caveman.py": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "a85c792af0f4a0db07c27b42fb4637b9235ae68d027c42d4810dad304f3ac00a",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    ".agents/tool-checks/graphify.py": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "8215b1bce1757e5286f154a81ce2d05ad8174df93b408a25a209c20dc82c4819",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    ".graphifyignore": {
+      "unit": "tools",
+      "kind": "file",
+      "sha256": "291cf3f6a9d352dfb1c0016f2a4ad350511f6957a47b4ac872b0e26a35869511",
+      "preserve_if_exists": true,
+      "symlink": false
+    },
+    ".agents/skills/composition-patterns": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "9653de3d6c9720790ad4057e2d9dd20aa7d99a36527a26d91948ae2ea3120b78",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/upstream-skills/composition-patterns"
+    },
+    ".agents/skills/react-best-practices": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "bfdc7cef61827a812c8573845ec240054eb0f2ab99889abef36b13806273934e",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/upstream-skills/react-best-practices"
+    },
+    ".agents/skills/react-expert": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "73620f3a761cd27442bf54a3f39a71d1fbeccd8417849eab301e617a8651f9b4",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/custom-skills/react-expert"
+    },
+    ".agents/skills/react-forms-validation": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "4f062da8da6d61a4c49a10d7a8e3347251699b3a55099ac62dae9580aaa16a87",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/custom-skills/react-forms-validation"
+    },
+    ".agents/skills/react-server-state": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "2bc044a9eca8197b07e4a901e4cfc62bf24562e6ae6aae660773ef64b4e6a4a2",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/custom-skills/react-server-state"
+    },
+    ".agents/skills/react-testing": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "03a9b42fccd3b28ff893bb6de86b3b430e9e2a87d251aeebd1e3126d3b710826",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/custom-skills/react-testing"
+    },
+    ".agents/skills/react-ui-architecture": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "96cd571fb6a9d062855e1afd685ac4a8ca24fb259d53f916fa6a8cb8f2ba5f03",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/custom-skills/react-ui-architecture"
+    },
+    ".agents/skills/web-design-guidelines": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "f3bc47f890f42a44db1007ab390709ec368e4b8c089baee6b0007182236ac474",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/upstream-skills/web-design-guidelines"
+    },
+    ".agents/skills/web-design-guidelines-offline": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "97d57b41bf078c49a3a16b3432e61dd5f5d7054960903a8862a68685821a5ef8",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/custom-skills/web-design-guidelines-offline"
+    },
+    ".agents/rules/react-rules.md": {
+      "unit": "skills",
+      "kind": "file",
+      "sha256": "3b66dd2ab549d915eb7970deac0d4e6277b8162bd8fa0521e272121a59b1778d",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/react/rules.md"
+    },
+    ".agents/rules/web-bilingual-rtl.md": {
+      "unit": "addons",
+      "kind": "file",
+      "sha256": "1b6e58a9465d601c2b4ecd7ad71f85cf102bfb25005e49089d42cb016724de89",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/addons/bilingual-rtl/web-bilingual-rtl.md"
+    },
+    "scripts/check_web_l10n_integrity.py": {
+      "unit": "addons",
+      "kind": "file",
+      "sha256": "ae616aaf959684fc9af1ba7b35e3d00022bb3bb1d6acaa5250f58eaee4c737d4",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    ".agents/knowledge/api-design": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "c29fb21685633c226513c60661dd6fc047fd637d0ba36b2a54e64e99b854e559",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/api-design"
+    },
+    ".agents/skills/next-app-router-expert": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "abb2adc5a6ae941a7c887591ab5b7884269d69fa97efc755b7a4e8103a4a5f54",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nextjs/custom-skills/next-app-router-expert"
+    },
+    ".agents/skills/next-bundle-optimizer": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "0b1d6bd675b4900ed29c8da4d40c6f95b556ba5bd3bd8306b257149a31ebacdf",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nextjs/upstream-skills/next-bundle-optimizer"
+    },
+    ".agents/skills/next-cache-components-adoption": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "549dc2d20115bbd264700a662bb5c6e9858054a64544cb607a2ac21bd17dbf75",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nextjs/upstream-skills/next-cache-components-adoption"
+    },
+    ".agents/rules/nextjs-rules.md": {
+      "unit": "skills",
+      "kind": "file",
+      "sha256": "c0211b273a46c114a961b4d0ddcfc89aa3f817e100c7fcb66dda335cfc2b3128",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nextjs/rules.md"
+    },
+    ".agents/skills/angular-architecture": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "2d02c4a7a21664e22822efb04de6c2655f4bda72de57ddd17ff5d896078a31d7",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/angular/custom-skills/angular-architecture"
+    },
+    ".agents/skills/angular-forms-state": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "69d3860705a16570fc7b0d33146e94f78f37a1191f805e4d29e1104b6878cbec",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/angular/custom-skills/angular-forms-state"
+    },
+    ".agents/skills/angular-performance-a11y": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "bacbe8ab8720a756b11a9918b36e028a68b3867c5ef57cf7117e73bb37ef26f3",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/angular/custom-skills/angular-performance-a11y"
+    },
+    ".agents/skills/angular-signals-rxjs": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "1d3cd3fb5da7df0da6ccdef05fb30d25c12b38c2e5521b6b3735f5d289144aa3",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/angular/custom-skills/angular-signals-rxjs"
+    },
+    ".agents/skills/angular-testing": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "ec98cd71dc867faac0e618a9e323eefe10bc29abeb0f485d4aebee5d73addea4",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/angular/custom-skills/angular-testing"
+    },
+    ".agents/rules/angular-rules.md": {
+      "unit": "skills",
+      "kind": "file",
+      "sha256": "617b5b86b037ea66b24f95da9b79f593131238e4b4681a3c52b6ceea29ff2b5c",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/angular/rules.md"
+    },
+    ".agents/knowledge/database": {
+      "unit": "knowledge",
+      "kind": "dir_symlink",
+      "sha256": "d566219e84613bc1711cd7856212e34a6fa603bb7f329446badb149cbe40c4fa",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/knowledge/database"
+    },
+    ".agents/skills/dart-add-unit-test": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "c6ecc0c8aac99f5dd8f57369b6b3440c4a36724eee4e8f367cd45209eacf22c2",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/dart-add-unit-test"
+    },
+    ".agents/skills/dart-fix-runtime-errors": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "adee03688ff8b29d91bc6abbadc9be9e77a1b2cf5d5290a5ea8a93fa8f64d7ca",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/dart-fix-runtime-errors"
+    },
+    ".agents/skills/dart-run-static-analysis": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "e9497569b72175a476a34eab36bf48cc107a691302d087ddad1293bc9b077084",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/dart-run-static-analysis"
+    },
+    ".agents/skills/dart-use-pattern-matching": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "6174ee2c35573e97401074e8cdecb450f909b04afa28c3b2daa551f4d399c10b",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/dart-use-pattern-matching"
+    },
+    ".agents/skills/flutter-add-integration-test": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "ceebe4eda8efb029ee8bf043a98723b25734cd45bdd5a44c4f34f05b46b7d66a",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/flutter-add-integration-test"
+    },
+    ".agents/skills/flutter-add-widget-test": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "954022776634b3cb809c352c1cddb22e17baa84ffe296240a0a234c1fef61dac",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/flutter-add-widget-test"
+    },
+    ".agents/skills/flutter-apply-architecture-best-practices": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "b6d8d86d8f8498ee6693cd96bd0691e124fb5b1abd6145c19a392c17f9c15ae1",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/flutter-apply-architecture-best-practices"
+    },
+    ".agents/skills/flutter-build-responsive-layout": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "824f83740081e0871ec5a88bbef75189a7367bd6ded8de0b495370b40216c0b4",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/flutter-build-responsive-layout"
+    },
+    ".agents/skills/flutter-expert": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "98f62409b9826e33ee28fe13a143cc59977d6bb49c403da1e32e90ed3cad5bd1",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/custom-skills/flutter-expert"
+    },
+    ".agents/skills/flutter-fix-layout-issues": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "7ba9b0afa9035be6113a2f7ebc8f7d7fe637c0351545e4df06ab49632573e39d",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/flutter-fix-layout-issues"
+    },
+    ".agents/skills/flutter-implement-json-serialization": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "d2b7287d0d79f6eb20b86f86ee4287308502e551341c92b5d38255680a840909",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/upstream-skills/flutter-implement-json-serialization"
+    },
+    ".agents/skills/flutter-local-first-drift": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "ec865bf5c44bdb01847231bf1e2b54d8fa9122c186c0af0bb41b7057bc95a2fb",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/custom-skills/flutter-local-first-drift"
+    },
+    ".agents/skills/flutter-networking-auth": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "965fe5191d96a85d88a473175fbc5468a003534f0f3ab65ac7c2811f28c5161e",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/custom-skills/flutter-networking-auth"
+    },
+    ".agents/skills/ui-ux-pro-max": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "3d07937d181b31a0c9ef69cf62a0e590f38f231bfe57ccf6bf4eae7fc3fa16ac",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/custom-skills/ui-ux-pro-max"
+    },
+    ".agents/rules/flutter-rules.md": {
+      "unit": "skills",
+      "kind": "file",
+      "sha256": "e508862cc2a537b42812665bf2f89abd73a34110df6428d6ccc326be1b51ef37",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/flutter/rules.md"
+    },
+    ".agents/rules/flutter-bilingual-rtl.md": {
+      "unit": "addons",
+      "kind": "file",
+      "sha256": "dc39919f9afdbc5d8ac8081973a49e0fdbcd8531e94bc76cf476c90b4a3f88ab",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/addons/bilingual-rtl/flutter-bilingual-rtl.md"
+    },
+    "scripts/check_l10n_integrity.py": {
+      "unit": "addons",
+      "kind": "file",
+      "sha256": "fc1871ab68f4661ef0ce26969d60633ad9ba7232c938ecd1d052041436934a0f",
+      "preserve_if_exists": false,
+      "symlink": false
+    },
+    ".agents/skills/nestjs-database": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "b3e905a65c7448d04fbbf97a7e5f02d4790a8fc70a444d52654825f7b9ef2442",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nestjs/custom-skills/nestjs-database"
+    },
+    ".agents/skills/nestjs-expert": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "6a037126184201d54c22d5514bce1ba3be66aa0b7397a27053ce4cc314d865f0",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nestjs/custom-skills/nestjs-expert"
+    },
+    ".agents/skills/nestjs-production": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "d4ef941e8ffb5f229a4dae203d1f6f7d9480bae91259f5f4774391d024c4c3b7",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nestjs/custom-skills/nestjs-production"
+    },
+    ".agents/skills/nestjs-security-auth": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "2fec8ada167bef97a22783e255e76045ff3b8bb40b23f49024b1f7e02d755bae",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nestjs/custom-skills/nestjs-security-auth"
+    },
+    ".agents/skills/nestjs-testing-e2e": {
+      "unit": "skills",
+      "kind": "dir_symlink",
+      "sha256": "afe2ad0562a70b3e2103cf1e46cf6bd86e554d61f6f2eb3bc529a7f0e563bd04",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nestjs/custom-skills/nestjs-testing-e2e"
+    },
+    ".agents/rules/nestjs-rules.md": {
+      "unit": "skills",
+      "kind": "file",
+      "sha256": "b5a5c825d1767e4b86a92d18a080e1142fa36a2b47b330b39bb3a99308f3f85c",
+      "preserve_if_exists": false,
+      "symlink": true,
+      "symlink_target": "/home/iras/Public/projects/md-files/stacks/nestjs/rules.md"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "projects/12694634887933147315/screens/b43e405134264b368b999abe650e698a",
+  "title": "داشبورد خانه (Home Dashboard)",
+  "screenshot": {
+    "name": "projects/12694634887933147315/screens/b43e405134264b368b999abe650e698a/fileEntries/screenshot",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f2894dbdcb1045ad52d42220770:download",
+    "mimeType": "image/png"
+  },
+  "htmlCode": {
+    "name": "projects/12694634887933147315/screens/b43e405134264b368b999abe650e698a/fileEntries/html",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/b43e405134264b368b999abe650e698a:download",
+    "mimeType": "text/html"
+  },
+  "width": "780",
+  "height": "3146",
+  "deviceType": "MOBILE"
+}

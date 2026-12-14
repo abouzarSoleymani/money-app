@@ -178,7 +178,7 @@ class _AppJalaliDatePickerDialogState extends State<AppJalaliDatePickerDialog> {
                           children: [
                             Flexible(
                               child: Text(
-                                '${_displayedMonth.monthName} ${CurrencyFormatter.formatNumber(_displayedMonth.year, usePersianDigits: isPersian)}',
+                                '${_displayedMonth.monthName} ${CurrencyFormatter.formatDigits(_displayedMonth.year, usePersianDigits: isPersian)}',
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
@@ -339,7 +339,7 @@ class _AppJalaliDatePickerDialogState extends State<AppJalaliDatePickerDialog> {
             ),
             child: Center(
               child: Text(
-                CurrencyFormatter.formatNumber(dayNum, usePersianDigits: isPersian),
+                CurrencyFormatter.formatDigits(dayNum, usePersianDigits: isPersian),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: isSelected ? FontWeight.w800 : (isCurrentDay ? FontWeight.w700 : FontWeight.w500),
@@ -375,7 +375,7 @@ class _AppJalaliDatePickerDialogState extends State<AppJalaliDatePickerDialog> {
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: ChoiceChip(
-                    label: Text(CurrencyFormatter.formatNumber(year, usePersianDigits: isPersian)),
+                    label: Text(CurrencyFormatter.formatDigits(year, usePersianDigits: isPersian)),
                     selected: isCur,
                     selectedColor: AppColors.emerald,
                     labelStyle: TextStyle(

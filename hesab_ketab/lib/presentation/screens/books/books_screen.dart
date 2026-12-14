@@ -268,7 +268,7 @@ class BooksScreen extends StatelessWidget {
                                 const Icon(Icons.credit_card_rounded, size: 14, color: AppColors.emerald),
                                 const SizedBox(width: 4),
                                 Text(
-                                  '${CurrencyFormatter.formatNumber(bookAccounts.length, usePersianDigits: isPersian)} ${l10n.connectedAccountsSuffix}',
+                                  '${CurrencyFormatter.formatDigits(bookAccounts.length, usePersianDigits: isPersian)} ${l10n.connectedAccountsSuffix}',
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
@@ -278,7 +278,7 @@ class BooksScreen extends StatelessWidget {
                                 const Icon(Icons.swap_horiz_rounded, size: 14, color: AppColors.cyan),
                                 const SizedBox(width: 4),
                                 Text(
-                                  '${CurrencyFormatter.formatNumber(bookTransactions.length, usePersianDigits: isPersian)} ${l10n.transactionsCountSuffix}',
+                                  '${CurrencyFormatter.formatDigits(bookTransactions.length, usePersianDigits: isPersian)} ${l10n.transactionsCountSuffix}',
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,

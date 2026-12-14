@@ -1,0 +1,17 @@
+{
+  "name": "projects/12694634887933147315/screens/da04dea031984adcac56f14bf32ae3de",
+  "title": "تنظیمات و مدیریت دفاتر (Settings & Modules)",
+  "screenshot": {
+    "name": "projects/12694634887933147315/screens/da04dea031984adcac56f14bf32ae3de/fileEntries/screenshot",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f28a755fa4105fda7c40133670b:download",
+    "mimeType": "image/png"
+  },
+  "htmlCode": {
+    "name": "projects/12694634887933147315/screens/da04dea031984adcac56f14bf32ae3de/fileEntries/html",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/da04dea031984adcac56f14bf32ae3de:download",
+    "mimeType": "text/html"
+  },
+  "width": "780",
+  "height": "4042",
+  "deviceType": "MOBILE"
+}

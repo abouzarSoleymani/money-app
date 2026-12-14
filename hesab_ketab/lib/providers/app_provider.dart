@@ -626,6 +626,19 @@ class AppProvider extends ChangeNotifier {
     }
   }
 
+  /// Directly sets the paid installment count (e.g. from the amortization schedule),
+  /// clamped to [0, totalInstallments].
+  Future<void> setLoanPaidInstallments(String loanId, int paidInstallments) async {
+    final idx = _loans.indexWhere((l) => l.id == loanId);
+    if (idx == -1) return;
+    final l = _loans[idx];
+    final clamped = paidInstallments.clamp(0, l.totalInstallments);
+    if (clamped == l.paidInstallments) return;
+    _loans[idx] = l.copyWith(paidInstallments: clamped);
+    await _persist();
+    notifyListeners();
+  }
+
   // --- Goals ---
   Future<void> addGoal(GoalModel goal) async {
     final scopedGoal = (goal.bookId.isEmpty || goal.bookId == 'book_default') && _activeBookId != 'book_default'

@@ -1,0 +1,17 @@
+{
+  "name": "projects/12694634887933147315/screens/60610fa9ad494fdf9f31c46d253930be",
+  "title": "کشوی ثبت حساب جدید (New Account Sheet)",
+  "screenshot": {
+    "name": "projects/12694634887933147315/screens/60610fa9ad494fdf9f31c46d253930be/fileEntries/screenshot",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/screenshot_00065f28be2fc48a05f106af25060fe0:download",
+    "mimeType": "image/png"
+  },
+  "htmlCode": {
+    "name": "projects/12694634887933147315/screens/60610fa9ad494fdf9f31c46d253930be/fileEntries/html",
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/12694634887933147315/files/60610fa9ad494fdf9f31c46d253930be:download",
+    "mimeType": "text/html"
+  },
+  "width": "780",
+  "height": "1902",
+  "deviceType": "MOBILE"
+}

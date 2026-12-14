@@ -1,0 +1,1 @@
+/home/iras/Public/projects/md-files/stacks/nextjs/rules.md

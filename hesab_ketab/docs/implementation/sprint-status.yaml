@@ -1,0 +1,94 @@
+# BMAD Sprint Status: HesabKetab Mobile Fintech App
+# Generated: 2026-11-01
+# Methodology: BMad Method v6.12.4
+
+sprint_name: "Sprint 4: Parity Hardening, Live Separator, Real Google Drive Sync, Reverse-Engineered Hierarchy & Release APK"
+last_updated: "2026-11-15T17:25:00Z"
+target_status: "done"
+
+epic_status:
+  epic-1-financial-engine: "done"
+  epic-2-auth-security: "done"
+  epic-3-dashboard-transactions: "done"
+  epic-4-reports-forecast: "done"
+  epic-5-debt-loans-modules: "done"
+  epic-6-polish-multibook-ux: "done"
+  epic-7-google-drive-sync: "done"
+  epic-8-bilingual-calendar-multibook: "done"
+  epic-9-live-thousands-separator: "done"
+  epic-10-real-google-drive-engine: "done"
+  epic-11-reverse-engineered-hierarchy-data: "done"
+  epic-12-android-release-apk-build: "done"
+
+development_status:
+  # Epic 1 to 5: Completed in Sprint 1
+  1-1-jalali-engine: "done"
+  1-2-currency-formatter: "done"
+  1-3-financial-math: "done"
+  1-4-app-theme: "done"
+  2-1-storage-service: "done"
+  2-2-pin-lock: "done"
+  2-3-biometric-unlock: "done"
+  2-4-backup-crypto-checksum: "done"
+  3-1-pure-splash-screen: "done"
+  3-2-onboarding-screen: "done"
+  3-3-home-dashboard: "done"
+  3-4-accounts-carousel: "done"
+  3-5-new-transaction-sheet: "done"
+  3-6-transactions-calendar: "done"
+  4-1-month-end-forecast: "done"
+  4-2-reports-analytics: "done"
+  4-3-donut-chart-painter: "done"
+  4-4-dual-bar-chart: "done"
+  5-1-loans-management: "done"
+  5-2-implied-apr-calculator: "done"
+  5-3-snowball-avalanche-simulator: "done"
+  5-4-contacts-assets-sheets: "done"
+  5-5-settings-modules: "done"
+
+  # Epic 6: Multi-Book, Real Biometrics & UX Hardening
+  6-1-zero-mock-multibook: "done"
+  6-2-real-biometrics: "done"
+  6-3-full-loan-lifecycle: "done"
+  6-4-account-crud-transfer-fix: "done"
+  6-5-light-theme-stitch: "done"
+
+  # Epic 7 & 8: Bilingual, Adaptive Calendar & Google Drive
+  7-1-google-drive-cloud-backup: "done"
+  7-2-cloud-restore-validation: "done"
+  8-1-bilingual-i18n-foundation: "done"
+  8-2-adaptive-dual-calendar: "done"
+  8-3-multibook-scoping-guard: "done"
+  8-4-stitch-light-mode-contrast: "done"
+
+  # Epic 9 to 12: Parity, Live Separator, Real Cloud Sync, Full Data & Release APK
+  9-1-thousands-separator-formatter: "done"
+  9-2-sheet-amount-inputs-integration: "done"
+  10-1-google-drive-saf-integration: "done"
+  10-2-rich-pre-restore-preview-modal: "done"
+  11-1-reverse-engineered-34-categories-hierarchy: "done"
+  11-2-default-accounts-and-asset-units-seeding: "done"
+  11-3-vector-icons-tree-shaking-fix: "done"
+  11-4-people-assets-goals-edit-crud: "done"
+  12-1-gradle-agp-maven-aliyun-resolution: "done"
+  12-2-release-apk-packaging-verified: "done"
+  6-6-transaction-date-picker-details: "done"
+
+  # Epic 7: Google Drive Backup
+  7-1-google-drive-service: "done"
+  7-2-auto-backup-scheduler-ui: "done"
+
+  # Epic 8: Bilingual (FA/EN), Adaptive Calendar & Multi-Book Scoping Guard
+  8-1-app-strings-dictionary-expansion: "done"
+  8-2-multilingual-home-and-keypad: "done"
+  8-3-multilingual-settings-and-dialogs: "done"
+  8-4-multilingual-transactions-and-calendar: "done"
+  8-5-multilingual-new-account-sheet: "done"
+  8-6-multi-book-active-scoping-guard: "done"
+  8-7-currency-formatter-persian-comma-fix: "done"
+  8-8-adaptive-dual-calendar-engine: "done"
+
+verification_status:
+  flutter_analyze: "passed"
+  unit_tests: "passed"
+
