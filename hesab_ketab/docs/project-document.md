@@ -3,7 +3,7 @@
 > **پروژه:** HesabKetab Mobile Fintech App (`hesab_ketab/`)  
 > **پلتفرم:** Flutter / Dart (`sdk: ^3.13.5`) — Offline-First, Multi-Book, Bilingual (`fa`/`en`)  
 > **روش توسعه:** BMAD + Stitch UI/UX Specs + Parity Reference Contracts  
-> **وضعیت فنی فعلی:** هر ۱۲ اپیک پیاده‌سازی شده (`sprint-status.yaml`) | `flutter analyze`: بدون خطا | `flutter test`: ۳۲/۳۲ تست پاس‌شده
+> **وضعیت فنی فعلی:** هر ۱۳ اپیک پیاده‌سازی شده (`sprint-status.yaml`) | `flutter analyze`: بدون خطا | `flutter test`: ۴۱/۴۱ تست پاس‌شده
 
 ---
 
@@ -43,7 +43,7 @@
 - **امنیت و رمزنگاری:** `local_auth: ^2.3.0` (اثر انگشت / تشخیص چهره) + `crypto: ^3.0.8` (هش PIN و Checksum `SHA-256` بکاپ)
 - **شبکه، فایل و اشتراک‌گذاری (بکاپ و Google Drive):** `http: ^1.6.0`، `file_picker: ^13.3.3`، `share_plus: ^13.3.1`، `path_provider: ^2.1.6`
 - **گرافیک و آیکون:** `flutter_svg: ^2.3.2`، `cupertino_icons: ^1.0.8`
-- **کیفیت کد و تست:** `flutter_lints: ^6.0.0`، `flutter_test`
+- **تایپوگرافی و فونت:** فونت محلی `Vazirmatn` (`assets/fonts/Vazirmatn-UI-{Regular,Medium,SemiBold,Bold,ExtraBold}.ttf`) ثبت‌شده در `pubspec.yaml` با `letterSpacing: 0` در `AppTheme`
 
 ---
 
@@ -59,42 +59,44 @@ Presentation Layer (lib/presentation/)
 State & Domain Layer (lib/providers/ & lib/core/)
   ├── AppProvider (مدیریت تراکنش، حساب، وام، بدهی، دارایی، هدف، دفتر، بکاپ)
   ├── AuthProvider (قفل PIN، بیومتریک، هش امنیتی)
-  └── Core Engines (FinancialMath, JalaliEngine, CurrencyFormatter, CryptoUtils)
+  └── Core Engines (FinancialMath, JalaliEngine, CurrencyFormatter, CryptoUtils, ExportUtils)
           ▲  read / persist
 Data Layer (lib/data/)
   ├── models/ (9 مدل دامنه)
-  └── services/ (StorageService, GoogleDriveService)
+  └── services/ (StorageService, LocalBackupService, GoogleDriveService)
 ```
 
 ### ۴.۱ نقشه دقیق فایل‌های کد منبع
 
 #### لایه هسته (`lib/core/`)
-- **تم و رنگ‌ها:** `theme/app_colors.dart` (تم تاریک `#0F1720` / روشن `#F7F9FC`، آکسنت زمردی `#3FBC99`، مرجانی `#FF7B51`، بنفش `#7C69EF`، طلایی `#E0B94A`، ۹ رنگ موجودیت)، `theme/app_theme.dart`
+- **تم و رنگ‌ها:** `theme/app_colors.dart` (تم تاریک `#0F1720` / روشن هم‌تراز با مرجع `#F8FAFC` و `#F1F5F9`، آکسنت زمردی `#3FBC99`، مرجانی `#FF7B51`، بنفش `#7C69EF`، طلایی `#E0B94A`، `skyBlue` `#0284C7`، ۹ رنگ موجودیت)، `theme/app_theme.dart` (فونت `Vazirmatn` و `letterSpacing: 0`)
 - **موتورهای دامنه و ریاضی:**
   - `utils/jalali_engine.dart`: الگوریتم نجومی ۳۳ ساله کبیسه‌گیری جلالی و تبدیل دوطرفه دقیق با میلادی/JDN
   - `utils/financial_math.dart`: حلگر عددی Bisection (۸۰ تکرار) برای سود ضمنی وام، تولید جدول کامل اقساط (`generateAmortizationSchedule`)، و شبیه‌ساز Snowball / Avalanche با انتقال اقساط آزادشده
-  - `utils/currency_formatter.dart`: تبدیل ارقام فارسی (`۰-۹`)، فرمت سه‌رقمی زنده هنگام تایپ و حفظ موقعیت مکان‌نما
+  - `utils/currency_formatter.dart`: تبدیل ارقام فارسی (`۰-۹`)، فرمت سه‌رقمی زنده هنگام تایپ، `formatDigits` برای اعداد غیرمالی (سال تقویم، شمارنده‌ها بدون کاما) و `numberToPersianWords` برای تبدیل حروفی مبالغ
   - `utils/crypto_utils.dart`: تولید Salt/Hash با `SHA-256` و اعتبارسنجی Checksum فایل‌های پشتیبان
+  - `utils/export_utils.dart`: تولید خروجی `CSV` (با UTF-8 BOM)، تولید گزارش `PDF 1.4` و رمزنگاری/رمزگشایی فایل‌های `.rkz` با `PBKDF2-HMAC-SHA256` (۱۰۰٬۰۰۰ تکرار) + `AES-256-CTR-HMAC-SHA256`
   - `utils/icon_helper.dart`
 - **ثابت‌ها و بومی‌سازی:** `constants/currencies.dart` (۱۵۶ ارز)، `constants/default_categories.dart` (۳۴ دسته سلسله‌مراتبی)، `localization/l10n.dart`، و فایل‌های ARB در `lib/l10n/` (`app_fa.arb`، `app_en.arb`)
 
 #### لایه داده (`lib/data/`)
 - **مدل‌ها (`models/`):** `account_model.dart`، `transaction_model.dart`، `category_model.dart`، `loan_model.dart`، `person_model.dart`، `asset_model.dart`، `goal_model.dart`، `book_model.dart`، `recurring_rule_model.dart`
-- **سرویس‌ها (`services/`):** `storage_service.dart` (ذخیره‌سازی و خروجی/ورودی بکاپ با اعتبارسنجی Checksum)، `google_drive_service.dart` (همگام‌سازی ابری و زمان‌بندی بکاپ خودکار)
+- **سرویس‌ها (`services/`):** `storage_service.dart` (ذخیره‌سازی و خروجی/ورودی بکاپ با اعتبارسنجی Checksum و ساختار JSON)، `local_backup_service.dart` (ذخیره فایل `.json` در حافظه گوشی با SAF، آرشیو محلی `HesabKetab_Backups` و اشتراک‌گذاری)، `google_drive_service.dart` (همگام‌سازی ابری و زمان‌بندی بکاپ خودکار)
 
 #### لایه ارائه (`lib/presentation/`)
-- **صفحات (`screens/` — ۱۱ صفحه):**
+- **صفحات (`screens/` — ۱۲ صفحه):**
   1. `splash/pure_splash_screen.dart` — اسپلش اسکرین با منوگرام «ح‌ک» و مسیریابی هوشمند
-  2. `onboarding/onboarding_screen.dart` — معرفی ۳ مرحله‌ای و انتخاب ارز پایه
+  2. `onboarding/onboarding_screen.dart` — معرفی ۳ مرحله‌ای، انتخاب زبان/تقویم/ارز پایه (`BR-004`) و شروع تور تعاملی
   3. `lock/pin_lock_screen.dart` — قفل پین ۴ رقمی + کی‌پد لمسی + بیومتریک
-  4. `main/main_navigation_screen.dart` — پوسته ناوبری ۴ تبی + دکمه شناور مرکزی
+  4. `main/main_navigation_screen.dart` — چیدمان واکنش‌گرا (موبایل: ۴ تب + FAB، تبلت: کانتینر وسط‌چین، دسکتاپ: `NavigationRail`) + تور راهنمای تعاملی ۸ مرحله‌ای
   5. `home/home_screen.dart` — داشبورد اصلی، کارت موجودی، کاروسل حساب‌ها، پیش‌بینی پایان ماه
-  6. `transactions/transactions_screen.dart` — جستجوی زنده، فیلتر نوع، تقویم جلالی تعاملی و فهرست روزانه
-  7. `reports/reports_screen.dart` — انتخاب بازه، ۴ کارت KPI، نمودار دایره‌ای و میله‌ای دوگانه
-  8. `loans/loans_screen.dart` — مدیریت وام‌ها، محاسبه APR ضمنی، پرداخت قسط و جدول اقساط کامل
+  6. `transactions/transactions_screen.dart` — جستجوی زنده، فیلتر نوع، باکس خلاصه ماه (`month-summary`)، تقویم جلالی تعاملی (همراه با جمع روزانه در تبلت/دسکتاپ) و فهرست روزانه
+  7. `reports/reports_screen.dart` — بازه‌های ۵گانه (`این ماه`، `۳ ماه`، `۶ ماه`، `۱۲ ماه`، `بازه دلخواه`)، سوییچ `نمودار / جدول`، سوییچ سهم `هزینه / درآمد`، تغییر ماه‌به‌ماه ($\Delta\%$) و خروجی `PDF`
+  8. `loans/loans_screen.dart` — مدیریت وام‌ها، محاسبه APR ضمنی، پرداخت قسط، تیک زدن/برداشتن مستقیم اقساط در جدول استهلاک و هم‌ترازی دقیق `dueDay` در تاریخ شروع/اتمام
   9. `debt_planner/debt_planner_screen.dart` — شبیه‌ساز Snowball در برابر Avalanche با اسلایدر بودجه مازاد
   10. `books/books_screen.dart` — ایجاد، ویرایش و جابه‌جایی بین دفاتر مالی
-  11. `settings/settings_screen.dart` — تم، زبان، تقویم، ارز، یادآور سررسید اقساط، امنیت و Google Drive
+  11. `recurring/recurring_rules_screen.dart` — مدیریت قبوض و تراکنش‌های تکرارشونده (افزودن، ویرایش، توقف/فعال‌سازی، اجرای آنی و حذف)
+  12. `settings/settings_screen.dart` — تم، زبان، تقویم، نرخ تسعیر ارزهای هم‌زمان، یادآور سررسید اقساط، امنیت، بکاپ محلی (`.json`)، بکاپ رمزدار (`.rkz`)، خروجی `CSV` و `Google Drive`
 - **ویجت‌ها و کشوهای پایین (`widgets/`):**
   - ویجت‌های کلیدی: `balance_card.dart`، `chart_widgets.dart`، `custom_keypad.dart`، `jalali_calendar_widget.dart`، `app_date_picker_dialog.dart`
   - کشوهای `bottom_sheets/`: `new_transaction_sheet.dart`، `new_account_sheet.dart`، `add_asset_sheet.dart`، `add_contact_debt_sheet.dart`، `new_savings_goal_sheet.dart`، `manage_categories_sheet.dart`، `set_monthly_budget_sheet.dart`
@@ -112,7 +114,13 @@ Data Layer (lib/data/)
 3. **تقویم نجومی جلالی و پشتیبانی دوگانه:**  
    چرخه کبیسه ۳۳ ساله (`[1, 5, 9, 13, 17, 22, 26, 30]`) همراه با سوییچ پویای `RTL`/`LTR` و تقویم جلالی/میلادی در انتخابگر تاریخ و جدول اقساط.
 4. **جداسازی کامل دفاتر مالی:**  
-   تمام مدل‌ها دارای `bookId` هستند و `AppProvider` در سطح متدها و کوئری‌ها دسترسی داده‌ها را به دفتر فعال محدود می‌کند.
+   تمام مدل‌ها (از جمله `RecurringRuleModel`) دارای `bookId` هستند و `AppProvider` در سطح متدها و کوئری‌ها دسترسی داده‌ها را به دفتر فعال محدود می‌کند.
+5. **موتور تراکنش‌های تکرارشونده و قبوض:**  
+   در شروع نشست و با فراخوانی `processDueRecurringRules()`، قوانین فعال سررسیدشده به‌صورت خودکار به تراکنش تبدیل و در موجودی حساب اعمال می‌شوند.
+6. **نرخ تسعیر ارزهای هم‌زمان:**  
+   `AppProvider` نرخ‌های تبدیل هر ارز نسبت به ارز پایه (`rates`) را ذخیره کرده و موجودی حساب‌های ارزی را در `totalLiquidBalance` تجمیع می‌کند.
+7. **تیک مستقیم اقساط و تراز تاریخ سررسید وام:**  
+   تغییر مستقیم `paidInstallments` از جدول استهلاک (`setLoanPaidInstallments`) و انتقال خودکار قسط اول به ماه بعد در صورت کوچک‌تر بودن `dueDay` از روز شروع (`LoanModel.computeJalaliInstallmentDate` / `computeGregorianInstallmentDate`).
 
 ---
 
@@ -140,22 +148,23 @@ Data Layer (lib/data/)
 - **[`analysis_options.yaml`](../analysis_options.yaml):** مبتنی بر `package:flutter_lints/flutter.yaml` با مستثنی‌کردن `build/**`, `android/**`, `ios/**`, `web/**`, `macos/**`.
 
 ### ۷.۳ جزئیات سرویس‌های ذخیره‌سازی، امنیت و بکاپ
-- **`StorageService`:** ذخیره‌سازی در `SharedPreferences` با دو کلید `hesabketab.v1` (داده‌های مالی) و `hesabketab.settings.v1` (تنظیمات).
+- **`StorageService` & `LocalBackupService`:** ذخیره‌سازی در `SharedPreferences` با دو کلید `hesabketab.v1` و `hesabketab.settings.v1`، اعتبارسنجی JSON داخلی و Checksum `SHA-256`، ذخیره فایل در حافظه گوشی (`FilePicker.saveFile`) و آرشیو محلی `HesabKetab_Backups`.
+- **`ExportUtils`:** خروجی `CSV` (UTF-8 BOM)، گزارش `PDF 1.4` و رمزنگاری/رمزگشایی فایل‌های `.rkz` (`PBKDF2-HMAC-SHA256` + `AES-256-CTR-HMAC-SHA256`).
 - **`GoogleDriveService`:** پشتیبانی از خروجی بکاپ و اشتراک‌گذاری (`uploadBackupAndShare`)، ارتباط مستقیم با Drive API (`uploadDirectToDriveApi`، `listDriveApiBackups`، `downloadDriveApiFile`)، انتخاب فایل بازیابی با `file_picker` (`pickAndLoadBackupFile`) و زمان‌بندی خودکار (`GoogleDriveBackupFrequency`).
-- **`AuthProvider`:** مدیریت پین (`setPin`، `removePin`، `lockApp`) و بیومتریک سخت‌افزاری (`checkBiometricAvailability`، `authenticateWithBiometrics`، `toggleBiometrics`).
+- **`AuthProvider`:** مدیریت پین (`setPin`، `removePin`، `lockApp`، `reloadSettings` پس از بازیابی بکاپ) و بیومتریک سخت‌افزاری (`checkBiometricAvailability`، `authenticateWithBiometrics`، `toggleBiometrics`).
 
 ---
 
 ## ۸. وضعیت اپیک‌ها، تست‌ها و راستی‌آزمایی
 
-طبق [sprint-status.yaml](./implementation/sprint-status.yaml)، هر **۱۲ اپیک** (`epic-1` تا `epic-12`) در وضعیت `done` قرار دارند.
+طبق [sprint-status.yaml](./implementation/sprint-status.yaml)، هر **۱۳ اپیک** (`epic-1` تا `epic-13`) در وضعیت `done` قرار دارند.
 
 - **تست‌های موجود (`test/`):**
   - `test/widget_test.dart`
   - `test/google_drive_and_separator_test.dart`
 - **نتیجه آخرین اجرای مستقیم در محیط:**
   - `flutter analyze`: **`No issues found!`**
-  - `flutter test`: **`32/32` تست پاس شد (`All tests passed!`)**
+  - `flutter test`: **`41/41` تست پاس شد (`All tests passed!`)**
 
 ---
 

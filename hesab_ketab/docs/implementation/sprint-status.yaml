@@ -19,6 +19,7 @@ epic_status:
   epic-10-real-google-drive-engine: "done"
   epic-11-reverse-engineered-hierarchy-data: "done"
   epic-12-android-release-apk-build: "done"
+  epic-13-wre-parity-and-local-backup: "done"
 
 development_status:
   # Epic 1 to 5: Completed in Sprint 1
@@ -87,6 +88,16 @@ development_status:
   8-6-multi-book-active-scoping-guard: "done"
   8-7-currency-formatter-persian-comma-fix: "done"
   8-8-adaptive-dual-calendar-engine: "done"
+
+  # Epic 13: Local Backup/Restore, Recurring Bills, Multi-Currency, Vazirmatn, Responsive & WRE Parity
+  13-1-non-monetary-digits-and-loan-dates-fix: "done"
+  13-2-amortization-direct-installment-toggle: "done"
+  13-3-local-phone-backup-archive-and-restore: "done"
+  13-4-vazirmatn-font-and-light-palette-alignment: "done"
+  13-5-multi-currency-exchange-rates-engine: "done"
+  13-6-recurring-bills-engine-and-ui: "done"
+  13-7-forms-verbal-persian-and-duplicate-validation: "done"
+  13-8-calendar-summary-reports-csv-pdf-rkz-and-tour: "done"
 
 verification_status:
   flutter_analyze: "passed"
