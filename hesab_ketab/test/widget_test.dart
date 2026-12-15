@@ -18,6 +18,7 @@ import 'package:hesab_ketab/data/models/loan_model.dart';
 import 'package:hesab_ketab/data/models/account_model.dart';
 import 'package:hesab_ketab/l10n/app_localizations.dart';
 import 'package:hesab_ketab/providers/app_provider.dart';
+import 'package:hesab_ketab/presentation/screens/loans/loans_screen.dart';
 import 'package:hesab_ketab/presentation/widgets/app_date_picker_dialog.dart';
 
 
@@ -572,6 +573,120 @@ void main() {
       expect(find.textContaining('فروردین'), findsWidgets);
       expect(find.text('تأیید'), findsOneWidget);
       expect(find.text('انصراف'), findsOneWidget);
+    });
+
+    testWidgets('LoansScreen start date updates after picking a date in AppJalaliDatePickerDialog', (tester) async {
+      SharedPreferences.setMockInitialValues({'calendarType': 'jalali', 'appLanguage': 'fa'});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: provider),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('fa'),
+            home: const LoansScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tap add new loan button in AppBar
+      await tester.tap(find.byIcon(Icons.add_circle_outline_rounded));
+      await tester.pumpAndSettle();
+
+      final todayJ = JalaliDate.now();
+      final todayFormatted = CurrencyFormatter.toPersianDigits(todayJ.formatShort());
+      expect(find.text(todayFormatted), findsOneWidget);
+
+      // Tap start date row
+      await tester.tap(find.text(todayFormatted));
+      await tester.pumpAndSettle();
+
+      // Pick a different day (e.g. 10 if today != 10, else 15)
+      final targetDay = todayJ.day == 10 ? 15 : 10;
+      final targetDayPersian = CurrencyFormatter.formatDigits(targetDay, usePersianDigits: true);
+      await tester.tap(find.text(targetDayPersian).last);
+      await tester.pumpAndSettle();
+
+      // Tap Confirm
+      await tester.tap(find.text('تأیید'));
+      await tester.pumpAndSettle();
+
+      final expectedJ = JalaliDate(todayJ.year, todayJ.month, targetDay);
+      final expectedFormatted = CurrencyFormatter.toPersianDigits(expectedJ.formatShort());
+      expect(find.text(expectedFormatted), findsOneWidget);
+    });
+
+    testWidgets('AppJalaliDatePickerDialog month arrows navigate prev (left) and next (right) and month/year selection updates selected date', (tester) async {
+      SharedPreferences.setMockInitialValues({'calendarType': 'jalali', 'appLanguage': 'fa'});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+      DateTime? confirmedDate;
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: provider),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('fa'),
+            home: Scaffold(
+              body: Builder(
+                builder: (ctx) => ElevatedButton(
+                  onPressed: () async {
+                    confirmedDate = await showAppDatePicker(
+                      context: ctx,
+                      initialDate: DateTime(2024, 3, 20), // 1 Farvardin 1403
+                    );
+                  },
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      // Verify left chevron is physically on the left of right chevron
+      final leftCenter = tester.getCenter(find.byIcon(Icons.chevron_left_rounded));
+      final rightCenter = tester.getCenter(find.byIcon(Icons.chevron_right_rounded));
+      expect(leftCenter.dx, lessThan(rightCenter.dx));
+
+      // Right chevron -> next month (Ordibehesht)
+      await tester.tap(find.byIcon(Icons.chevron_right_rounded));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('اردیبهشت'), findsWidgets);
+
+      // Left chevron -> back to Farvardin, then Esfand
+      await tester.tap(find.byIcon(Icons.chevron_left_rounded));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('فروردین'), findsWidgets);
+
+      await tester.tap(find.byIcon(Icons.chevron_left_rounded));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('اسفند'), findsWidgets);
+
+      // Open year/month selector, pick خرداد, and confirm directly
+      await tester.tap(find.byIcon(Icons.arrow_drop_down_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('خرداد'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('تأیید'));
+      await tester.pumpAndSettle();
+
+      expect(confirmedDate, isNotNull);
+      final pickedJ = JalaliDate.fromDateTime(confirmedDate!);
+      expect(pickedJ.month, 3); // Khordad
     });
   });
 }

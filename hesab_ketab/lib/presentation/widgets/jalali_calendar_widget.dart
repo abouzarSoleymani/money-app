@@ -68,28 +68,31 @@ class JalaliCalendarWidget extends StatelessWidget {
       child: Column(
         children: [
           // Month Selector Header
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              IconButton(
-                onPressed: () => onMonthChanged(selectedMonth.addMonths(-1)),
-                icon: const Icon(Icons.chevron_right_rounded, color: AppColors.emerald),
-                tooltip: l10n.prevMonth,
-              ),
-              Text(
-                headerMonthYear,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                IconButton(
+                  onPressed: () => onMonthChanged(selectedMonth.addMonths(-1)),
+                  icon: const Icon(Icons.chevron_left_rounded, color: AppColors.emerald),
+                  tooltip: l10n.prevMonth,
                 ),
-              ),
-              IconButton(
-                onPressed: () => onMonthChanged(selectedMonth.addMonths(1)),
-                icon: const Icon(Icons.chevron_left_rounded, color: AppColors.emerald),
-                tooltip: l10n.nextMonth,
-              ),
-            ],
+                Text(
+                  headerMonthYear,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => onMonthChanged(selectedMonth.addMonths(1)),
+                  icon: const Icon(Icons.chevron_right_rounded, color: AppColors.emerald),
+                  tooltip: l10n.nextMonth,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 12),
 

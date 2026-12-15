@@ -145,12 +145,12 @@ class _LoansScreenState extends State<LoansScreen> {
                     InkWell(
                       onTap: () async {
                         final picked = await showAppDatePicker(
-                          context: context,
+                          context: dialogContext,
                           initialDate: startDate,
                           firstDate: DateTime(2020),
                           lastDate: DateTime(2035),
                         );
-                        if (picked != null) {
+                        if (picked != null && dialogContext.mounted) {
                           setDialogState(() => startDate = picked);
                         }
                       },

@@ -157,54 +157,59 @@ class _AppJalaliDatePickerDialogState extends State<AppJalaliDatePickerDialog> {
             // Month & Year Navigator / Mode Toggle
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  IconButton(
-                    onPressed: () => _onMonthChanged(-1),
-                    icon: const Icon(Icons.chevron_right_rounded),
-                    visualDensity: VisualDensity.compact,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                  ),
-                  Flexible(
-                    child: InkWell(
-                      onTap: () => setState(() => _isSelectingYearMonth = !_isSelectingYearMonth),
-                      borderRadius: BorderRadius.circular(12),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                '${_displayedMonth.monthName} ${CurrencyFormatter.formatDigits(_displayedMonth.year, usePersianDigits: isPersian)}',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                      onPressed: () => _onMonthChanged(-1),
+                      icon: const Icon(Icons.chevron_left_rounded),
+                      tooltip: l10n.prevMonth,
+                      visualDensity: VisualDensity.compact,
+                      color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                    ),
+                    Flexible(
+                      child: InkWell(
+                        onTap: () => setState(() => _isSelectingYearMonth = !_isSelectingYearMonth),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  '${_displayedMonth.monthName} ${CurrencyFormatter.formatDigits(_displayedMonth.year, usePersianDigits: isPersian)}',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                overflow: TextOverflow.ellipsis,
                               ),
-                            ),
-                            const SizedBox(width: 2),
-                            Icon(
-                              _isSelectingYearMonth ? Icons.arrow_drop_up_rounded : Icons.arrow_drop_down_rounded,
-                              color: AppColors.emerald,
-                              size: 20,
-                            ),
-                          ],
+                              const SizedBox(width: 2),
+                              Icon(
+                                _isSelectingYearMonth ? Icons.arrow_drop_up_rounded : Icons.arrow_drop_down_rounded,
+                                color: AppColors.emerald,
+                                size: 20,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    onPressed: () => _onMonthChanged(1),
-                    icon: const Icon(Icons.chevron_left_rounded),
-                    visualDensity: VisualDensity.compact,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                  ),
-                ],
+                    IconButton(
+                      onPressed: () => _onMonthChanged(1),
+                      icon: const Icon(Icons.chevron_right_rounded),
+                      tooltip: l10n.nextMonth,
+                      visualDensity: VisualDensity.compact,
+                      color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                    ),
+                  ],
+                ),
               ),
             ),
 
@@ -386,7 +391,10 @@ class _AppJalaliDatePickerDialogState extends State<AppJalaliDatePickerDialog> {
                     onSelected: (val) {
                       if (val) {
                         setState(() {
+                          final maxDay = JalaliDate.daysInMonth(year, _displayedMonth.month);
+                          final clampedDay = _selectedDate.day > maxDay ? maxDay : _selectedDate.day;
                           _displayedMonth = JalaliDate(year, _displayedMonth.month, 1);
+                          _selectedDate = JalaliDate(year, _displayedMonth.month, clampedDay);
                         });
                       }
                     },
@@ -413,7 +421,10 @@ class _AppJalaliDatePickerDialogState extends State<AppJalaliDatePickerDialog> {
                 return InkWell(
                   onTap: () {
                     setState(() {
+                      final maxDay = JalaliDate.daysInMonth(_displayedMonth.year, monthIdx);
+                      final clampedDay = _selectedDate.day > maxDay ? maxDay : _selectedDate.day;
                       _displayedMonth = JalaliDate(_displayedMonth.year, monthIdx, 1);
+                      _selectedDate = JalaliDate(_displayedMonth.year, monthIdx, clampedDay);
                       _isSelectingYearMonth = false;
                     });
                   },
