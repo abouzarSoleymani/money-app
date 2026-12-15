@@ -16,14 +16,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
   String _selectedCurrency = 'IRT';
+  String _selectedLanguage = 'fa';
+  String _selectedCalendar = 'jalali';
 
   void _finishOnboarding() {
     final provider = context.read<AppProvider>();
+    provider.setLanguage(_selectedLanguage);
+    provider.setCalendarType(_selectedCalendar);
     provider.setCurrency(_selectedCurrency);
     provider.completeOnboarding();
 
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
+      MaterialPageRoute(builder: (_) => const MainNavigationScreen(startTour: true)),
     );
   }
 
@@ -178,6 +182,50 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(height: 10),
+              // Language & Calendar Quick Selectors (BR-004)
+              Row(
+                children: [
+                  Expanded(
+                    child: SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment(value: 'fa', label: Text('فارسی', style: TextStyle(fontSize: 12))),
+                        ButtonSegment(value: 'en', label: Text('English', style: TextStyle(fontSize: 12))),
+                      ],
+                      selected: {_selectedLanguage},
+                      onSelectionChanged: (s) {
+                        final lang = s.first;
+                        setState(() {
+                          _selectedLanguage = lang;
+                          _selectedCalendar = lang == 'fa' ? 'jalali' : 'gregorian';
+                          if (lang == 'fa' && _selectedCurrency == 'USD') {
+                            _selectedCurrency = 'IRT';
+                          } else if (lang == 'en' && _selectedCurrency == 'IRT') {
+                            _selectedCurrency = 'USD';
+                          }
+                        });
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: SegmentedButton<String>(
+                      segments: [
+                        ButtonSegment(
+                          value: 'jalali',
+                          label: Text(_selectedLanguage == 'fa' ? 'شمسی' : 'Jalali', style: const TextStyle(fontSize: 12)),
+                        ),
+                        ButtonSegment(
+                          value: 'gregorian',
+                          label: Text(_selectedLanguage == 'fa' ? 'میلادی' : 'Gregorian', style: const TextStyle(fontSize: 12)),
+                        ),
+                      ],
+                      selected: {_selectedCalendar},
+                      onSelectionChanged: (s) => setState(() => _selectedCalendar = s.first),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 20),
               ElevatedButton(

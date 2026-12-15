@@ -22,6 +22,7 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
   AccountType _selectedType = AccountType.bankCard;
   int _selectedColorValue = AppColors.entityColors[0].value;
   bool _includeInTotal = true;
+  bool _isNegativeBalance = false;
 
   @override
   void dispose() {
@@ -38,12 +39,24 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.enterAccountNamePrompt)),
+        SnackBar(content: Text(l10n.enterAccountNamePrompt), backgroundColor: AppColors.coral),
       );
       return;
     }
 
-    final balance = CurrencyFormatter.parseAmount(_balanceController.text);
+    final isDuplicate = provider.accounts.any((a) => a.name.trim().toLowerCase() == name.toLowerCase());
+    if (isDuplicate) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(provider.isPersian ? 'حسابی با این نام قبلاً ثبت شده است' : 'An account with this name already exists'),
+          backgroundColor: AppColors.coral,
+        ),
+      );
+      return;
+    }
+
+    final rawBalance = CurrencyFormatter.parseAmount(_balanceController.text);
+    final balance = _isNegativeBalance ? -rawBalance.abs() : rawBalance;
 
     final newAccount = AccountModel(
       id: 'acc_${DateTime.now().millisecondsSinceEpoch}',
@@ -148,6 +161,18 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
                 suffixText: currency,
                 prefixIcon: const Icon(Icons.money_rounded, size: 20),
               ),
+            ),
+            const SizedBox(height: 6),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              activeColor: AppColors.coral,
+              title: Text(
+                provider.isPersian ? 'مانده منفی (بدهکاری اولیه حساب)' : 'Negative initial balance',
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              ),
+              value: _isNegativeBalance,
+              onChanged: (v) => setState(() => _isNegativeBalance = v),
             ),
             if (_selectedType == AccountType.bankCard) ...[
               const SizedBox(height: 14),

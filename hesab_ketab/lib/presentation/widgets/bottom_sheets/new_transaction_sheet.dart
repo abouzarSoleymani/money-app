@@ -7,6 +7,7 @@ import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/icon_helper.dart';
 import '../../../core/utils/jalali_engine.dart';
 import '../../../data/models/transaction_model.dart';
+import '../../../data/models/recurring_rule_model.dart';
 import '../../../providers/app_provider.dart';
 import 'new_account_sheet.dart';
 import '../app_date_picker_dialog.dart';
@@ -32,6 +33,7 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
   String? _selectedTargetAccountId;
   String? _selectedCategoryId;
   String? _selectedPersonId;
+  bool _isRecurringMonthly = false;
   late JalaliDate _selectedDate;
 
   @override
@@ -223,6 +225,23 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
     );
 
     provider.addTransaction(newTx);
+    if (_isRecurringMonthly && (_selectedType == TransactionType.expense || _selectedType == TransactionType.income)) {
+      provider.addRecurringRule(
+        RecurringRuleModel(
+          id: 'rec_${DateTime.now().millisecondsSinceEpoch}',
+          title: newTx.description ?? (_selectedType == TransactionType.expense ? 'قبض / هزینه ماهانه' : 'درآمد ماهانه'),
+          amount: newTx.amount,
+          type: newTx.type,
+          frequency: RecurrenceFrequency.monthly,
+          dayOfMonth: _selectedDate.day,
+          accountId: newTx.accountId,
+          categoryId: newTx.categoryId,
+          lastTriggerDate: newTx.date,
+          isActive: true,
+          bookId: provider.activeBookId,
+        ),
+      );
+    }
     Navigator.of(context).pop();
   }
 
@@ -296,6 +315,7 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
               keyboardType: TextInputType.number,
               inputFormatters: const [ThousandsSeparatorInputFormatter()],
               textAlign: TextAlign.center,
+              onChanged: (_) => setState(() {}),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
@@ -314,6 +334,35 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
                 ),
               ),
             ),
+            if (isPersian && CurrencyFormatter.parseAmount(_amountController.text) > 0) ...[
+              const SizedBox(height: 6),
+              Text(
+                CurrencyFormatter.numberToPersianWords(
+                  CurrencyFormatter.parseAmount(_amountController.text),
+                  currencyLabel: currency,
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.emerald,
+                ),
+              ),
+            ],
+            if (isExpense || isIncome) ...[
+              const SizedBox(height: 8),
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                activeColor: AppColors.emerald,
+                title: Text(
+                  isPersian ? 'تکرار خودکار ماهانه (قبض / درآمد دوره‌ای)' : 'Repeat Monthly (Recurring Rule)',
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+                value: _isRecurringMonthly,
+                onChanged: (v) => setState(() => _isRecurringMonthly = v),
+              ),
+            ],
             const SizedBox(height: 16),
 
             // Account Selection

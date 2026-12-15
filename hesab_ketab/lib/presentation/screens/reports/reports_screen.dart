@@ -1,10 +1,17 @@
+import 'dart:io';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../../../core/utils/export_utils.dart';
+import '../../../core/utils/jalali_engine.dart';
 import '../../../data/models/transaction_model.dart';
 import '../../../providers/app_provider.dart';
+import '../../widgets/app_date_picker_dialog.dart';
 import '../../widgets/chart_widgets.dart';
 
 class ReportsScreen extends StatefulWidget {
@@ -15,7 +22,87 @@ class ReportsScreen extends StatefulWidget {
 }
 
 class _ReportsScreenState extends State<ReportsScreen> {
-  int _selectedPeriodIndex = 0; // 0: This Month, 1: 3 Months, 2: This Year
+  int _selectedPeriodIndex = 0; // 0: This Month, 1: 3M, 2: 6M, 3: 12M, 4: Custom
+  bool _isTableView = false;
+  bool _shareIsIncome = false;
+  DateTime? _customStart;
+  DateTime? _customEnd;
+
+  Future<void> _pickCustomRange(BuildContext context, bool isFa) async {
+    final start = await showAppDatePicker(
+      context: context,
+      initialDate: _customStart ?? DateTime.now().subtract(const Duration(days: 30)),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2035),
+    );
+    if (start == null || !context.mounted) return;
+    final end = await showAppDatePicker(
+      context: context,
+      initialDate: _customEnd ?? DateTime.now(),
+      firstDate: start,
+      lastDate: DateTime(2035),
+    );
+    if (end == null) return;
+    setState(() {
+      _customStart = DateTime(start.year, start.month, start.day);
+      _customEnd = DateTime(end.year, end.month, end.day, 23, 59, 59);
+      _selectedPeriodIndex = 4;
+    });
+  }
+
+  Future<void> _exportPdfReport({
+    required BuildContext context,
+    required bool isPersian,
+    required String periodLabel,
+    required double totalIncome,
+    required double totalExpense,
+    required double netSavings,
+    required double savingsRate,
+    required String currencyCode,
+    required List<CategoryDonutData> donutData,
+  }) async {
+    try {
+      final bytes = ExportUtils.generateSummaryPdf(
+        title: 'HesabKetab Financial Summary',
+        periodLabel: periodLabel,
+        totalIncome: totalIncome,
+        totalExpense: totalExpense,
+        netSavings: netSavings,
+        savingsRate: savingsRate,
+        currencyCode: currencyCode,
+        topCategories: donutData.map((d) => MapEntry(d.label, d.amount)).toList(),
+      );
+      final fileName = 'hesabketab_report_${DateTime.now().millisecondsSinceEpoch}.pdf';
+      final savedUri = await FilePicker.saveFile(
+        dialogTitle: isPersian ? 'ذخیره گزارش PDF' : 'Save PDF Report',
+        fileName: fileName,
+        bytes: bytes,
+        mimeType: 'application/pdf',
+      );
+      if (savedUri == null) {
+        final tempDir = await getTemporaryDirectory();
+        final tmp = File('${tempDir.path}/$fileName');
+        await tmp.writeAsBytes(bytes, flush: true);
+        await Share.shareXFiles([XFile(tmp.path, mimeType: 'application/pdf', name: fileName)]);
+      } else if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(isPersian ? 'گزارش PDF با موفقیت ذخیره شد.' : 'PDF report saved successfully.'),
+            backgroundColor: AppColors.emerald,
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(isPersian ? 'خطا در خروجی PDF: $e' : 'PDF export error: $e'),
+            backgroundColor: AppColors.coral,
+          ),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,17 +116,27 @@ class _ReportsScreenState extends State<ReportsScreen> {
     // Filter transactions based on period
     final now = DateTime.now();
     List<TransactionModel> periodTxs;
+    String periodLabel;
     if (_selectedPeriodIndex == 0) {
-      // This Month
       periodTxs = provider.currentMonthTransactions;
+      periodLabel = 'This Month';
     } else if (_selectedPeriodIndex == 1) {
-      // Last 3 Months
       final cutoff = now.subtract(const Duration(days: 90));
       periodTxs = provider.transactions.where((t) => t.date.isAfter(cutoff)).toList();
-    } else {
-      // This Year
+      periodLabel = 'Last 3 Months';
+    } else if (_selectedPeriodIndex == 2) {
+      final cutoff = now.subtract(const Duration(days: 180));
+      periodTxs = provider.transactions.where((t) => t.date.isAfter(cutoff)).toList();
+      periodLabel = 'Last 6 Months';
+    } else if (_selectedPeriodIndex == 3) {
       final cutoff = now.subtract(const Duration(days: 365));
       periodTxs = provider.transactions.where((t) => t.date.isAfter(cutoff)).toList();
+      periodLabel = 'Last 12 Months';
+    } else {
+      final s = _customStart ?? now.subtract(const Duration(days: 30));
+      final e = _customEnd ?? now;
+      periodTxs = provider.transactions.where((t) => !t.date.isBefore(s) && !t.date.isAfter(e)).toList();
+      periodLabel = 'Custom Range';
     }
 
     final totalIncome = periodTxs
@@ -53,19 +150,32 @@ class _ReportsScreenState extends State<ReportsScreen> {
     final netSavings = totalIncome - totalExpense;
     final savingsRate = totalIncome > 0 ? ((netSavings / totalIncome) * 100).clamp(-100.0, 100.0) : 0.0;
 
-    // Category Expense breakdown for Donut Chart
-    Map<String, double> catExpenses = {};
-    for (var t in periodTxs.where((t) => t.type == TransactionType.expense)) {
-      catExpenses[t.categoryId] = (catExpenses[t.categoryId] ?? 0.0) + t.amount;
+    // Month-over-Month Expense Change (BR-003)
+    final curJ = JalaliDate.now();
+    final prevJ = curJ.addMonths(-1);
+    final curMonthExp = provider.transactions
+        .where((t) => t.type == TransactionType.expense && JalaliDate.fromDateTime(t.date).year == curJ.year && JalaliDate.fromDateTime(t.date).month == curJ.month)
+        .fold(0.0, (s, t) => s + t.amount);
+    final prevMonthExp = provider.transactions
+        .where((t) => t.type == TransactionType.expense && JalaliDate.fromDateTime(t.date).year == prevJ.year && JalaliDate.fromDateTime(t.date).month == prevJ.month)
+        .fold(0.0, (s, t) => s + t.amount);
+    final double? momDeltaPct = prevMonthExp > 0 ? ((curMonthExp - prevMonthExp) / prevMonthExp) * 100 : null;
+
+    // Category Share breakdown (Expense or Income)
+    final shareType = _shareIsIncome ? TransactionType.income : TransactionType.expense;
+    final shareTotal = _shareIsIncome ? totalIncome : totalExpense;
+    Map<String, double> catAmounts = {};
+    for (var t in periodTxs.where((t) => t.type == shareType)) {
+      catAmounts[t.categoryId] = (catAmounts[t.categoryId] ?? 0.0) + t.amount;
     }
 
     List<CategoryDonutData> donutData = [];
-    catExpenses.forEach((catId, amount) {
+    catAmounts.forEach((catId, amount) {
       final cat = provider.getCategoryById(catId);
       donutData.add(CategoryDonutData(
         label: cat?.name ?? l10n.miscCategory,
         amount: amount,
-        color: Color(cat?.colorValue ?? 0xFFFF7B51),
+        color: Color(cat?.colorValue ?? (_shareIsIncome ? 0xFF3FBC99 : 0xFFFF7B51)),
       ));
     });
     donutData.sort((a, b) => b.amount.compareTo(a.amount));
@@ -78,34 +188,85 @@ class _ReportsScreenState extends State<ReportsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header
-              Text(
-                l10n.financialReportsTitle,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-                ),
+              // Header + Export PDF & Chart/Table Toggle (RTE-003)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    l10n.financialReportsTitle,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      IconButton.outlined(
+                        tooltip: isPersian ? (_isTableView ? 'نمایش نمودار' : 'نمایش جدول') : (_isTableView ? 'Chart View' : 'Table View'),
+                        icon: Icon(_isTableView ? Icons.pie_chart_rounded : Icons.table_rows_rounded, size: 18),
+                        onPressed: () => setState(() => _isTableView = !_isTableView),
+                      ),
+                      const SizedBox(width: 6),
+                      OutlinedButton.icon(
+                        onPressed: () => _exportPdfReport(
+                          context: context,
+                          isPersian: isPersian,
+                          periodLabel: periodLabel,
+                          totalIncome: totalIncome,
+                          totalExpense: totalExpense,
+                          netSavings: netSavings,
+                          savingsRate: savingsRate,
+                          currencyCode: provider.currency,
+                          donutData: donutData,
+                        ),
+                        icon: const Icon(Icons.picture_as_pdf_rounded, size: 16),
+                        label: const Text('PDF', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
 
-              // Period Selector
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                ),
+              // Period Selector (This Month, 3M, 6M, 12M, Custom)
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    _buildPeriodTab(l10n.periodThisMonth, 0, isDark),
-                    _buildPeriodTab(l10n.periodThreeMonths, 1, isDark),
-                    _buildPeriodTab(l10n.periodThisYear, 2, isDark),
+                    _buildPeriodChip(l10n.periodThisMonth, 0, isDark),
+                    const SizedBox(width: 8),
+                    _buildPeriodChip(l10n.periodThreeMonths, 1, isDark),
+                    const SizedBox(width: 8),
+                    _buildPeriodChip(isPersian ? '۶ ماه' : '6 Months', 2, isDark),
+                    const SizedBox(width: 8),
+                    _buildPeriodChip(isPersian ? '۱۲ ماه' : '12 Months', 3, isDark),
+                    const SizedBox(width: 8),
+                    ActionChip(
+                      label: Text(
+                        isPersian ? 'بازه دلخواه' : 'Custom',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: _selectedPeriodIndex == 4 ? FontWeight.w700 : FontWeight.w500,
+                          color: _selectedPeriodIndex == 4 ? AppColors.emerald : null,
+                        ),
+                      ),
+                      avatar: Icon(
+                        Icons.date_range_rounded,
+                        size: 16,
+                        color: _selectedPeriodIndex == 4 ? AppColors.emerald : null,
+                      ),
+                      side: BorderSide(
+                        color: _selectedPeriodIndex == 4
+                            ? AppColors.emerald
+                            : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                      ),
+                      onPressed: () => _pickCustomRange(context, isPersian),
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
 
               // 4 KPI Summary Cards Grid
               Row(
@@ -198,17 +359,50 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
-
-              // Dual Bar Chart
-              DualBarChartWidget(
-                income: totalIncome,
-                expense: totalExpense,
-                currency: currency,
+              // Month-over-Month Delta Card (BR-003)
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      isPersian ? 'تغییر هزینه نسبت به ماه قبل:' : 'Month-over-Month Expense:',
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      momDeltaPct == null
+                          ? (isPersian ? 'برای مقایسه، ماه قبل باید هزینه داشته باشد' : 'Needs previous month expense')
+                          : '${momDeltaPct >= 0 ? '+' : ''}${CurrencyFormatter.formatNumber(momDeltaPct, usePersianDigits: isPersian, decimalDigits: 1)}${isPersian ? '٪' : '%'}',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: momDeltaPct == null
+                            ? (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)
+                            : (momDeltaPct <= 0 ? AppColors.emerald : AppColors.coral),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
 
-              // Category Expense Donut Chart Card
+              if (!_isTableView) ...[
+                // Dual Bar Chart
+                DualBarChartWidget(
+                  income: totalIncome,
+                  expense: totalExpense,
+                  currency: currency,
+                ),
+                const SizedBox(height: 20),
+              ],
+
+              // Category Share Card (Chart or Table + Expense/Income Toggle)
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
@@ -220,20 +414,65 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.categoryExpenseShareTitle,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _shareIsIncome
+                                ? (isPersian ? 'سهم دسته‌های درآمد' : 'Income Category Share')
+                                : l10n.categoryExpenseShareTitle,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                            ),
+                          ),
+                        ),
+                        SegmentedButton<bool>(
+                          segments: [
+                            ButtonSegment(value: false, label: Text(l10n.expense, style: const TextStyle(fontSize: 11))),
+                            ButtonSegment(value: true, label: Text(l10n.income, style: const TextStyle(fontSize: 11))),
+                          ],
+                          selected: {_shareIsIncome},
+                          onSelectionChanged: (s) => setState(() => _shareIsIncome = s.first),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 18),
-                    DonutChartWidget(
-                      data: donutData,
-                      totalAmount: totalExpense,
-                      currency: currency,
-                    ),
+                    if (_isTableView)
+                      donutData.isEmpty
+                          ? Text(isPersian ? 'این بازه تراکنشی ثبت نشده است' : 'No records in this period')
+                          : Column(
+                              children: donutData.map((d) {
+                                final pct = shareTotal > 0 ? (d.amount / shareTotal) * 100 : 0.0;
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 6),
+                                  child: Row(
+                                    children: [
+                                      Container(width: 10, height: 10, decoration: BoxDecoration(color: d.color, shape: BoxShape.circle)),
+                                      const SizedBox(width: 8),
+                                      Expanded(child: Text(d.label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
+                                      Text(
+                                        '${CurrencyFormatter.formatNumber(pct, usePersianDigits: isPersian, decimalDigits: 1)}${isPersian ? '٪' : '%'}',
+                                        style: TextStyle(fontSize: 12, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Text(
+                                        CurrencyFormatter.formatAmount(d.amount, currency: currency, usePersianDigits: isPersian),
+                                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }).toList(),
+                            )
+                    else
+                      DonutChartWidget(
+                        data: donutData,
+                        totalAmount: shareTotal,
+                        currency: currency,
+                      ),
                   ],
                 ),
               ),
@@ -245,33 +484,27 @@ class _ReportsScreenState extends State<ReportsScreen> {
     );
   }
 
-  Widget _buildPeriodTab(String label, int index, bool isDark) {
+  Widget _buildPeriodChip(String label, int index, bool isDark) {
     final isSelected = _selectedPeriodIndex == index;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => setState(() => _selectedPeriodIndex = index),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: isSelected
-                ? AppColors.emerald.withOpacity(0.2)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(12),
-            border: isSelected ? Border.all(color: AppColors.emerald, width: 1.5) : null,
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              color: isSelected
-                  ? AppColors.emerald
-                  : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
-            ),
-          ),
+    return ChoiceChip(
+      label: Text(
+        label,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+          color: isSelected
+              ? AppColors.emerald
+              : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
         ),
       ),
+      selected: isSelected,
+      selectedColor: AppColors.emerald.withOpacity(0.18),
+      side: BorderSide(
+        color: isSelected
+            ? AppColors.emerald
+            : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+      ),
+      onSelected: (_) => setState(() => _selectedPeriodIndex = index),
     );
   }
 

@@ -1784,4 +1784,58 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get darkModeTitle => 'حالت شب (Dark Mode)';
+
+  @override
+  String get saveLocalBackupToPhone => 'ذخیره فایل پشتیبان در حافظه گوشی';
+
+  @override
+  String get saveLocalBackupToPhoneDesc =>
+      'انتخاب مسیر ذخیره (Downloads / Files) و نگهداری نسخه آرشیو در دستگاه';
+
+  @override
+  String get shareLocalBackupFile => 'اشتراک‌گذاری فایل پشتیبان (.json)';
+
+  @override
+  String get copyBackupJsonClipboard => 'کپی متن پشتیبان در کلیپ‌بورد';
+
+  @override
+  String get saveBackupDialogTitle => 'ذخیره فایل پشتیبان حساب‌کتاب';
+
+  @override
+  String localBackupSavedToDevice(String fileName) {
+    return 'فایل پشتیبان با موفقیت در حافظه گوشی ذخیره شد ($fileName)';
+  }
+
+  @override
+  String localBackupSavedArchiveOnly(String fileName) {
+    return 'عملیات ذخیره در مسیر دلخواه لغو شد؛ اما نسخه پشتیبان در آرشیو داخلی دستگاه ($fileName) ذخیره گردید.';
+  }
+
+  @override
+  String get localBackupSaveError => 'خطا در ذخیره فایل پشتیبان در دستگاه';
+
+  @override
+  String get localBackupsArchiveTitle => 'فایل‌های پشتیبان ذخیره‌شده روی گوشی';
+
+  @override
+  String get noLocalBackupsFound =>
+      'هنوز فایل پشتیبان محلی روی دستگاه ذخیره نشده است.';
+
+  @override
+  String get pasteBackupJsonOption => 'بازیابی با وارد کردن متن کد JSON';
+
+  @override
+  String get pasteBackupJsonOptionDesc =>
+      'چسباندن مستقیم کد پشتیبان کپی‌شده از کلیپ‌بورد';
+
+  @override
+  String get deleteLocalBackupTitle => 'حذف فایل پشتیبان محلی';
+
+  @override
+  String deleteLocalBackupConfirm(String fileName) {
+    return 'آیا از حذف فایل پشتیبان «$fileName» از حافظه دستگاه مطمئن هستید؟';
+  }
+
+  @override
+  String get localBackupDeletedToast => 'فایل پشتیبان محلی حذف شد.';
 }

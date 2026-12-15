@@ -573,5 +573,20 @@
   "loansNav": "وام‌ها و تسهیلات",
   "savingsGoals": "اهداف پس‌انداز",
   "backupSuccess": "پشتیبان‌گیری موفق",
-  "darkModeTitle": "حالت شب (Dark Mode)"
+  "darkModeTitle": "حالت شب (Dark Mode)",
+  "saveLocalBackupToPhone": "ذخیره فایل پشتیبان در حافظه گوشی",
+  "saveLocalBackupToPhoneDesc": "انتخاب مسیر ذخیره (Downloads / Files) و نگهداری نسخه آرشیو در دستگاه",
+  "shareLocalBackupFile": "اشتراک‌گذاری فایل پشتیبان (.json)",
+  "copyBackupJsonClipboard": "کپی متن پشتیبان در کلیپ‌بورد",
+  "saveBackupDialogTitle": "ذخیره فایل پشتیبان حساب‌کتاب",
+  "localBackupSavedToDevice": "فایل پشتیبان با موفقیت در حافظه گوشی ذخیره شد ({fileName})",
+  "localBackupSavedArchiveOnly": "عملیات ذخیره در مسیر دلخواه لغو شد؛ اما نسخه پشتیبان در آرشیو داخلی دستگاه ({fileName}) ذخیره گردید.",
+  "localBackupSaveError": "خطا در ذخیره فایل پشتیبان در دستگاه",
+  "localBackupsArchiveTitle": "فایل‌های پشتیبان ذخیره‌شده روی گوشی",
+  "noLocalBackupsFound": "هنوز فایل پشتیبان محلی روی دستگاه ذخیره نشده است.",
+  "pasteBackupJsonOption": "بازیابی با وارد کردن متن کد JSON",
+  "pasteBackupJsonOptionDesc": "چسباندن مستقیم کد پشتیبان کپی‌شده از کلیپ‌بورد",
+  "deleteLocalBackupTitle": "حذف فایل پشتیبان محلی",
+  "deleteLocalBackupConfirm": "آیا از حذف فایل پشتیبان «{fileName}» از حافظه دستگاه مطمئن هستید؟",
+  "localBackupDeletedToast": "فایل پشتیبان محلی حذف شد."
 }

@@ -304,13 +304,33 @@ class _ManageCategoriesSheetState extends State<ManageCategoriesSheet> with Sing
                               ),
                               onPressed: () {
                                 final name = nameCtrl.text.trim();
-                                if (name.isEmpty) return;
+                                final provider = context.read<AppProvider>();
+                                if (name.isEmpty) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(provider.isPersian ? 'نام دسته‌بندی الزامی است' : 'Category name is required'),
+                                      backgroundColor: AppColors.coral,
+                                    ),
+                                  );
+                                  return;
+                                }
+
+                                final isDuplicate = provider.categories.any(
+                                  (c) => c.id != existing?.id && c.isExpense == isExpense && c.name.trim().toLowerCase() == name.toLowerCase(),
+                                );
+                                if (isDuplicate) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(provider.isPersian ? 'دسته‌بندی با این نام قبلاً ایجاد شده است' : 'A category with this name already exists'),
+                                      backgroundColor: AppColors.coral,
+                                    ),
+                                  );
+                                  return;
+                                }
 
                                 final double? budgetVal = budgetCtrl.text.trim().isNotEmpty
                                     ? CurrencyFormatter.parseAmount(budgetCtrl.text)
                                     : null;
-
-                                final provider = context.read<AppProvider>();
                                 if (existing == null) {
                                   final newCat = CategoryModel(
                                     id: 'cat_${DateTime.now().millisecondsSinceEpoch}',

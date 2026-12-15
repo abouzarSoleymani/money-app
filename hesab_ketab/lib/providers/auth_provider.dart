@@ -31,6 +31,15 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Reloads PIN/biometric preferences after restoring a backup without locking the active session.
+  void reloadSettings() {
+    final settings = _storageService.loadSettings();
+    _isPinEnabled = settings['isPinEnabled'] as bool? ?? false;
+    _pinHash = settings['pinHash'] as String? ?? '';
+    _isBiometricEnabled = settings['isBiometricEnabled'] as bool? ?? false;
+    notifyListeners();
+  }
+
   void appendPinDigit(String digit) {
     if (_enteredPin.length < 4) {
       _enteredPin += digit;

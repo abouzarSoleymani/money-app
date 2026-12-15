@@ -1790,4 +1790,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get darkModeTitle => 'Dark Mode';
+
+  @override
+  String get saveLocalBackupToPhone => 'Save Backup File to Phone Storage';
+
+  @override
+  String get saveLocalBackupToPhoneDesc =>
+      'Choose destination folder (Downloads / Files) and keep an on-device archive copy';
+
+  @override
+  String get shareLocalBackupFile => 'Share Backup File (.json)';
+
+  @override
+  String get copyBackupJsonClipboard => 'Copy Backup JSON to Clipboard';
+
+  @override
+  String get saveBackupDialogTitle => 'Save HesabKetab Backup File';
+
+  @override
+  String localBackupSavedToDevice(String fileName) {
+    return 'Backup file saved to phone storage ($fileName)';
+  }
+
+  @override
+  String localBackupSavedArchiveOnly(String fileName) {
+    return 'Folder selection cancelled; backup was still saved to internal device archive ($fileName).';
+  }
+
+  @override
+  String get localBackupSaveError => 'Error saving backup file to device';
+
+  @override
+  String get localBackupsArchiveTitle => 'Saved Local Backups on Device';
+
+  @override
+  String get noLocalBackupsFound =>
+      'No local backup files saved on this device yet.';
+
+  @override
+  String get pasteBackupJsonOption => 'Restore by Pasting JSON Code';
+
+  @override
+  String get pasteBackupJsonOptionDesc =>
+      'Paste copied backup JSON text directly from clipboard';
+
+  @override
+  String get deleteLocalBackupTitle => 'Delete Local Backup File';
+
+  @override
+  String deleteLocalBackupConfirm(String fileName) {
+    return 'Are you sure you want to delete local backup \"$fileName\" from device storage?';
+  }
+
+  @override
+  String get localBackupDeletedToast => 'Local backup file deleted.';
 }

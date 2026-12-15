@@ -3,9 +3,31 @@ import 'package:flutter/services.dart';
 import 'app_colors.dart';
 
 class AppTheme {
+  static const String primaryFontFamily = 'Vazirmatn';
+
+  static TextTheme _buildTextTheme(TextTheme base, Color primaryColor, Color secondaryColor) {
+    return base.apply(
+      fontFamily: primaryFontFamily,
+      bodyColor: primaryColor,
+      displayColor: primaryColor,
+    ).copyWith(
+      bodyLarge: base.bodyLarge?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0, color: primaryColor),
+      bodyMedium: base.bodyMedium?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0, color: primaryColor),
+      bodySmall: base.bodySmall?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0, color: secondaryColor),
+      titleLarge: base.titleLarge?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0, color: primaryColor),
+      titleMedium: base.titleMedium?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0, color: primaryColor),
+      titleSmall: base.titleSmall?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0, color: primaryColor),
+      labelLarge: base.labelLarge?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0),
+      labelMedium: base.labelMedium?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0),
+      labelSmall: base.labelSmall?.copyWith(fontFamily: primaryFontFamily, letterSpacing: 0),
+    );
+  }
+
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
+    fontFamily: primaryFontFamily,
+    textTheme: _buildTextTheme(ThemeData.dark().textTheme, AppColors.textPrimaryDark, AppColors.textSecondaryDark),
     scaffoldBackgroundColor: AppColors.darkBg,
     colorScheme: const ColorScheme.dark(
       primary: AppColors.emerald,
@@ -102,6 +124,8 @@ class AppTheme {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
+    fontFamily: primaryFontFamily,
+    textTheme: _buildTextTheme(ThemeData.light().textTheme, AppColors.textPrimaryLight, AppColors.textSecondaryLight),
     scaffoldBackgroundColor: AppColors.lightBg,
     colorScheme: const ColorScheme.light(
       primary: AppColors.emerald,

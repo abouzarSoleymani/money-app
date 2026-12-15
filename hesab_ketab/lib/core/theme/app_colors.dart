@@ -7,11 +7,16 @@ class AppColors {
   static const Color darkElevated = Color(0xFF223042);
   static const Color darkBorder = Color(0xFF2A3B4F);
 
-  // Light Canvas & Surfaces
-  static const Color lightBg = Color(0xFFF7F9FC);
+  // Light Canvas & Surfaces (aligned with WRE reference light slate-50 palette)
+  static const Color lightBg = Color(0xFFF8FAFC);
   static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightElevated = Color(0xFFEDF2F7);
+  static const Color lightElevated = Color(0xFFF1F5F9);
   static const Color lightBorder = Color(0xFFE2E8F0);
+
+  // Reference Semantic Accents
+  static const Color skyBlue = Color(0xFF0284C7);
+  static const Color incomeRef = Color(0xFF10B981);
+  static const Color expenseRef = Color(0xFFEF4444);
 
   // Fintech Accents
   static const Color emerald = Color(0xFF3FBC99); // Income & Primary Brand

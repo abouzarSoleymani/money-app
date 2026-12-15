@@ -658,5 +658,41 @@
   "loansNav": "Loans",
   "savingsGoals": "Savings Goals",
   "backupSuccess": "Backup Successful",
-  "darkModeTitle": "Dark Mode"
+  "darkModeTitle": "Dark Mode",
+  "saveLocalBackupToPhone": "Save Backup File to Phone Storage",
+  "saveLocalBackupToPhoneDesc": "Choose destination folder (Downloads / Files) and keep an on-device archive copy",
+  "shareLocalBackupFile": "Share Backup File (.json)",
+  "copyBackupJsonClipboard": "Copy Backup JSON to Clipboard",
+  "saveBackupDialogTitle": "Save HesabKetab Backup File",
+  "localBackupSavedToDevice": "Backup file saved to phone storage ({fileName})",
+  "@localBackupSavedToDevice": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "localBackupSavedArchiveOnly": "Folder selection cancelled; backup was still saved to internal device archive ({fileName}).",
+  "@localBackupSavedArchiveOnly": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "localBackupSaveError": "Error saving backup file to device",
+  "localBackupsArchiveTitle": "Saved Local Backups on Device",
+  "noLocalBackupsFound": "No local backup files saved on this device yet.",
+  "pasteBackupJsonOption": "Restore by Pasting JSON Code",
+  "pasteBackupJsonOptionDesc": "Paste copied backup JSON text directly from clipboard",
+  "deleteLocalBackupTitle": "Delete Local Backup File",
+  "deleteLocalBackupConfirm": "Are you sure you want to delete local backup \"{fileName}\" from device storage?",
+  "@deleteLocalBackupConfirm": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "localBackupDeletedToast": "Local backup file deleted."
 }

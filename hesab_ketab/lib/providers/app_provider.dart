@@ -10,12 +10,14 @@ import '../data/models/recurring_rule_model.dart';
 import '../data/models/book_model.dart';
 import '../data/services/storage_service.dart';
 import '../data/services/google_drive_service.dart';
+import '../data/services/local_backup_service.dart';
 import '../core/utils/financial_math.dart';
 import '../core/utils/jalali_engine.dart';
 
 class AppProvider extends ChangeNotifier {
   final StorageService _storageService;
   late final GoogleDriveService _googleDriveService;
+  final LocalBackupService _localBackupService = LocalBackupService();
 
   bool _isDarkMode = true;
   bool _hasCompletedOnboarding = true;
@@ -32,6 +34,21 @@ class AppProvider extends ChangeNotifier {
   // Monthly Budget & Rollover
   double _monthlyBudget = 0.0;
   bool _budgetRollover = false;
+
+  // Multi-currency exchange rates relative to base currency (code -> multiplier to base)
+  static const Map<String, double> _defaultRatesToIrt = {
+    'IRT': 1.0,
+    'IRR': 0.1,
+    'USD': 60000.0,
+    'EUR': 65000.0,
+    'GBP': 76000.0,
+    'AED': 16300.0,
+    'TRY': 1750.0,
+    'CAD': 44000.0,
+    'AUD': 39000.0,
+    'USDT': 60000.0,
+  };
+  Map<String, double> _exchangeRates = Map<String, double>.from(_defaultRatesToIrt);
 
   List<BookModel> _books = [];
   List<AccountModel> _accounts = [];
@@ -84,7 +101,32 @@ class AppProvider extends ChangeNotifier {
   List<LoanModel> get loans => List.unmodifiable(_loans.where((l) => l.bookId == _activeBookId || (l.bookId.isEmpty && _activeBookId == 'book_default')).toList());
   List<GoalModel> get goals => List.unmodifiable(_goals.where((g) => g.bookId == _activeBookId || (g.bookId.isEmpty && _activeBookId == 'book_default')).toList());
   List<AssetModel> get assets => List.unmodifiable(_assets.where((a) => a.bookId == _activeBookId || (a.bookId.isEmpty && _activeBookId == 'book_default')).toList());
-  List<RecurringRuleModel> get recurringRules => List.unmodifiable(_recurringRules);
+  List<RecurringRuleModel> get recurringRules => List.unmodifiable(
+        _recurringRules.where((r) => r.bookId == _activeBookId),
+      );
+  Map<String, double> get exchangeRates => Map.unmodifiable(_exchangeRates);
+
+  /// Returns conversion multiplier from [currencyCode] to the active base currency.
+  double rateFor(String currencyCode) {
+    if (currencyCode == _currency) return 1.0;
+    final custom = _exchangeRates[currencyCode];
+    if (custom != null && custom > 0) return custom;
+    if (_currency == 'IRT' && currencyCode == 'IRR') return 0.1;
+    if (_currency == 'IRR' && currencyCode == 'IRT') return 10.0;
+    return 1.0;
+  }
+
+  /// Converts [amount] in [fromCurrency] into the active base currency.
+  double convertToBaseCurrency(double amount, String fromCurrency) {
+    return amount * rateFor(fromCurrency);
+  }
+
+  Future<void> setExchangeRate(String currencyCode, double rateToBase) async {
+    if (rateToBase <= 0) return;
+    _exchangeRates[currencyCode] = rateToBase;
+    await _persistSettings();
+    notifyListeners();
+  }
 
   // Master lists
   List<AccountModel> get allAccounts => List.unmodifiable(_accounts);
@@ -114,11 +156,11 @@ class AppProvider extends ChangeNotifier {
     );
   }
 
-  // Liquid Balance (Total of accounts in active book included in total)
+  // Liquid Balance (Total of accounts in active book included in total, converted to base currency)
   double get totalLiquidBalance {
     return accounts
         .where((a) => a.includeInTotal)
-        .fold(0.0, (acc, a) => acc + a.balance);
+        .fold(0.0, (acc, a) => acc + convertToBaseCurrency(a.balance, a.currency));
   }
 
   // Net Worth (Liquid Balance + Net Assets + Receivables - Payables - Loans)
@@ -245,6 +287,17 @@ class AppProvider extends ChangeNotifier {
     _loanNotificationLeadDays = settings['loanNotificationLeadDays'] as int? ?? 3;
     _monthlyBudget = (settings['monthlyBudget'] as num?)?.toDouble() ?? 0.0;
     _budgetRollover = settings['budgetRollover'] as bool? ?? false;
+    final rawRates = settings['rates'];
+    if (rawRates is Map) {
+      _exchangeRates = {
+        ..._defaultRatesToIrt,
+        for (final entry in rawRates.entries)
+          if (entry.value is num && (entry.value as num) > 0)
+            entry.key.toString(): (entry.value as num).toDouble(),
+      };
+    } else {
+      _exchangeRates = Map<String, double>.from(_defaultRatesToIrt);
+    }
 
     final data = _storageService.loadAppData();
     _activeBookId = data['activeBookId'] as String? ?? 'book_default';
@@ -306,6 +359,7 @@ class AppProvider extends ChangeNotifier {
             .toList() ??
         [];
 
+    _materializeDueRecurringRules(persistChanges: false);
     notifyListeners();
   }
 
@@ -336,6 +390,7 @@ class AppProvider extends ChangeNotifier {
     settings['loanNotificationLeadDays'] = _loanNotificationLeadDays;
     settings['monthlyBudget'] = _monthlyBudget;
     settings['budgetRollover'] = _budgetRollover;
+    settings['rates'] = _exchangeRates;
     await _storageService.saveSettings(settings);
   }
 
@@ -427,6 +482,141 @@ class AppProvider extends ChangeNotifier {
 
   void setCalendarMonth(JalaliDate month) {
     _selectedCalendarMonth = month;
+    notifyListeners();
+  }
+
+  // --- Recurring Rules & Bills Engine ---
+  DateTime _nextDueForRule(RecurringRuleModel rule, DateTime from) {
+    final step = rule.interval > 0 ? rule.interval : 1;
+    switch (rule.frequency) {
+      case RecurrenceFrequency.daily:
+        return DateTime(from.year, from.month, from.day + step);
+      case RecurrenceFrequency.weekly:
+        return DateTime(from.year, from.month, from.day + (7 * step));
+      case RecurrenceFrequency.monthly:
+        final targetMonth = DateTime(from.year, from.month + step, 1);
+        final daysInMonth = DateTime(targetMonth.year, targetMonth.month + 1, 0).day;
+        final desiredDay = (rule.dayOfMonth ?? from.day).clamp(1, daysInMonth);
+        return DateTime(targetMonth.year, targetMonth.month, desiredDay);
+      case RecurrenceFrequency.yearly:
+        final targetMonth = DateTime(from.year + step, from.month, 1);
+        final daysInMonth = DateTime(targetMonth.year, targetMonth.month + 1, 0).day;
+        final desiredDay = from.day.clamp(1, daysInMonth);
+        return DateTime(targetMonth.year, targetMonth.month, desiredDay);
+    }
+  }
+
+  bool _materializeDueRecurringRules({DateTime? now, bool persistChanges = true}) {
+    final today = now ?? DateTime.now();
+    final todayDate = DateTime(today.year, today.month, today.day);
+    bool changed = false;
+
+    for (int i = 0; i < _recurringRules.length; i++) {
+      var rule = _recurringRules[i];
+      if (!rule.isActive) continue;
+      final last = rule.lastTriggerDate;
+      if (last == null) continue;
+
+      var nextDue = _nextDueForRule(rule, last);
+      int safety = 0;
+      while (!nextDue.isAfter(todayDate) && safety < 24) {
+        final tx = TransactionModel(
+          id: 'tx_rec_${rule.id}_${nextDue.millisecondsSinceEpoch}_$safety',
+          type: rule.type,
+          amount: rule.amount,
+          accountId: rule.accountId,
+          categoryId: rule.categoryId,
+          date: nextDue,
+          jalaliDate: JalaliDate.fromDateTime(nextDue).formatShort(),
+          description: rule.title,
+          isRecurring: true,
+          recurringRuleId: rule.id,
+          bookId: rule.bookId,
+        );
+        _transactions.insert(0, tx);
+        if (tx.type == TransactionType.expense) {
+          _updateAccountBalance(tx.accountId, -tx.amount);
+        } else if (tx.type == TransactionType.income) {
+          _updateAccountBalance(tx.accountId, tx.amount);
+        }
+        rule = rule.copyWith(lastTriggerDate: nextDue);
+        _recurringRules[i] = rule;
+        nextDue = _nextDueForRule(rule, nextDue);
+        changed = true;
+        safety++;
+      }
+    }
+
+    if (changed && persistChanges) {
+      _persist();
+    }
+    return changed;
+  }
+
+  Future<int> processDueRecurringRules({DateTime? now}) async {
+    final beforeCount = _transactions.length;
+    final changed = _materializeDueRecurringRules(now: now, persistChanges: true);
+    if (changed) {
+      notifyListeners();
+    }
+    return _transactions.length - beforeCount;
+  }
+
+  Future<void> addRecurringRule(RecurringRuleModel rule) async {
+    final scoped = (rule.bookId.isEmpty || rule.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? rule.copyWith(bookId: _activeBookId)
+        : rule;
+    _recurringRules.add(scoped);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateRecurringRule(RecurringRuleModel rule) async {
+    final idx = _recurringRules.indexWhere((r) => r.id == rule.id);
+    if (idx != -1) {
+      _recurringRules[idx] = rule;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> toggleRecurringRule(String ruleId) async {
+    final idx = _recurringRules.indexWhere((r) => r.id == ruleId);
+    if (idx != -1) {
+      final r = _recurringRules[idx];
+      _recurringRules[idx] = r.copyWith(isActive: !r.isActive);
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteRecurringRule(String ruleId) async {
+    _recurringRules.removeWhere((r) => r.id == ruleId);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> triggerRecurringRuleNow(String ruleId) async {
+    final idx = _recurringRules.indexWhere((r) => r.id == ruleId);
+    if (idx == -1) return;
+    final rule = _recurringRules[idx];
+    final now = DateTime.now();
+    final tx = TransactionModel(
+      id: 'tx_rec_${rule.id}_${now.millisecondsSinceEpoch}',
+      type: rule.type,
+      amount: rule.amount,
+      accountId: rule.accountId,
+      categoryId: rule.categoryId,
+      date: now,
+      jalaliDate: JalaliDate.fromDateTime(now).formatShort(),
+      description: rule.title,
+      isRecurring: true,
+      recurringRuleId: rule.id,
+      bookId: rule.bookId,
+    );
+    await addTransaction(tx);
+    _recurringRules[idx] = rule.copyWith(lastTriggerDate: now);
+    await _persist();
     notifyListeners();
   }
 
@@ -835,6 +1025,37 @@ class AppProvider extends ChangeNotifier {
 
   // --- Backup & Restore ---
   String exportBackup() => _storageService.exportBackup();
+
+  Future<LocalBackupSaveResult> saveLocalBackupToDevice({required String dialogTitle}) async {
+    return await _localBackupService.saveBackupToDevice(
+      exportBackup(),
+      dialogTitle: dialogTitle,
+    );
+  }
+
+  Future<LocalBackupFileInfo> saveLocalBackupToArchive() async {
+    return await _localBackupService.saveBackupToLocalArchive(exportBackup());
+  }
+
+  Future<LocalBackupFileInfo> shareLocalBackupFile({String? subject, String? text}) async {
+    return await _localBackupService.shareBackupFile(
+      exportBackup(),
+      subject: subject,
+      text: text,
+    );
+  }
+
+  Future<List<LocalBackupFileInfo>> listLocalBackups() async {
+    return await _localBackupService.listLocalBackups();
+  }
+
+  Future<bool> deleteLocalBackup(String filePath) async {
+    return await _localBackupService.deleteLocalBackup(filePath);
+  }
+
+  GoogleDriveRestoreResult previewBackupContent(String content, {String? fileName}) {
+    return _googleDriveService.parseAndValidateBackupContent(content, fileName: fileName);
+  }
 
   bool importBackup(String backupJson) {
     final success = _storageService.importBackup(backupJson);

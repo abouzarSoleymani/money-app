@@ -19,6 +19,7 @@ class RecurringRuleModel {
   final String categoryId;
   final DateTime? lastTriggerDate;
   final bool isActive;
+  final String bookId;
 
   const RecurringRuleModel({
     required this.id,
@@ -32,6 +33,7 @@ class RecurringRuleModel {
     required this.categoryId,
     this.lastTriggerDate,
     this.isActive = true,
+    this.bookId = 'book_default',
   });
 
   RecurringRuleModel copyWith({
@@ -46,6 +48,7 @@ class RecurringRuleModel {
     String? categoryId,
     DateTime? lastTriggerDate,
     bool? isActive,
+    String? bookId,
   }) {
     return RecurringRuleModel(
       id: id ?? this.id,
@@ -59,6 +62,7 @@ class RecurringRuleModel {
       categoryId: categoryId ?? this.categoryId,
       lastTriggerDate: lastTriggerDate ?? this.lastTriggerDate,
       isActive: isActive ?? this.isActive,
+      bookId: bookId ?? this.bookId,
     );
   }
 
@@ -75,6 +79,7 @@ class RecurringRuleModel {
       'categoryId': categoryId,
       'lastTriggerDate': lastTriggerDate?.toIso8601String(),
       'isActive': isActive,
+      'bookId': bookId,
     };
   }
 
@@ -99,6 +104,7 @@ class RecurringRuleModel {
           ? DateTime.parse(json['lastTriggerDate'] as String)
           : null,
       isActive: json['isActive'] as bool? ?? true,
+      bookId: json['bookId'] as String? ?? 'book_default',
     );
   }
 }

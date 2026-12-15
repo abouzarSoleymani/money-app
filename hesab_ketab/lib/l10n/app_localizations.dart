@@ -3541,6 +3541,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark Mode'**
   String get darkModeTitle;
+
+  /// No description provided for @saveLocalBackupToPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Backup File to Phone Storage'**
+  String get saveLocalBackupToPhone;
+
+  /// No description provided for @saveLocalBackupToPhoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose destination folder (Downloads / Files) and keep an on-device archive copy'**
+  String get saveLocalBackupToPhoneDesc;
+
+  /// No description provided for @shareLocalBackupFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Backup File (.json)'**
+  String get shareLocalBackupFile;
+
+  /// No description provided for @copyBackupJsonClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Backup JSON to Clipboard'**
+  String get copyBackupJsonClipboard;
+
+  /// No description provided for @saveBackupDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save HesabKetab Backup File'**
+  String get saveBackupDialogTitle;
+
+  /// No description provided for @localBackupSavedToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup file saved to phone storage ({fileName})'**
+  String localBackupSavedToDevice(String fileName);
+
+  /// No description provided for @localBackupSavedArchiveOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder selection cancelled; backup was still saved to internal device archive ({fileName}).'**
+  String localBackupSavedArchiveOnly(String fileName);
+
+  /// No description provided for @localBackupSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error saving backup file to device'**
+  String get localBackupSaveError;
+
+  /// No description provided for @localBackupsArchiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Local Backups on Device'**
+  String get localBackupsArchiveTitle;
+
+  /// No description provided for @noLocalBackupsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No local backup files saved on this device yet.'**
+  String get noLocalBackupsFound;
+
+  /// No description provided for @pasteBackupJsonOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore by Pasting JSON Code'**
+  String get pasteBackupJsonOption;
+
+  /// No description provided for @pasteBackupJsonOptionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste copied backup JSON text directly from clipboard'**
+  String get pasteBackupJsonOptionDesc;
+
+  /// No description provided for @deleteLocalBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Local Backup File'**
+  String get deleteLocalBackupTitle;
+
+  /// No description provided for @deleteLocalBackupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete local backup \"{fileName}\" from device storage?'**
+  String deleteLocalBackupConfirm(String fileName);
+
+  /// No description provided for @localBackupDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Local backup file deleted.'**
+  String get localBackupDeletedToast;
 }
 
 class _AppLocalizationsDelegate

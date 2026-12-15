@@ -1,11 +1,17 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hesab_ketab/data/services/local_backup_service.dart';
+import 'package:hesab_ketab/providers/auth_provider.dart';
 import 'package:hesab_ketab/core/utils/jalali_engine.dart';
 import 'package:hesab_ketab/core/utils/currency_formatter.dart';
 import 'package:hesab_ketab/core/utils/financial_math.dart';
 import 'package:hesab_ketab/core/utils/crypto_utils.dart';
+import 'package:hesab_ketab/core/utils/export_utils.dart';
+import 'package:hesab_ketab/data/models/recurring_rule_model.dart';
+import 'package:hesab_ketab/data/models/transaction_model.dart';
 import 'package:hesab_ketab/data/services/google_drive_service.dart';
 import 'package:hesab_ketab/data/services/storage_service.dart';
 import 'package:hesab_ketab/data/models/loan_model.dart';
@@ -285,6 +291,183 @@ void main() {
       );
       expect(shiftedLoan.jalaliNextDueDate, '1405/10/05');
       expect(shiftedLoan.jalaliEndDate, '1406/09/05');
+    });
+  });
+
+  group('Local Phone Backup & Restore Scenarios', () {
+    test('LocalBackupService saves, lists newest-first, loads via GoogleDriveService preview, and deletes', () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+      final tempRoot = await Directory.systemTemp.createTemp('hk_local_backup_test_');
+
+      try {
+        final localService = LocalBackupService(baseDirProvider: () async => tempRoot);
+        final backupJson = provider.exportBackup();
+
+        final saved = await localService.saveBackupToLocalArchive(backupJson);
+        expect(saved.fileName, startsWith('hesabketab_local_'));
+        expect(saved.fileName, endsWith('.json'));
+        expect(saved.sizeBytes, greaterThan(0));
+        expect(await File(saved.filePath).exists(), isTrue);
+
+        final listed = await localService.listLocalBackups();
+        expect(listed.length, 1);
+        expect(listed.first.fileName, saved.fileName);
+
+        final driveService = GoogleDriveService(storage.prefs);
+        final preview = await driveService.loadBackupFromFilePath(saved.filePath);
+        expect(preview.success, isTrue);
+        expect(preview.payload, isNotNull);
+        expect(preview.previewStats?['checksum'], isNotNull);
+
+        final deleted = await localService.deleteLocalBackup(saved.filePath);
+        expect(deleted, isTrue);
+        expect(await localService.listLocalBackups(), isEmpty);
+      } finally {
+        if (await tempRoot.exists()) {
+          await tempRoot.delete(recursive: true);
+        }
+      }
+    });
+
+    test('StorageService.importBackup & parseAndValidateBackupContent reject tampered checksum and invalid inner data', () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = await StorageService.init();
+      final driveService = GoogleDriveService(storage.prefs);
+
+      // Tampered inner data must fail checksum verification
+      final exported = storage.exportBackup();
+      final tamperedData = exported.replaceFirst('book_default', 'book_tampered');
+      expect(storage.importBackup(tamperedData), isFalse);
+      expect(driveService.parseAndValidateBackupContent(tamperedData).success, isFalse);
+
+      // Invalid inner data (non-JSON string with matching checksum) must also fail
+      final badInner = '{"app":"HesabKetab","data":"not_a_json_object","checksum":"${CryptoUtils.calculateChecksum("not_a_json_object")}"}';
+      expect(storage.importBackup(badInner), isFalse);
+      expect(driveService.parseAndValidateBackupContent(badInner).success, isFalse);
+
+      // Valid round-trip preserves settings and reloads AuthProvider without locking
+      final auth = AuthProvider(storage);
+      await auth.setPin('1234');
+      final fullBackup = storage.exportBackup();
+      await auth.removePin();
+      expect(auth.isPinEnabled, isFalse);
+
+      expect(storage.importBackup(fullBackup), isTrue);
+      auth.reloadSettings();
+      expect(auth.isPinEnabled, isTrue);
+      expect(auth.isLocked, isFalse);
+    });
+  });
+
+  group('WRE Parity Features: Exchange Rates, Recurring Bills, Verbal Words, CSV/PDF/.rkz', () {
+    test('Multi-currency exchange rates convert foreign accounts into totalLiquidBalance', () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+
+      final initialBase = provider.totalLiquidBalance;
+      await provider.addAccount(
+        AccountModel(
+          id: 'acc_usd_1',
+          name: 'حساب دلاری',
+          type: AccountType.bankCard,
+          balance: 100.0,
+          currency: 'USD',
+          colorValue: 0xFF3FBC99,
+          bookId: provider.activeBookId,
+        ),
+      );
+      // Default USD rate to IRT is 60,000 => +6,000,000
+      expect(provider.totalLiquidBalance, closeTo(initialBase + 6000000.0, 0.01));
+
+      await provider.setExchangeRate('USD', 70000.0);
+      expect(provider.totalLiquidBalance, closeTo(initialBase + 7000000.0, 0.01));
+    });
+
+    test('Recurring rules engine materializes due rules, respects pause toggle, and updates account balance', () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+      final targetAcc = provider.accounts.first;
+      final beforeBal = targetAcc.balance;
+
+      final dueRule = RecurringRuleModel(
+        id: 'rec_due_1',
+        title: 'اینترنت ماهانه',
+        amount: 250000,
+        type: TransactionType.expense,
+        frequency: RecurrenceFrequency.monthly,
+        dayOfMonth: 1,
+        accountId: targetAcc.id,
+        categoryId: 'cat_bills',
+        lastTriggerDate: DateTime(2026, 1, 1),
+        isActive: true,
+        bookId: provider.activeBookId,
+      );
+      await provider.addRecurringRule(dueRule);
+
+      final created = await provider.processDueRecurringRules(now: DateTime(2026, 2, 5));
+      expect(created, 1);
+      expect(provider.accounts.firstWhere((a) => a.id == targetAcc.id).balance, beforeBal - 250000);
+
+      // Pausing prevents further materialization
+      await provider.toggleRecurringRule(dueRule.id);
+      final createdWhilePaused = await provider.processDueRecurringRules(now: DateTime(2026, 4, 5));
+      expect(createdWhilePaused, 0);
+    });
+
+    test('CurrencyFormatter.numberToPersianWords converts numbers accurately', () {
+      expect(CurrencyFormatter.numberToPersianWords(0), 'صفر تومان');
+      expect(CurrencyFormatter.numberToPersianWords(250000), 'دویست و پنجاه هزار تومان');
+      expect(CurrencyFormatter.numberToPersianWords(1500000), 'یک میلیون و پانصد هزار تومان');
+    });
+
+    test('ExportUtils generates valid CSV, PDF 1.4, and authenticated .rkz encrypted backups', () {
+      final txs = [
+        TransactionModel(
+          id: 'tx_1',
+          type: TransactionType.expense,
+          amount: 120000,
+          accountId: 'acc_1',
+          categoryId: 'cat_food',
+          date: DateTime(2026, 3, 21),
+          jalaliDate: '1405/01/01',
+          description: 'ناهار, رستوران',
+        ),
+      ];
+      final csv = ExportUtils.generateTransactionsCsv(
+        transactions: txs,
+        accounts: [AccountModel(id: 'acc_1', name: 'ملت', type: AccountType.bankCard, balance: 500000, colorValue: 0xFF3FBC99)],
+        categories: const [],
+        isJalali: true,
+        isPersian: true,
+      );
+      expect(csv.startsWith('\uFEFF'), isTrue);
+      expect(csv, contains('1405/01/01'));
+      expect(csv, contains('"ناهار, رستوران"'));
+
+      final pdfBytes = ExportUtils.generateSummaryPdf(
+        title: 'Monthly Report',
+        periodLabel: 'This Month',
+        totalIncome: 1000000,
+        totalExpense: 400000,
+        netSavings: 600000,
+        savingsRate: 60.0,
+        currencyCode: 'IRT',
+        topCategories: const [MapEntry('Food', 400000)],
+      );
+      final pdfText = String.fromCharCodes(pdfBytes);
+      expect(pdfText.startsWith('%PDF-1.4'), isTrue);
+      expect(pdfText.endsWith('%%EOF'), isTrue);
+
+      const sampleJson = '{"app":"HesabKetab","data":{"accounts":[]}}';
+      final rkz = ExportUtils.encryptBackupRkz(sampleJson, 'MySecret123', iterations: 1000);
+      expect(ExportUtils.decryptBackupRkz(rkz, 'MySecret123'), sampleJson);
+      expect(ExportUtils.decryptBackupRkz(rkz, 'WrongPassword'), isNull);
+      final tampered = rkz.replaceFirst('"rkz-v1"', '"rkz-v2"');
+      expect(ExportUtils.decryptBackupRkz(tampered, 'MySecret123'), isNull);
     });
   });
 

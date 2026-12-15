@@ -118,6 +118,54 @@ class CurrencyFormatter {
   /// 1 Toman = 10 Rials hardware peg
   static double convertTomanToRial(double toman) => toman * 10;
   static double convertRialToToman(double rial) => rial / 10;
+
+  /// Converts an integer amount into Persian words (e.g. 250000 -> "دویست و پنجاه هزار تومان").
+  static String numberToPersianWords(num amount, {String currencyLabel = 'تومان'}) {
+    final n = amount.abs().round();
+    if (n == 0) return 'صفر $currencyLabel';
+
+    const ones = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+    const teens = [
+      'ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'
+    ];
+    const tens = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+    const hundreds = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+    const scales = ['', 'هزار', 'میلیون', 'میلیارد', 'هزار میلیارد'];
+
+    String threeDigitsToWords(int val) {
+      final parts = <String>[];
+      final h = val ~/ 100;
+      final rem = val % 100;
+      if (h > 0) parts.add(hundreds[h]);
+      if (rem >= 10 && rem < 20) {
+        parts.add(teens[rem - 10]);
+      } else {
+        final t = rem ~/ 10;
+        final o = rem % 10;
+        if (t > 0) parts.add(tens[t]);
+        if (o > 0) parts.add(ones[o]);
+      }
+      return parts.join(' و ');
+    }
+
+    final chunks = <String>[];
+    var temp = n;
+    var scaleIdx = 0;
+    while (temp > 0 && scaleIdx < scales.length) {
+      final chunk = temp % 1000;
+      if (chunk > 0) {
+        final words = threeDigitsToWords(chunk);
+        final scale = scales[scaleIdx];
+        chunks.insert(0, scale.isEmpty ? words : '$words $scale');
+      }
+      temp ~/= 1000;
+      scaleIdx++;
+    }
+
+    final signPrefix = amount < 0 ? 'منفی ' : '';
+    final joined = chunks.join(' و ');
+    return currencyLabel.isEmpty ? '$signPrefix$joined' : '$signPrefix$joined $currencyLabel';
+  }
 }
 
 /// Real-time input formatter that adds thousands separators (commas) as the user types,

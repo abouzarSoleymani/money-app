@@ -179,32 +179,58 @@ class JalaliCalendarWidget extends StatelessWidget {
                                   : (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight)),
                         ),
                       ),
-                      const SizedBox(height: 3),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          if (hasExpense)
-                            Container(
-                              width: 4,
-                              height: 4,
-                              margin: const EdgeInsets.symmetric(horizontal: 1),
-                              decoration: BoxDecoration(
-                                color: isSelected ? Colors.white : AppColors.coral,
-                                shape: BoxShape.circle,
-                              ),
+                      if (MediaQuery.of(context).size.width >= 600 && (hasExpense || hasIncome)) ...[
+                        const SizedBox(height: 2),
+                        if (hasExpense)
+                          Text(
+                            '-${CurrencyFormatter.formatNumber(dayTxs.where((t) => t.type == TransactionType.expense).fold(0.0, (s, t) => s + t.amount), usePersianDigits: isPersian)}',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w600,
+                              color: isSelected ? Colors.white : AppColors.coral,
                             ),
-                          if (hasIncome)
-                            Container(
-                              width: 4,
-                              height: 4,
-                              margin: const EdgeInsets.symmetric(horizontal: 1),
-                              decoration: BoxDecoration(
-                                color: isSelected ? Colors.white : AppColors.emerald,
-                                shape: BoxShape.circle,
-                              ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        if (hasIncome)
+                          Text(
+                            '+${CurrencyFormatter.formatNumber(dayTxs.where((t) => t.type == TransactionType.income).fold(0.0, (s, t) => s + t.amount), usePersianDigits: isPersian)}',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w600,
+                              color: isSelected ? Colors.white : AppColors.emerald,
                             ),
-                        ],
-                      ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                      ] else ...[
+                        const SizedBox(height: 3),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (hasExpense)
+                              Container(
+                                width: 4,
+                                height: 4,
+                                margin: const EdgeInsets.symmetric(horizontal: 1),
+                                decoration: BoxDecoration(
+                                  color: isSelected ? Colors.white : AppColors.coral,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            if (hasIncome)
+                              Container(
+                                width: 4,
+                                height: 4,
+                                margin: const EdgeInsets.symmetric(horizontal: 1),
+                                decoration: BoxDecoration(
+                                  color: isSelected ? Colors.white : AppColors.emerald,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),

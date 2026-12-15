@@ -215,6 +215,12 @@ class StorageService {
         }
       }
 
+      // Validate that rawData is a valid JSON object before overwriting live storage
+      final parsedData = json.decode(rawData);
+      if (parsedData is! Map<String, dynamic>) {
+        return false;
+      }
+
       // Restore data
       _prefs.setString(_storageKey, rawData);
 

@@ -479,6 +479,22 @@ class GoogleDriveService {
       );
     }
 
+    // Verify rawDataString is a valid JSON object before accepting
+    try {
+      final parsedRaw = json.decode(rawDataString);
+      if (parsedRaw is! Map<String, dynamic>) {
+        return GoogleDriveRestoreResult(
+          success: false,
+          message: 'ساختار داده‌های فایل پشتیبان معتبر نیست.',
+        );
+      }
+    } catch (_) {
+      return GoogleDriveRestoreResult(
+        success: false,
+        message: 'فرمت داده‌های داخلی فایل پشتیبان نامعتبر است.',
+      );
+    }
+
     // Verify integrity if checksum exists
     if (fileChecksum != null && fileChecksum.isNotEmpty) {
       final calc = CryptoUtils.calculateChecksum(rawDataString);

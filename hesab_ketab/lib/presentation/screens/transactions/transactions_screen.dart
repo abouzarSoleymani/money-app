@@ -224,6 +224,77 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                   ),
                 ),
 
+              // Monthly Summary Badge (RTE-002 ELM-008)
+              Builder(
+                builder: (_) {
+                  final mIncome = filteredTxs
+                      .where((t) => t.type == TransactionType.income)
+                      .fold(0.0, (s, t) => s + t.amount);
+                  final mExpense = filteredTxs
+                      .where((t) => t.type == TransactionType.expense)
+                      .fold(0.0, (s, t) => s + t.amount);
+                  final mNet = mIncome - mExpense;
+                  final currency = provider.currencyName;
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(l10n.income, style: TextStyle(fontSize: 10, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
+                              Text(
+                                '+${CurrencyFormatter.formatAmount(mIncome, currency: currency, usePersianDigits: isPersian)}',
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.emerald),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(l10n.expense, style: TextStyle(fontSize: 10, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
+                              Text(
+                                '-${CurrencyFormatter.formatAmount(mExpense, currency: currency, usePersianDigits: isPersian)}',
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.coral),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(isPersian ? 'خالص ماه' : 'Month Net', style: TextStyle(fontSize: 10, color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)),
+                              Text(
+                                CurrencyFormatter.formatAmount(mNet, currency: currency, showSign: true, usePersianDigits: isPersian),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: mNet >= 0 ? AppColors.emerald : AppColors.coral,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+
               // List Count Header
               Text(
                 '${l10n.transactionsCount}: ${CurrencyFormatter.formatDigits(displayTxs.length, usePersianDigits: isPersian)}',
