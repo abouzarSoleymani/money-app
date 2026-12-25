@@ -95,37 +95,40 @@ class CustomKeypad extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _buildRow(context, ['1', '2', '3']),
-        const SizedBox(height: 16),
-        _buildRow(context, ['4', '5', '6']),
-        const SizedBox(height: 16),
-        _buildRow(context, ['7', '8', '9']),
-        const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            if (showBiometric && onBiometric != null)
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildRow(context, ['1', '2', '3']),
+          const SizedBox(height: 16),
+          _buildRow(context, ['4', '5', '6']),
+          const SizedBox(height: 16),
+          _buildRow(context, ['7', '8', '9']),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              if (showBiometric && onBiometric != null)
+                _buildSpecialButton(
+                  context,
+                  icon: Icons.fingerprint_rounded,
+                  color: AppColors.emerald,
+                  onTap: onBiometric!,
+                )
+              else
+                const SizedBox(width: 72, height: 72),
+              _buildNumberButton(context, '0'),
               _buildSpecialButton(
                 context,
-                icon: Icons.fingerprint_rounded,
-                color: AppColors.emerald,
-                onTap: onBiometric!,
-              )
-            else
-              const SizedBox(width: 72, height: 72),
-            _buildNumberButton(context, '0'),
-            _buildSpecialButton(
-              context,
-              icon: Icons.backspace_outlined,
-              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-              onTap: onDelete,
-            ),
-          ],
-        ),
-      ],
+                icon: Icons.backspace_outlined,
+                color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                onTap: onDelete,
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

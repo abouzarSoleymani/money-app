@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../../../core/utils/icon_helper.dart';
 import '../../../data/models/goal_model.dart';
 import '../../../providers/app_provider.dart';
 
@@ -26,16 +27,155 @@ class _NewSavingsGoalSheetState extends State<NewSavingsGoalSheet> {
   int _selectedColorValue = AppColors.gold.value;
   int _selectedIconCodePoint = Icons.savings_rounded.codePoint;
 
-  static const List<IconData> _goalIcons = [
-    Icons.savings_rounded,
-    Icons.directions_car_rounded,
-    Icons.home_rounded,
-    Icons.flight_takeoff_rounded,
-    Icons.laptop_mac_rounded,
-    Icons.phone_iphone_rounded,
-    Icons.school_rounded,
-    Icons.fitness_center_rounded,
+  static const List<({IconData icon, String fa, String en})> _goalIcons = [
+    (icon: Icons.savings_rounded, fa: 'پس‌انداز', en: 'Savings'),
+    (icon: Icons.directions_car_rounded, fa: 'خودرو', en: 'Car'),
+    (icon: Icons.home_rounded, fa: 'مسکن', en: 'Home'),
+    (icon: Icons.flight_takeoff_rounded, fa: 'سفر', en: 'Travel'),
+    (icon: Icons.laptop_mac_rounded, fa: 'لپ‌تاپ', en: 'Laptop'),
+    (icon: Icons.phone_iphone_rounded, fa: 'موبایل', en: 'Phone'),
+    (icon: Icons.school_rounded, fa: 'تحصیل', en: 'Education'),
+    (icon: Icons.fitness_center_rounded, fa: 'ورزش', en: 'Fitness'),
+    (icon: Icons.diamond_rounded, fa: 'طلا و سرمایه', en: 'Gold'),
+    (icon: Icons.favorite_rounded, fa: 'ازدواج', en: 'Wedding'),
+    (icon: Icons.local_hospital_rounded, fa: 'سلامت', en: 'Health'),
+    (icon: Icons.card_giftcard_rounded, fa: 'هدیه', en: 'Gift'),
   ];
+
+  void _openFullIconPicker(BuildContext context, bool isPersian, bool isDark) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) {
+        String query = '';
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            final filtered = IconHelper.library.where((entry) {
+              if (query.trim().isEmpty) return true;
+              final q = query.trim().toLowerCase();
+              return entry.categoryFa.toLowerCase().contains(q) ||
+                  entry.keywords.toLowerCase().contains(q);
+            }).toList();
+
+            return SafeArea(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: 20,
+                  right: 20,
+                  top: 14,
+                  bottom: MediaQuery.of(ctx).viewInsets.bottom + 16,
+                ),
+                child: SizedBox(
+                  height: MediaQuery.of(ctx).size.height * 0.68,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 40,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        isPersian ? 'انتخاب از مجموعه کامل آیکون‌ها' : 'Choose from Full Icon Library',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        onChanged: (v) => setModalState(() => query = v),
+                        decoration: InputDecoration(
+                          hintText: isPersian ? 'جستجوی آیکون (مثلاً خانه، سفر، طلا...)' : 'Search icon...',
+                          prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Expanded(
+                        child: GridView.builder(
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 4,
+                            crossAxisSpacing: 10,
+                            mainAxisSpacing: 10,
+                            childAspectRatio: 0.95,
+                          ),
+                          itemCount: filtered.length,
+                          itemBuilder: (_, idx) {
+                            final entry = filtered[idx];
+                            final isSel = entry.codePoint == _selectedIconCodePoint;
+                            final label = entry.keywords.split(' ').first;
+                            return InkWell(
+                              onTap: () {
+                                setState(() => _selectedIconCodePoint = entry.codePoint);
+                                Navigator.of(ctx).pop();
+                              },
+                              borderRadius: BorderRadius.circular(14),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: isSel
+                                      ? AppColors.gold.withOpacity(0.18)
+                                      : (isDark ? AppColors.darkElevated : AppColors.lightElevated),
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: isSel
+                                        ? AppColors.gold
+                                        : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                                    width: isSel ? 2 : 1,
+                                  ),
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      entry.icon,
+                                      size: 24,
+                                      color: isSel
+                                          ? AppColors.gold
+                                          : (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight),
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      isPersian ? label : entry.categoryFa,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 10.5,
+                                        fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                                        color: isSel
+                                            ? AppColors.gold
+                                            : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
 
   @override
   void initState() {
@@ -179,43 +319,111 @@ class _NewSavingsGoalSheetState extends State<NewSavingsGoalSheet> {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              l10n.chooseGoalIcon,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-              ),
-            ),
-            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: _goalIcons.map((ic) {
-                final isSel = ic.codePoint == _selectedIconCodePoint;
-                return InkWell(
-                  onTap: () => setState(() => _selectedIconCodePoint = ic.codePoint),
+              children: [
+                Text(
+                  l10n.chooseGoalIcon,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: () => _openFullIconPicker(context, isPersian, isDark),
+                  icon: const Icon(Icons.apps_rounded, size: 16, color: AppColors.gold),
+                  label: Text(
+                    isPersian ? 'آیکون‌های بیشتر' : 'More Icons',
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.gold),
+                  ),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                ),
+              ],
+            ),
+            if (!_goalIcons.any((g) => g.icon.codePoint == _selectedIconCodePoint)) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.gold.withOpacity(0.14),
                   borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.gold),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(IconHelper.getIcon(_selectedIconCodePoint), color: AppColors.gold, size: 20),
+                    const SizedBox(width: 8),
+                    Text(
+                      isPersian ? 'آیکون انتخاب‌شده از کتابخانه' : 'Selected from icon library',
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.gold),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 10),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 0.94,
+              ),
+              itemCount: _goalIcons.length,
+              itemBuilder: (context, index) {
+                final item = _goalIcons[index];
+                final isSel = item.icon.codePoint == _selectedIconCodePoint;
+                return InkWell(
+                  onTap: () => setState(() => _selectedIconCodePoint = item.icon.codePoint),
+                  borderRadius: BorderRadius.circular(14),
                   child: Container(
-                    padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
                     decoration: BoxDecoration(
                       color: isSel
-                          ? AppColors.gold.withOpacity(0.2)
+                          ? AppColors.gold.withOpacity(0.18)
                           : (isDark ? AppColors.darkElevated : AppColors.lightElevated),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                       border: isSel
                           ? Border.all(color: AppColors.gold, width: 2)
                           : Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
                     ),
-                    child: Icon(
-                      ic,
-                      color: isSel
-                          ? AppColors.gold
-                          : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
-                      size: 22,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          item.icon,
+                          color: isSel
+                              ? AppColors.gold
+                              : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
+                          size: 24,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          isPersian ? item.fa : item.en,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                            color: isSel
+                                ? AppColors.gold
+                                : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 );
-              }).toList(),
+              },
             ),
             const SizedBox(height: 20),
             ElevatedButton(

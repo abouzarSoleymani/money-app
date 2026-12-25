@@ -22,6 +22,7 @@ import '../../widgets/bottom_sheets/add_contact_debt_sheet.dart';
 import '../../widgets/bottom_sheets/add_asset_sheet.dart';
 import '../../widgets/bottom_sheets/new_savings_goal_sheet.dart';
 import '../loans/loans_screen.dart';
+import '../credit/credit_wallets_screen.dart';
 import '../debt_planner/debt_planner_screen.dart';
 import '../books/books_screen.dart';
 import '../recurring/recurring_rules_screen.dart';
@@ -206,6 +207,12 @@ class HomeScreen extends StatelessWidget {
     final ibanCtrl = TextEditingController(text: IranianBankUtils.formatIban(acc.iban));
     int selectedColor = acc.colorValue;
     bool includeInTotal = acc.includeInTotal;
+    IranianBankInfo? detectedBank = IranianBankUtils.detectBank(
+      cardNumber: acc.cardNumber,
+      iban: acc.iban,
+      bankName: acc.bankName,
+    );
+    bool bankNameManuallyEdited = acc.bankName != null && acc.bankName!.isNotEmpty;
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -214,6 +221,22 @@ class HomeScreen extends StatelessWidget {
       builder: (dialogCtx) {
         return StatefulBuilder(
           builder: (context, setState) {
+            void syncDetected() {
+              final detected = IranianBankUtils.detectBank(
+                cardNumber: cardCtrl.text,
+                iban: ibanCtrl.text,
+              );
+              setState(() {
+                detectedBank = detected;
+                if (detected != null) {
+                  if (!bankNameManuallyEdited || bankCtrl.text.trim().isEmpty) {
+                    bankCtrl.text = detected.localizedName(isPersian);
+                  }
+                  selectedColor = detected.primaryColor.value;
+                }
+              });
+            }
+
             return AlertDialog(
               backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -236,19 +259,45 @@ class HomeScreen extends StatelessWidget {
                     if (acc.type == AccountType.bankCard) ...[
                       const SizedBox(height: 12),
                       TextField(
-                        controller: bankCtrl,
-                        decoration: InputDecoration(labelText: l10n.bankNameOptional),
-                      ),
-                      const SizedBox(height: 12),
-                      TextField(
                         controller: cardCtrl,
                         keyboardType: TextInputType.number,
                         textDirection: TextDirection.ltr,
                         inputFormatters: const [IranianCardNumberFormatter()],
+                        onChanged: (_) => syncDetected(),
                         decoration: InputDecoration(
                           labelText: l10n.cardOptional,
                           hintText: '6037 9974 1234 5678',
                         ),
+                      ),
+                      if (detectedBank != null) ...[
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [detectedBank!.primaryColor, detectedBank!.secondaryColor],
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.verified_rounded, color: Colors.white, size: 16),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  detectedBank!.localizedName(isPersian),
+                                  style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: bankCtrl,
+                        onChanged: (v) => bankNameManuallyEdited = v.trim().isNotEmpty,
+                        decoration: InputDecoration(labelText: l10n.bankNameOptional),
                       ),
                       const SizedBox(height: 12),
                       TextField(
@@ -265,6 +314,7 @@ class HomeScreen extends StatelessWidget {
                         textDirection: TextDirection.ltr,
                         textCapitalization: TextCapitalization.characters,
                         inputFormatters: const [IranianIbanFormatter()],
+                        onChanged: (_) => syncDetected(),
                         decoration: InputDecoration(
                           labelText: isPersian ? 'شماره شبا (اختیاری)' : 'IBAN / Sheba (optional)',
                           hintText: 'IR00 0000 0000 0000 0000 0000 00',
@@ -1388,6 +1438,52 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                 ],
 
+                if (provider.creditWallets.isNotEmpty) ...[
+                  InkWell(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const CreditWalletsScreen()),
+                    ),
+                    borderRadius: BorderRadius.circular(18),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald.withOpacity(0.09),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.emerald.withOpacity(0.35)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.credit_score_rounded, color: AppColors.emerald, size: 22),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isPersian ? 'کیف پول‌های اعتباری (BNPL)' : 'Credit Wallets (BNPL)',
+                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.emerald),
+                                ),
+                                Text(
+                                  isPersian
+                                      ? 'بدهی: ${CurrencyFormatter.formatAmount(provider.totalCreditUsed, currency: currency, usePersianDigits: true)} • آزاد: ${CurrencyFormatter.formatAmount(provider.totalAvailableCredit, currency: currency, usePersianDigits: true)}'
+                                      : 'Used: ${CurrencyFormatter.formatAmount(provider.totalCreditUsed, currency: currency, usePersianDigits: false)}',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_left_rounded, color: AppColors.emerald),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                ],
+
                 // Month-End Forecast Card
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -1751,6 +1847,17 @@ class HomeScreen extends StatelessWidget {
     final baseColor = Color(acc.colorValue);
 
     if (acc.type == AccountType.bankCard) {
+      final detectedBank = IranianBankUtils.detectBank(
+        cardNumber: acc.cardNumber,
+        iban: acc.iban,
+        bankName: acc.bankName,
+      );
+      final gradStart = detectedBank?.primaryColor ?? baseColor.withOpacity(isDark ? 0.85 : 0.92);
+      final gradEnd = detectedBank?.secondaryColor ?? baseColor.withOpacity(isDark ? 0.55 : 0.72);
+      final displayBankTitle = acc.bankName?.isNotEmpty == true
+          ? '${acc.name} • ${acc.bankName}'
+          : (detectedBank != null ? '${acc.name} • ${detectedBank.localizedName(isPersian)}' : acc.name);
+
       return InkWell(
         onTap: () => _showAccountActions(context, acc),
         borderRadius: BorderRadius.circular(20),
@@ -1761,15 +1868,12 @@ class HomeScreen extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                baseColor.withOpacity(isDark ? 0.85 : 0.92),
-                baseColor.withOpacity(isDark ? 0.55 : 0.72),
-              ],
+              colors: [gradStart, gradEnd],
             ),
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: baseColor.withOpacity(0.24),
+                color: gradStart.withOpacity(0.28),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -1784,7 +1888,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      acc.bankName?.isNotEmpty == true ? '${acc.name} • ${acc.bankName}' : acc.name,
+                      displayBankTitle,
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,

@@ -26,6 +26,29 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
   int _selectedColorValue = AppColors.entityColors[0].value;
   bool _includeInTotal = true;
   bool _isNegativeBalance = false;
+  IranianBankInfo? _detectedBank;
+  bool _bankNameManuallyEdited = false;
+  bool _colorManuallySelected = false;
+
+  void _syncDetectedBank(bool isPersian) {
+    final detected = IranianBankUtils.detectBank(
+      cardNumber: _cardNumberController.text,
+      iban: _ibanController.text,
+    );
+    setState(() {
+      _detectedBank = detected;
+      if (detected != null) {
+        if (!_bankNameManuallyEdited) {
+          _bankNameController.text = detected.localizedName(isPersian);
+        }
+        if (!_colorManuallySelected) {
+          _selectedColorValue = detected.primaryColor.value;
+        }
+      } else if (!_bankNameManuallyEdited) {
+        _bankNameController.clear();
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -208,22 +231,53 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
             if (_selectedType == AccountType.bankCard) ...[
               const SizedBox(height: 14),
               TextField(
-                controller: _bankNameController,
-                decoration: InputDecoration(
-                  labelText: l10n.bankNameOptional,
-                  prefixIcon: const Icon(Icons.account_balance_rounded, size: 20),
-                ),
-              ),
-              const SizedBox(height: 14),
-              TextField(
                 controller: _cardNumberController,
                 keyboardType: TextInputType.number,
                 textDirection: TextDirection.ltr,
                 inputFormatters: const [IranianCardNumberFormatter()],
+                onChanged: (_) => _syncDetectedBank(provider.isPersian),
                 decoration: InputDecoration(
                   labelText: l10n.cardNumberOptional,
                   hintText: '6037 9974 1234 5678',
                   prefixIcon: const Icon(Icons.credit_card_rounded, size: 20),
+                ),
+              ),
+              if (_detectedBank != null) ...[
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [_detectedBank!.primaryColor, _detectedBank!.secondaryColor],
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.verified_rounded, color: Colors.white, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          provider.isPersian
+                              ? 'بانک شناسایی‌شده: ${_detectedBank!.nameFa}'
+                              : 'Detected Bank: ${_detectedBank!.nameEn}',
+                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                      const Icon(Icons.contactless_rounded, color: Colors.white70, size: 18),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 14),
+              TextField(
+                controller: _bankNameController,
+                onChanged: (v) {
+                  _bankNameManuallyEdited = v.trim().isNotEmpty;
+                },
+                decoration: InputDecoration(
+                  labelText: l10n.bankNameOptional,
+                  prefixIcon: const Icon(Icons.account_balance_rounded, size: 20),
                 ),
               ),
               const SizedBox(height: 14),
@@ -242,6 +296,7 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
                 textDirection: TextDirection.ltr,
                 textCapitalization: TextCapitalization.characters,
                 inputFormatters: const [IranianIbanFormatter()],
+                onChanged: (_) => _syncDetectedBank(provider.isPersian),
                 decoration: InputDecoration(
                   labelText: provider.isPersian ? 'شماره شبا (اختیاری)' : 'IBAN / Sheba (optional)',
                   hintText: 'IR00 0000 0000 0000 0000 0000 00',
@@ -270,7 +325,10 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
                   final color = AppColors.entityColors[idx];
                   final isSelected = color.value == _selectedColorValue;
                   return InkWell(
-                    onTap: () => setState(() => _selectedColorValue = color.value),
+                    onTap: () => setState(() {
+                      _selectedColorValue = color.value;
+                      _colorManuallySelected = true;
+                    }),
                     customBorder: const CircleBorder(),
                     child: Container(
                       width: 38,

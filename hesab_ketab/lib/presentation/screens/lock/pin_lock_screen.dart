@@ -196,38 +196,41 @@ class _PinLockScreenState extends State<PinLockScreen> with SingleTickerProvider
                         child: child,
                       );
                     },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(4, (index) {
-                        final isFilled = index < pinLength;
-                        return Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 10),
-                          width: 18,
-                          height: 18,
-                          decoration: BoxDecoration(
-                            color: isFilled
-                                ? (_hasError ? AppColors.coral : AppColors.emerald)
-                                : (isDark ? AppColors.darkElevated : AppColors.lightElevated),
-                            shape: BoxShape.circle,
-                            border: Border.all(
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(4, (index) {
+                          final isFilled = index < pinLength;
+                          return Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 10),
+                            width: 18,
+                            height: 18,
+                            decoration: BoxDecoration(
                               color: isFilled
                                   ? (_hasError ? AppColors.coral : AppColors.emerald)
-                                  : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                              width: 1.8,
+                                  : (isDark ? AppColors.darkElevated : AppColors.lightElevated),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: isFilled
+                                    ? (_hasError ? AppColors.coral : AppColors.emerald)
+                                    : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                                width: 1.8,
+                              ),
+                              boxShadow: isFilled
+                                  ? [
+                                      BoxShadow(
+                                        color: (_hasError ? AppColors.coral : AppColors.emerald)
+                                            .withOpacity(0.35),
+                                        blurRadius: 8,
+                                        spreadRadius: 1,
+                                      ),
+                                    ]
+                                  : null,
                             ),
-                            boxShadow: isFilled
-                                ? [
-                                    BoxShadow(
-                                      color: (_hasError ? AppColors.coral : AppColors.emerald)
-                                          .withOpacity(0.35),
-                                      blurRadius: 8,
-                                      spreadRadius: 1,
-                                    ),
-                                  ]
-                                : null,
-                          ),
-                        );
-                      }),
+                          );
+                        }),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),

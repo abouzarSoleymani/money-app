@@ -8,6 +8,7 @@ import '../../../core/utils/icon_helper.dart';
 import '../../../core/utils/jalali_engine.dart';
 import '../../../data/models/transaction_model.dart';
 import '../../../data/models/recurring_rule_model.dart';
+import '../../../data/models/credit_wallet_model.dart';
 import '../../../providers/app_provider.dart';
 import 'new_account_sheet.dart';
 import '../app_date_picker_dialog.dart';
@@ -35,6 +36,10 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
   String? _selectedPersonId;
   bool _isRecurringMonthly = false;
   late JalaliDate _selectedDate;
+  bool _payWithCreditWallet = false;
+  String? _selectedCreditWalletId;
+  int _creditInstallmentsCount = 4;
+  bool _payFirstCreditInstallmentNow = true;
 
   @override
   void initState() {
@@ -63,6 +68,13 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
       if (provider.people.isNotEmpty) {
         setState(() {
           _selectedPersonId = provider.people.first.id;
+        });
+      }
+      if (provider.creditWallets.isNotEmpty) {
+        setState(() {
+          _selectedCreditWalletId = provider.creditWallets.first.id;
+          _creditInstallmentsCount = provider.creditWallets.first.brand.defaultInstallmentsCount;
+          _payFirstCreditInstallmentNow = _creditInstallmentsCount > 1;
         });
       }
     });
@@ -187,6 +199,45 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
       return;
     }
 
+    final provider = context.read<AppProvider>();
+    if (_selectedType == TransactionType.expense && _payWithCreditWallet && _selectedCreditWalletId != null) {
+      final wallet = provider.creditWallets.firstWhere(
+        (w) => w.id == _selectedCreditWalletId,
+        orElse: () => provider.creditWallets.first,
+      );
+      final hasUpfrontFirst = _creditInstallmentsCount > 1 &&
+          _payFirstCreditInstallmentNow &&
+          _selectedAccountId != null &&
+          _selectedAccountId!.isNotEmpty;
+      final perInstallment = amount / _creditInstallmentsCount;
+      final creditDebtAdded = hasUpfrontFirst ? (amount - perInstallment) : amount;
+      if (creditDebtAdded > wallet.availableCredit) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              provider.isPersian
+                  ? 'مبلغ تعهد بیشتر از اعتبار آزاد (${CurrencyFormatter.formatAmount(wallet.availableCredit, currency: provider.currencyName, usePersianDigits: true)}) است'
+                  : 'Purchase exceeds available credit',
+            ),
+          ),
+        );
+        return;
+      }
+
+      final desc = _descController.text.trim();
+      provider.recordCreditPurchase(
+        walletId: wallet.id,
+        title: desc.isNotEmpty ? desc : (provider.isPersian ? 'خرید اعتباری' : 'Credit Purchase'),
+        totalAmount: amount,
+        installmentsCount: _creditInstallmentsCount,
+        categoryId: _selectedCategoryId ?? 'cat_other_exp',
+        firstInstallmentBankAccountId: hasUpfrontFirst ? _selectedAccountId : null,
+        date: _selectedDate.toDateTime(),
+      );
+      Navigator.of(context).pop();
+      return;
+    }
+
     if (_selectedAccountId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.selectAccountPrompt)),
@@ -209,7 +260,6 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
       }
     }
 
-    final provider = context.read<AppProvider>();
     final newTx = TransactionModel(
       id: 'tx_${DateTime.now().millisecondsSinceEpoch}',
       bookId: provider.activeBookId,
@@ -366,7 +416,7 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
             const SizedBox(height: 16),
 
             // Account Selection
-            if (provider.accounts.isEmpty) ...[
+            if (provider.accounts.isEmpty && !(isExpense && provider.creditWallets.isNotEmpty)) ...[
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
@@ -462,26 +512,130 @@ class _NewTransactionSheetState extends State<NewTransactionSheet> {
                 onChanged: (val) => setState(() => _selectedTargetAccountId = val),
               ),
             ] else ...[
-              DropdownButtonFormField<String>(
-                value: _selectedAccountId,
-                decoration: InputDecoration(
-                  labelText: l10n.relatedAccountLabel,
-                  prefixIcon: const Icon(Icons.account_balance_wallet_outlined, size: 20),
-                  filled: true,
-                  fillColor: isDark ? AppColors.darkElevated : AppColors.lightElevated,
-                ),
-                dropdownColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                items: provider.accounts.map((acc) {
-                  return DropdownMenuItem(
-                    value: acc.id,
-                    child: Text(
-                      '${acc.name} (${CurrencyFormatter.formatAmount(acc.balance, currency: currency, usePersianDigits: isPersian)})',
-                      style: const TextStyle(fontSize: 13),
+              if (isExpense && provider.creditWallets.isNotEmpty) ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: ChoiceChip(
+                        label: Center(child: Text(isPersian ? 'کارت / حساب نقد' : 'Bank / Cash')),
+                        selected: !_payWithCreditWallet,
+                        onSelected: (_) => setState(() => _payWithCreditWallet = false),
+                      ),
                     ),
-                  );
-                }).toList(),
-                onChanged: (val) => setState(() => _selectedAccountId = val),
-              ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: ChoiceChip(
+                        label: Center(child: Text(isPersian ? 'کیف پول اعتباری' : 'Credit Wallet')),
+                        selected: _payWithCreditWallet,
+                        selectedColor: AppColors.emerald.withOpacity(0.22),
+                        onSelected: (_) {
+                          setState(() {
+                            _payWithCreditWallet = true;
+                            _selectedCreditWalletId ??= provider.creditWallets.first.id;
+                          });
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+              ],
+              if (isExpense && _payWithCreditWallet && provider.creditWallets.isNotEmpty) ...[
+                DropdownButtonFormField<String>(
+                  isExpanded: true,
+                  value: _selectedCreditWalletId ?? provider.creditWallets.first.id,
+                  decoration: InputDecoration(
+                    labelText: isPersian ? 'کیف پول اعتباری (اسنپ‌پی، دیجی‌پی، ...)' : 'Credit Wallet',
+                    prefixIcon: const Icon(Icons.credit_score_rounded, size: 20),
+                    filled: true,
+                    fillColor: isDark ? AppColors.darkElevated : AppColors.lightElevated,
+                  ),
+                  dropdownColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  items: provider.creditWallets.map((w) {
+                    return DropdownMenuItem(
+                      value: w.id,
+                      child: Text(
+                        '${w.name} (${isPersian ? 'آزاد:' : 'Free:'} ${CurrencyFormatter.formatAmount(w.availableCredit, currency: currency, usePersianDigits: isPersian)})',
+                        style: const TextStyle(fontSize: 12.5),
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (val) {
+                    if (val != null) {
+                      final w = provider.creditWallets.firstWhere((e) => e.id == val);
+                      setState(() {
+                        _selectedCreditWalletId = val;
+                        _creditInstallmentsCount = w.brand.defaultInstallmentsCount;
+                        _payFirstCreditInstallmentNow = _creditInstallmentsCount > 1;
+                      });
+                    }
+                  },
+                ),
+                const SizedBox(height: 10),
+                DropdownButtonFormField<int>(
+                  isExpanded: true,
+                  value: _creditInstallmentsCount,
+                  decoration: InputDecoration(
+                    labelText: isPersian ? 'نحوه تسویه / تعداد اقساط' : 'Installment Plan',
+                    prefixIcon: const Icon(Icons.calendar_view_month_rounded, size: 20),
+                    filled: true,
+                    fillColor: isDark ? AppColors.darkElevated : AppColors.lightElevated,
+                  ),
+                  dropdownColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  items: [
+                    DropdownMenuItem(value: 1, child: Text(isPersian ? 'تک‌قسط (تسویه سر ماه)' : 'Single monthly statement')),
+                    DropdownMenuItem(value: 4, child: Text(isPersian ? '۴ قسطه (BNPL)' : '4 Installments (BNPL)')),
+                    DropdownMenuItem(value: 6, child: Text(isPersian ? '۶ قسطه' : '6 Installments')),
+                    DropdownMenuItem(value: 12, child: Text(isPersian ? '۱۲ قسطه' : '12 Installments')),
+                  ],
+                  onChanged: (val) {
+                    if (val != null) {
+                      setState(() {
+                        _creditInstallmentsCount = val;
+                        _payFirstCreditInstallmentNow = val > 1;
+                      });
+                    }
+                  },
+                ),
+                if (_creditInstallmentsCount > 1 && provider.accounts.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      isPersian ? 'پرداخت قسط اول از کارت بانکی همین حالا' : 'Pay 1st installment upfront',
+                      style: const TextStyle(fontSize: 12.5),
+                    ),
+                    value: _payFirstCreditInstallmentNow,
+                    activeColor: AppColors.emerald,
+                    onChanged: (val) => setState(() => _payFirstCreditInstallmentNow = val),
+                  ),
+                ],
+              ],
+              if ((!isExpense || !_payWithCreditWallet || (_creditInstallmentsCount > 1 && _payFirstCreditInstallmentNow)) && provider.accounts.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String>(
+                  value: _selectedAccountId,
+                  decoration: InputDecoration(
+                    labelText: (_payWithCreditWallet && isExpense)
+                        ? (isPersian ? 'کارت بانکی پرداخت قسط اول' : 'Bank Account for 1st Installment')
+                        : l10n.relatedAccountLabel,
+                    prefixIcon: const Icon(Icons.account_balance_wallet_outlined, size: 20),
+                    filled: true,
+                    fillColor: isDark ? AppColors.darkElevated : AppColors.lightElevated,
+                  ),
+                  dropdownColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  items: provider.accounts.map((acc) {
+                    return DropdownMenuItem(
+                      value: acc.id,
+                      child: Text(
+                        '${acc.name} (${CurrencyFormatter.formatAmount(acc.balance, currency: currency, usePersianDigits: isPersian)})',
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (val) => setState(() => _selectedAccountId = val),
+                ),
+              ],
             ],
 
             if (isDebt && provider.people.isNotEmpty) ...[

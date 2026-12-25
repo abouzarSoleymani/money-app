@@ -4,6 +4,7 @@ import '../../core/localization/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/currency_formatter.dart';
 import '../../providers/app_provider.dart';
+import 'bottom_sheets/net_worth_breakdown_sheet.dart';
 
 class BalanceCard extends StatelessWidget {
   final VoidCallback onDeposit;
@@ -123,30 +124,54 @@ class BalanceCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Row(
-            children: [
-              Text(
-                '${l10n.netWorth}: ',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight,
+          InkWell(
+            onTap: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                 ),
+                builder: (_) => const NetWorthBreakdownSheet(),
+              );
+            },
+            borderRadius: BorderRadius.circular(10),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${l10n.netWorth}: ',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight,
+                    ),
+                  ),
+                  Text(
+                    isHidden
+                        ? '••••'
+                        : CurrencyFormatter.formatAmount(
+                            netWorth,
+                            currency: currency,
+                            usePersianDigits: isPersian,
+                          ),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.gold,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    Icons.open_in_new_rounded,
+                    size: 13,
+                    color: AppColors.gold.withOpacity(0.85),
+                  ),
+                ],
               ),
-              Text(
-                isHidden
-                    ? '••••'
-                    : CurrencyFormatter.formatAmount(
-                        netWorth,
-                        currency: currency,
-                        usePersianDigits: isPersian,
-                      ),
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.gold,
-                ),
-              ),
-            ],
+            ),
           ),
           const SizedBox(height: 20),
           Divider(

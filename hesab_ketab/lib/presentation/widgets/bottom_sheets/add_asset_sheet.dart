@@ -146,22 +146,24 @@ class _AddAssetSheetState extends State<AddAssetSheet> {
             ),
             const SizedBox(height: 14),
             DropdownButtonFormField<AssetType>(
+              isExpanded: true,
               value: _selectedType,
               decoration: InputDecoration(
                 labelText: l10n.assetTypeLabel,
                 prefixIcon: const Icon(Icons.category_rounded, size: 20),
               ),
               dropdownColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-              items: [
-                DropdownMenuItem(value: AssetType.goldGram, child: Text(l10n.assetTypeGold)),
-                DropdownMenuItem(value: AssetType.goldMesghal, child: Text(l10n.gold)),
-                DropdownMenuItem(value: AssetType.goldCoinEmami, child: Text(l10n.assetTypeGoldCoinEmami)),
-                DropdownMenuItem(value: AssetType.goldCoinBahar, child: Text(l10n.assetTypeGoldCoinBahar)),
-                DropdownMenuItem(value: AssetType.crypto, child: Text(l10n.assetTypeCrypto)),
-                DropdownMenuItem(value: AssetType.realEstate, child: Text(l10n.assetTypeRealEstate)),
-                DropdownMenuItem(value: AssetType.vehicle, child: Text(l10n.assetTypeVehicle)),
-                DropdownMenuItem(value: AssetType.other, child: Text(l10n.cat_other)),
-              ],
+              items: AssetType.values.map((assetType) {
+                final label = AssetModel(
+                  id: '',
+                  title: '',
+                  type: assetType,
+                  quantity: 0,
+                  unitBuyPrice: 0,
+                  unitCurrentPrice: 0,
+                ).getTypeName(provider.appLanguage);
+                return DropdownMenuItem(value: assetType, child: Text(label));
+              }).toList(),
               onChanged: (val) {
                 if (val != null) setState(() => _selectedType = val);
               },

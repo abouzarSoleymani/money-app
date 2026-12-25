@@ -1,8 +1,16 @@
 enum AssetType {
   goldGram,
+  gold24k,
   goldMesghal,
   goldCoinEmami,
   goldCoinBahar,
+  goldCoinHalfQuarter,
+  silver,
+  copper,
+  platinum,
+  foreignCurrency,
+  stocks,
+  investmentFund,
   realEstate,
   vehicle,
   crypto,
@@ -42,12 +50,28 @@ class AssetModel {
     switch (type) {
       case AssetType.goldGram:
         return 'طلا (گرم ۱۸ عیار)';
+      case AssetType.gold24k:
+        return 'طلای ۲۴ عیار / شمش';
       case AssetType.goldMesghal:
         return 'طلا (مثقال)';
       case AssetType.goldCoinEmami:
         return 'سکه تمام امامی';
       case AssetType.goldCoinBahar:
         return 'سکه تمام بهار آزادی';
+      case AssetType.goldCoinHalfQuarter:
+        return 'نیم / ربع / گرمی سکه';
+      case AssetType.silver:
+        return 'نقره (گرم / شمش)';
+      case AssetType.copper:
+        return 'مس';
+      case AssetType.platinum:
+        return 'پلاتین';
+      case AssetType.foreignCurrency:
+        return 'ارز خارجی (دلار / یورو / ...)';
+      case AssetType.stocks:
+        return 'سهام و بورس';
+      case AssetType.investmentFund:
+        return 'صندوق سرمایه‌گذاری / سپرده';
       case AssetType.realEstate:
         return 'املاک و مستغلات';
       case AssetType.vehicle:
@@ -64,12 +88,28 @@ class AssetModel {
       switch (type) {
         case AssetType.goldGram:
           return 'Gold (18k Gram)';
+        case AssetType.gold24k:
+          return 'Gold (24k / Bullion)';
         case AssetType.goldMesghal:
           return 'Gold (Mesghal)';
         case AssetType.goldCoinEmami:
           return 'Emami Gold Coin';
         case AssetType.goldCoinBahar:
           return 'Bahar Azadi Gold Coin';
+        case AssetType.goldCoinHalfQuarter:
+          return 'Half / Quarter Gold Coin';
+        case AssetType.silver:
+          return 'Silver';
+        case AssetType.copper:
+          return 'Copper';
+        case AssetType.platinum:
+          return 'Platinum';
+        case AssetType.foreignCurrency:
+          return 'Foreign Currency (USD/EUR)';
+        case AssetType.stocks:
+          return 'Stocks & Equities';
+        case AssetType.investmentFund:
+          return 'Investment Fund / Deposit';
         case AssetType.realEstate:
           return 'Real Estate';
         case AssetType.vehicle:

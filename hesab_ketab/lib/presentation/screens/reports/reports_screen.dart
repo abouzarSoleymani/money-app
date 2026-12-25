@@ -381,27 +381,47 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      isPersian ? 'تغییر هزینه نسبت به ماه قبل:' : 'Month-over-Month Expense:',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                    ),
-                    Text(
-                      momDeltaPct == null
-                          ? (isPersian ? 'برای مقایسه، ماه قبل باید هزینه داشته باشد' : 'Needs previous month expense')
-                          : '${momDeltaPct >= 0 ? '+' : ''}${CurrencyFormatter.formatNumber(momDeltaPct, usePersianDigits: isPersian, decimalDigits: 1)}${isPersian ? '٪' : '%'}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: momDeltaPct == null
-                            ? (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight)
-                            : (momDeltaPct <= 0 ? AppColors.emerald : AppColors.coral),
+                child: momDeltaPct == null
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            isPersian ? 'تغییر هزینه نسبت به ماه قبل:' : 'Month-over-Month Expense:',
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            isPersian
+                                ? 'برای مقایسه، ماه قبل باید هزینه داشته باشد'
+                                : 'Needs previous month expense for comparison',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                            ),
+                          ),
+                        ],
+                      )
+                    : Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              isPersian ? 'تغییر هزینه نسبت به ماه قبل:' : 'Month-over-Month Expense:',
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${momDeltaPct >= 0 ? '+' : ''}${CurrencyFormatter.formatNumber(momDeltaPct, usePersianDigits: isPersian, decimalDigits: 1)}${isPersian ? '٪' : '%'}',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: momDeltaPct <= 0 ? AppColors.emerald : AppColors.coral,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
               ),
               const SizedBox(height: 20),
 

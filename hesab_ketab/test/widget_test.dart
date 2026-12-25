@@ -24,6 +24,9 @@ import 'package:hesab_ketab/data/models/planned_expense_model.dart';
 import 'package:hesab_ketab/l10n/app_localizations.dart';
 import 'package:hesab_ketab/providers/app_provider.dart';
 import 'package:hesab_ketab/presentation/screens/loans/loans_screen.dart';
+import 'package:hesab_ketab/presentation/screens/settings/settings_screen.dart';
+import 'package:hesab_ketab/presentation/screens/settings/backup_and_data_screen.dart';
+import 'package:hesab_ketab/presentation/widgets/bottom_sheets/new_account_sheet.dart';
 import 'package:hesab_ketab/presentation/widgets/app_date_picker_dialog.dart';
 import 'package:hesab_ketab/presentation/widgets/monthly_breakdown_sheet.dart';
 
@@ -997,6 +1000,106 @@ void main() {
       final fa = await AppLocalizations.delegate.load(const Locale('fa'));
       expect(fa.installmentNumber, 'قسط');
       expect(fa.installmentNumber.contains('شماره'), isFalse);
+    });
+
+    testWidgets('SettingsScreen navigates to BackupAndDataScreen submenu cleanly', (tester) async {
+      SharedPreferences.setMockInitialValues({'calendarType': 'jalali', 'appLanguage': 'fa'});
+      final storage = await StorageService.init();
+      final appProvider = AppProvider(storage);
+      final authProvider = AuthProvider(storage);
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: appProvider),
+            ChangeNotifierProvider.value(value: authProvider),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('fa'),
+            home: const SettingsScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final backupEntry = find.text('پشتیبان‌گیری، بازیابی و خروجی داده‌ها');
+      await tester.scrollUntilVisible(backupEntry, 300);
+      expect(backupEntry, findsOneWidget);
+
+      await tester.tap(backupEntry);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(BackupAndDataScreen), findsOneWidget);
+      expect(find.text('پشتیبان‌گیری و داده‌ها'), findsOneWidget);
+    });
+
+    test('IranianBankUtils detects all major Iranian banks accurately without prefix conflicts', () {
+      // Check uniqueness of prefixes and IBAN codes across registry
+      final seenPrefixes = <String>{};
+      final seenIbanCodes = <String>{};
+      for (final b in IranianBankUtils.banks) {
+        for (final p in b.cardPrefixes) {
+          expect(seenPrefixes.add(p), isTrue, reason: 'Duplicate card prefix $p');
+        }
+        for (final c in b.ibanBankCodes) {
+          expect(seenIbanCodes.add(c), isTrue, reason: 'Duplicate IBAN code $c');
+        }
+      }
+
+      expect(IranianBankUtils.detectBankFromCard('6037997412345678')?.id, 'melli');
+      expect(IranianBankUtils.detectBankFromCard('6104337812345678')?.id, 'mellat');
+      expect(IranianBankUtils.detectBankFromCard('6219861912345678')?.id, 'blu');
+      expect(IranianBankUtils.detectBankFromCard('6219861012345678')?.id, 'saman');
+      expect(IranianBankUtils.detectBankFromCard('5022291012345678')?.id, 'pasargad');
+      expect(IranianBankUtils.detectBankFromCard('6362141012345678')?.id, 'ayandeh');
+      expect(IranianBankUtils.detectBankFromCard('6063731012345678')?.id, 'mehr_iran');
+      expect(IranianBankUtils.detectBankFromCard('5041721012345678')?.id, 'resalat');
+
+      // IBAN detection
+      expect(IranianBankUtils.detectBankFromIban('IR120120000000123456789012')?.id, 'mellat');
+      expect(IranianBankUtils.detectBankFromIban('IR880170000000123456789012')?.id, 'melli');
+
+      // Card BIN takes precedence over IBAN (Blu Bank uses Saman Sheba code 056)
+      expect(
+        IranianBankUtils.detectBank(
+          cardNumber: '6219861912345678',
+          iban: 'IR990560000000000123456789',
+        )?.id,
+        'blu',
+      );
+    });
+
+    testWidgets('NewAccountSheet auto-detects bank name and badge as user types card prefix', (tester) async {
+      SharedPreferences.setMockInitialValues({'calendarType': 'jalali', 'appLanguage': 'fa'});
+      final storage = await StorageService.init();
+      final appProvider = AppProvider(storage);
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: appProvider),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('fa'),
+            home: const Scaffold(body: NewAccountSheet()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enter 6-digit Mellat BIN into card field
+      final cardField = find.ancestor(
+        of: find.byIcon(Icons.credit_card_rounded),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(cardField, '610433');
+      await tester.pumpAndSettle();
+
+      expect(find.text('بانک شناسایی‌شده: بانک ملت'), findsOneWidget);
     });
   });
 }
