@@ -8,17 +8,19 @@ import '../data/models/goal_model.dart';
 import '../data/models/asset_model.dart';
 import '../data/models/recurring_rule_model.dart';
 import '../data/models/planned_expense_model.dart';
+import '../data/models/credit_wallet_model.dart';
 import '../data/models/book_model.dart';
 import '../data/services/storage_service.dart';
 import '../data/services/google_drive_service.dart';
 import '../data/services/local_backup_service.dart';
+import '../data/services/notification_service.dart';
 import '../core/utils/financial_math.dart';
 import '../core/utils/jalali_engine.dart';
 
 class AppProvider extends ChangeNotifier {
   final StorageService _storageService;
   late final GoogleDriveService _googleDriveService;
-  final LocalBackupService _localBackupService = LocalBackupService();
+  late final LocalBackupService _localBackupService;
 
   bool _isDarkMode = true;
   bool _hasCompletedOnboarding = true;
@@ -61,6 +63,8 @@ class AppProvider extends ChangeNotifier {
   List<AssetModel> _assets = [];
   List<RecurringRuleModel> _recurringRules = [];
   List<PlannedExpenseModel> _plannedExpenses = [];
+  List<CreditWalletModel> _creditWallets = [];
+  List<CreditPurchasePlan> _creditPlans = [];
 
   // Filter state for transactions
   String _searchQuery = '';
@@ -68,8 +72,13 @@ class AppProvider extends ChangeNotifier {
   TransactionType? _selectedTypeFilter;
   JalaliDate _selectedCalendarMonth = JalaliDate.now();
 
-  AppProvider(this._storageService, [GoogleDriveService? googleDriveService]) {
+  AppProvider(
+    this._storageService, [
+    GoogleDriveService? googleDriveService,
+    LocalBackupService? localBackupService,
+  ]) {
     _googleDriveService = googleDriveService ?? GoogleDriveService(_storageService.prefs);
+    _localBackupService = localBackupService ?? LocalBackupService();
     _loadState();
     checkAndRunScheduledGoogleDriveBackup();
   }
@@ -115,6 +124,18 @@ class AppProvider extends ChangeNotifier {
   List<PlannedExpenseModel> get duePlannedExpenses => plannedExpenses
       .where((p) => p.isDueForReminder())
       .toList();
+  List<CreditWalletModel> get creditWallets => List.unmodifiable(
+        _creditWallets.where((w) => w.bookId == _activeBookId || (w.bookId.isEmpty && _activeBookId == 'book_default')).toList(),
+      );
+  List<CreditPurchasePlan> get creditPlans => List.unmodifiable(
+        _creditPlans
+            .where((p) => p.bookId == _activeBookId || (p.bookId.isEmpty && _activeBookId == 'book_default'))
+            .toList()
+          ..sort((a, b) => a.nextDueDate.compareTo(b.nextDueDate)),
+      );
+  double get totalCreditUsed => creditWallets.fold(0.0, (acc, w) => acc + w.usedCredit);
+  double get totalCreditLimit => creditWallets.fold(0.0, (acc, w) => acc + w.creditLimit);
+  double get totalAvailableCredit => creditWallets.fold(0.0, (acc, w) => acc + w.availableCredit);
   double get currentMonthPlannedExpenseTotal {
     final nowJ = JalaliDate.now();
     return plannedExpenses
@@ -185,14 +206,15 @@ class AppProvider extends ChangeNotifier {
         .fold(0.0, (acc, a) => acc + convertToBaseCurrency(a.balance, a.currency));
   }
 
-  // Net Worth (Liquid Balance + Net Assets + Receivables - Payables - Loans)
+  // Net Worth (Liquid Balance + Net Assets + Receivables - Payables - Loans - CreditUsed)
   double get netWorth {
     double liquid = totalLiquidBalance;
     double assetsVal = totalAssetsValue;
     double receivable = totalDebtsReceivable;
     double payable = totalDebtsPayable;
     double loansDebt = loans.fold(0.0, (acc, l) => acc + l.remainingDebt);
-    return liquid + assetsVal + receivable - payable - loansDebt;
+    double creditDebt = totalCreditUsed;
+    return liquid + assetsVal + receivable - payable - loansDebt - creditDebt;
   }
 
   double get totalAssetsValue {
@@ -389,6 +411,16 @@ class AppProvider extends ChangeNotifier {
             .toList() ??
         [];
 
+    _creditWallets = (data['creditWallets'] as List<dynamic>?)
+            ?.map((e) => CreditWalletModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _creditPlans = (data['creditPlans'] as List<dynamic>?)
+            ?.map((e) => CreditPurchasePlan.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
     _materializeDueRecurringRules(persistChanges: true);
     notifyListeners();
   }
@@ -406,6 +438,8 @@ class AppProvider extends ChangeNotifier {
       'assets': _assets.map((e) => e.toJson()).toList(),
       'recurringRules': _recurringRules.map((e) => e.toJson()).toList(),
       'plannedExpenses': _plannedExpenses.map((e) => e.toJson()).toList(),
+      'creditWallets': _creditWallets.map((e) => e.toJson()).toList(),
+      'creditPlans': _creditPlans.map((e) => e.toJson()).toList(),
     };
     await _storageService.saveAppData(data);
   }
@@ -449,15 +483,32 @@ class AppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _syncNotifications() {
+    NotificationService.instance.syncScheduledReminders(
+      loans: _loans,
+      plannedExpenses: _plannedExpenses,
+      creditWallets: _creditWallets,
+      creditPlans: _creditPlans,
+      loanNotificationsEnabled: _isLoanNotificationEnabled,
+      loanLeadDays: _loanNotificationLeadDays,
+      isPersian: _appLanguage == 'fa',
+    );
+  }
+
   void setLoanNotificationsEnabled(bool enabled) {
     _isLoanNotificationEnabled = enabled;
     _persistSettings();
+    if (enabled) {
+      NotificationService.instance.requestPermissions();
+    }
+    _syncNotifications();
     notifyListeners();
   }
 
   void setLoanNotificationLeadDays(int days) {
     _loanNotificationLeadDays = days;
     _persistSettings();
+    _syncNotifications();
     notifyListeners();
   }
 
@@ -634,6 +685,7 @@ class AppProvider extends ChangeNotifier {
         : item;
     _plannedExpenses.add(scoped);
     await _persist();
+    _syncNotifications();
     notifyListeners();
   }
 
@@ -642,6 +694,7 @@ class AppProvider extends ChangeNotifier {
     if (idx != -1) {
       _plannedExpenses[idx] = item;
       await _persist();
+      _syncNotifications();
       notifyListeners();
     }
   }
@@ -649,6 +702,7 @@ class AppProvider extends ChangeNotifier {
   Future<void> deletePlannedExpense(String id) async {
     _plannedExpenses.removeWhere((p) => p.id == id);
     await _persist();
+    _syncNotifications();
     notifyListeners();
   }
 
@@ -676,6 +730,7 @@ class AppProvider extends ChangeNotifier {
     }
     _plannedExpenses[idx] = item.copyWith(isCompleted: true);
     await _persist();
+    _syncNotifications();
     notifyListeners();
   }
 
@@ -855,6 +910,234 @@ class AppProvider extends ChangeNotifier {
     }
   }
 
+  // --- Credit Wallets & BNPL (SnappPay / DigiPay / TorobPay / Tapsi) ---
+  Future<void> addCreditWallet(CreditWalletModel wallet) async {
+    final scoped = (wallet.bookId.isEmpty || wallet.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? wallet.copyWith(bookId: _activeBookId)
+        : wallet;
+    _creditWallets.add(scoped);
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> updateCreditWallet(CreditWalletModel wallet) async {
+    final idx = _creditWallets.indexWhere((w) => w.id == wallet.id);
+    if (idx != -1) {
+      _creditWallets[idx] = wallet;
+      await _persist();
+      _syncNotifications();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteCreditWallet(String walletId) async {
+    _creditWallets.removeWhere((w) => w.id == walletId);
+    _creditPlans.removeWhere((p) => p.walletId == walletId);
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> recordCreditPurchase({
+    required String walletId,
+    required String title,
+    required double totalAmount,
+    required int installmentsCount,
+    required String categoryId,
+    String? firstInstallmentBankAccountId,
+    DateTime? date,
+  }) async {
+    final wIdx = _creditWallets.indexWhere((w) => w.id == walletId);
+    if (wIdx == -1 || totalAmount <= 0) return;
+
+    final wallet = _creditWallets[wIdx];
+    final txDate = date ?? DateTime.now();
+    final safeInstallments = installmentsCount < 1 ? 1 : installmentsCount;
+    final hasUpfrontFirst = safeInstallments > 1 &&
+        firstInstallmentBankAccountId != null &&
+        firstInstallmentBankAccountId.isNotEmpty;
+    final perInstallment = totalAmount / safeInstallments;
+    final creditDebtAdded = hasUpfrontFirst ? (totalAmount - perInstallment) : totalAmount;
+
+    _creditWallets[wIdx] = wallet.copyWith(
+      usedCredit: wallet.usedCredit + creditDebtAdded,
+    );
+
+    if (hasUpfrontFirst) {
+      _updateAccountBalance(firstInstallmentBankAccountId, -perInstallment);
+    }
+
+    final plan = CreditPurchasePlan(
+      id: 'cplan_${DateTime.now().millisecondsSinceEpoch}',
+      walletId: wallet.id,
+      title: title,
+      totalAmount: totalAmount,
+      totalInstallments: safeInstallments,
+      paidInstallments: hasUpfrontFirst ? 1 : 0,
+      createdAt: txDate,
+      nextDueDate: wallet.computeNextDueDate(txDate, monthOffset: 1),
+      bookId: wallet.bookId,
+    );
+    _creditPlans.add(plan);
+
+    final tx = TransactionModel(
+      id: 'tx_credit_${DateTime.now().millisecondsSinceEpoch}',
+      type: TransactionType.expense,
+      amount: totalAmount,
+      accountId: '',
+      categoryId: categoryId,
+      date: txDate,
+      jalaliDate: JalaliDate.fromDateTime(txDate).formatShort(),
+      description: '$title (${wallet.name})',
+      bookId: wallet.bookId,
+    );
+    _transactions.add(tx);
+
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> settleCreditInstallment({
+    required String walletId,
+    String? planId,
+    required double amount,
+    required String fromBankAccountId,
+  }) async {
+    final wIdx = _creditWallets.indexWhere((w) => w.id == walletId);
+    if (wIdx == -1 || amount <= 0) return;
+
+    final wallet = _creditWallets[wIdx];
+    final payAmount = amount > wallet.usedCredit && wallet.usedCredit > 0 ? wallet.usedCredit : amount;
+
+    if (fromBankAccountId.isNotEmpty) {
+      _updateAccountBalance(fromBankAccountId, -payAmount);
+    }
+
+    _creditWallets[wIdx] = wallet.copyWith(
+      usedCredit: (wallet.usedCredit - payAmount).clamp(0.0, double.infinity),
+    );
+
+    if (planId != null) {
+      final pIdx = _creditPlans.indexWhere((p) => p.id == planId);
+      if (pIdx != -1) {
+        final plan = _creditPlans[pIdx];
+        if (!plan.isFullyPaid) {
+          int advance = 0;
+          if (payAmount >= plan.remainingAmount - 0.01) {
+            advance = plan.remainingInstallments;
+          } else if (plan.installmentAmount > 0 && payAmount >= plan.installmentAmount - 0.01) {
+            advance = (payAmount / plan.installmentAmount).floor().clamp(1, plan.remainingInstallments);
+          }
+          if (advance > 0) {
+            final nextPaid = (plan.paidInstallments + advance).clamp(0, plan.totalInstallments);
+            _creditPlans[pIdx] = plan.copyWith(
+              paidInstallments: nextPaid,
+              nextDueDate: wallet.computeNextDueDate(plan.nextDueDate, monthOffset: advance),
+            );
+          }
+        }
+      }
+    }
+
+    final now = DateTime.now();
+    _transactions.add(
+      TransactionModel(
+        id: 'tx_csettle_${now.millisecondsSinceEpoch}',
+        type: TransactionType.transfer,
+        amount: payAmount,
+        accountId: fromBankAccountId,
+        targetAccountId: wallet.id,
+        categoryId: 'cat_transfer',
+        date: now,
+        jalaliDate: JalaliDate.fromDateTime(now).formatShort(),
+        description: '${_appLanguage == 'fa' ? 'تسویه اعتبار' : 'Credit Settlement'}: ${wallet.name}',
+        bookId: wallet.bookId,
+      ),
+    );
+
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> settleFullWalletStatement({
+    required String walletId,
+    required String fromBankAccountId,
+  }) async {
+    final wIdx = _creditWallets.indexWhere((w) => w.id == walletId);
+    if (wIdx == -1) return;
+    final wallet = _creditWallets[wIdx];
+    if (wallet.usedCredit <= 0) return;
+
+    final payAmount = wallet.usedCredit;
+    if (fromBankAccountId.isNotEmpty) {
+      _updateAccountBalance(fromBankAccountId, -payAmount);
+    }
+
+    _creditWallets[wIdx] = wallet.copyWith(usedCredit: 0.0);
+    for (int i = 0; i < _creditPlans.length; i++) {
+      if (_creditPlans[i].walletId == walletId && !_creditPlans[i].isFullyPaid) {
+        _creditPlans[i] = _creditPlans[i].copyWith(
+          paidInstallments: _creditPlans[i].totalInstallments,
+        );
+      }
+    }
+
+    final now = DateTime.now();
+    _transactions.add(
+      TransactionModel(
+        id: 'tx_cfull_${now.millisecondsSinceEpoch}',
+        type: TransactionType.transfer,
+        amount: payAmount,
+        accountId: fromBankAccountId,
+        targetAccountId: wallet.id,
+        categoryId: 'cat_transfer',
+        date: now,
+        jalaliDate: JalaliDate.fromDateTime(now).formatShort(),
+        description: '${_appLanguage == 'fa' ? 'تسویه کامل صورت‌حساب' : 'Full Credit Settlement'}: ${wallet.name}',
+        bookId: wallet.bookId,
+      ),
+    );
+
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+
+  /// Directly sets paid installment count on a credit purchase plan (for interactive
+  /// schedule toggling: mark paid or unmark/undo), updating wallet usedCredit & nextDueDate.
+  Future<void> setCreditPlanPaidInstallments(String planId, int paidInstallments) async {
+    final pIdx = _creditPlans.indexWhere((p) => p.id == planId);
+    if (pIdx == -1) return;
+    final plan = _creditPlans[pIdx];
+    final clamped = paidInstallments.clamp(0, plan.totalInstallments);
+    if (clamped == plan.paidInstallments) return;
+
+    final wIdx = _creditWallets.indexWhere((w) => w.id == plan.walletId);
+    final delta = clamped - plan.paidInstallments;
+
+    DateTime nextDue = plan.nextDueDate;
+    if (wIdx != -1) {
+      final wallet = _creditWallets[wIdx];
+      final updatedUsed = (wallet.usedCredit - (delta * plan.installmentAmount))
+          .clamp(0.0, wallet.creditLimit > 0 ? wallet.creditLimit * 10 : double.infinity);
+      _creditWallets[wIdx] = wallet.copyWith(usedCredit: updatedUsed);
+      nextDue = wallet.computeNextDueDate(plan.createdAt, monthOffset: clamped == 0 ? 1 : clamped);
+    }
+
+    _creditPlans[pIdx] = plan.copyWith(
+      paidInstallments: clamped,
+      nextDueDate: nextDue,
+    );
+
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
   // --- Loans ---
   Future<void> addLoan(LoanModel loan) async {
     final scopedLoan = (loan.bookId.isEmpty || loan.bookId == 'book_default') && _activeBookId != 'book_default'
@@ -862,6 +1145,7 @@ class AppProvider extends ChangeNotifier {
         : loan;
     _loans.add(scopedLoan);
     await _persist();
+    _syncNotifications();
     notifyListeners();
   }
 
@@ -870,6 +1154,7 @@ class AppProvider extends ChangeNotifier {
     if (idx != -1) {
       _loans[idx] = loan;
       await _persist();
+      _syncNotifications();
       notifyListeners();
     }
   }
@@ -877,6 +1162,7 @@ class AppProvider extends ChangeNotifier {
   Future<void> deleteLoan(String loanId) async {
     _loans.removeWhere((l) => l.id == loanId);
     await _persist();
+    _syncNotifications();
     notifyListeners();
   }
 
@@ -894,6 +1180,7 @@ class AppProvider extends ChangeNotifier {
           _updateAccountBalance(targetAccountId, -l.installmentAmount);
         }
         await _persist();
+        _syncNotifications();
         notifyListeners();
       }
     }
@@ -909,6 +1196,7 @@ class AppProvider extends ChangeNotifier {
     if (clamped == l.paidInstallments) return;
     _loans[idx] = l.copyWith(paidInstallments: clamped);
     await _persist();
+    _syncNotifications();
     notifyListeners();
   }
 
@@ -1093,10 +1381,51 @@ class AppProvider extends ChangeNotifier {
     return result;
   }
 
-  Future<void> checkAndRunScheduledGoogleDriveBackup() async {
-    if (_googleDriveService.isBackupDue()) {
-      // Scheduled background check
+  Future<GoogleDriveBackupResult?> checkAndRunScheduledGoogleDriveBackup() async {
+    if (!_googleDriveService.isBackupDue()) return null;
+    try {
+      final result = await _googleDriveService.runScheduledBackupIfDue(
+        appDataJson: exportBackup(),
+      );
+      if (result != null && result.success) {
+        notifyListeners();
+      }
+      return result;
+    } catch (_) {
+      return null;
     }
+  }
+
+  /// Lists backup files stored on Google Drive when an API access token is configured.
+  Future<List<Map<String, dynamic>>> listDriveApiBackups() async {
+    final token = _googleDriveService.apiAccessToken;
+    if (token == null || token.isEmpty) return [];
+    return await _googleDriveService.listDriveApiBackups(token);
+  }
+
+  /// Downloads and validates a specific Google Drive backup file for restore preview.
+  Future<GoogleDriveRestoreResult> previewDriveApiBackup(
+    String fileId, {
+    String? fileName,
+  }) async {
+    final token = _googleDriveService.apiAccessToken;
+    if (token == null || token.isEmpty) {
+      return GoogleDriveRestoreResult(
+        success: false,
+        message: 'توکن دسترسی گوگل درایو تنظیم نشده است.',
+      );
+    }
+    final content = await _googleDriveService.downloadDriveApiFile(token, fileId);
+    if (content == null || content.isEmpty) {
+      return GoogleDriveRestoreResult(
+        success: false,
+        message: 'خطا در دانلود فایل از گوگل درایو.',
+      );
+    }
+    return _googleDriveService.parseAndValidateBackupContent(
+      content,
+      fileName: fileName,
+    );
   }
 
   Future<bool> restoreFromGoogleDrive() async {

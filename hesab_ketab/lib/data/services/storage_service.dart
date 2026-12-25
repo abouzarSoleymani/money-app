@@ -201,6 +201,27 @@ class StorageService {
           return false;
         }
         expectedChecksum = decoded['checksum'] as String?;
+
+        // Handle legacy double-wrapped payloads gracefully
+        try {
+          final maybeInner = json.decode(rawData);
+          if (maybeInner is Map<String, dynamic> &&
+              maybeInner.containsKey('data') &&
+              !maybeInner.containsKey('accounts') &&
+              !maybeInner.containsKey('transactions')) {
+            if (expectedChecksum != null && expectedChecksum.isNotEmpty) {
+              if (expectedChecksum != CryptoUtils.calculateChecksum(rawData)) {
+                return false;
+              }
+            }
+            final innerData = maybeInner['data'];
+            rawData = innerData is String ? innerData : json.encode(innerData);
+            expectedChecksum = maybeInner['checksum'] as String?;
+            if (!decoded.containsKey('settings') && maybeInner['settings'] != null) {
+              decoded['settings'] = maybeInner['settings'];
+            }
+          }
+        } catch (_) {}
       } else if (decoded.containsKey('accounts') || decoded.containsKey('transactions')) {
         // Direct unencapsulated app data
         rawData = json.encode(decoded);

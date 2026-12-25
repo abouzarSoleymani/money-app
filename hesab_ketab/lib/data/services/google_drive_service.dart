@@ -133,8 +133,18 @@ class GoogleDriveService {
   static const String _prefKeyApiToken = 'gdrive_api_access_token';
 
   final SharedPreferences _prefs;
+  final http.Client _httpClient;
+  final Future<Directory> Function()? baseDirProvider;
+  final Future<Directory> Function()? tempDirProvider;
+  final Future<void> Function(List<XFile> files, {String? subject, String? text})? shareHandler;
 
-  GoogleDriveService(this._prefs);
+  GoogleDriveService(
+    this._prefs, {
+    http.Client? httpClient,
+    this.baseDirProvider,
+    this.tempDirProvider,
+    this.shareHandler,
+  }) : _httpClient = httpClient ?? http.Client();
 
   GoogleDriveBackupFrequency get frequency {
     final raw = _prefs.getString(_prefKeyFrequency);
@@ -188,20 +198,38 @@ class GoogleDriveService {
     return DateTime.now().difference(last) >= duration;
   }
 
+  /// Normalizes either raw app JSON or a `StorageService.exportBackup()` envelope
+  /// into `(rawDataJson, rawSettings)` so we never double-wrap `data`.
+  ({String rawData, dynamic settings}) _unwrapAppData(String appDataJson) {
+    try {
+      final decoded = json.decode(appDataJson);
+      if (decoded is Map<String, dynamic> && decoded.containsKey('data')) {
+        final inner = decoded['data'];
+        final rawData = inner is String ? inner : json.encode(inner);
+        return (rawData: rawData, settings: decoded['settings']);
+      }
+    } catch (_) {}
+    return (rawData: appDataJson, settings: null);
+  }
+
   /// Exports backup to both persistent app documents directory and temporary directory,
   /// saves metadata & snapshot locally, uploads to Google Drive REST API if token available,
-  /// and opens native share sheet so user can upload directly to Google Drive ("Save to Drive").
+  /// and opens native share sheet only when direct API upload was not performed (or requested).
   Future<GoogleDriveBackupResult> uploadBackupAndShare({
     required String appDataJson,
     String? accountEmail,
+    bool shareIfDirectUploaded = false,
+    bool openShareSheet = true,
   }) async {
     try {
       final now = DateTime.now();
-      final checksum = CryptoUtils.calculateChecksum(appDataJson);
-      final dateSlug = '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}';
+      final unwrapped = _unwrapAppData(appDataJson);
+      final rawDataJson = unwrapped.rawData;
+      final checksum = CryptoUtils.calculateChecksum(rawDataJson);
+      final dateSlug = '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}${now.second.toString().padLeft(2, '0')}';
       final fileName = 'hesabketab_backup_$dateSlug.json';
 
-      final package = {
+      final package = <String, dynamic>{
         'app': 'HesabKetab',
         'version': '1.0.0',
         'timestamp': now.toIso8601String(),
@@ -209,36 +237,46 @@ class GoogleDriveService {
         'cloudProvider': 'GoogleDrive',
         'account': accountEmail ?? linkedAccountEmail ?? 'Google Account',
         'destination': 'Google Drive / HesabKetab_Backups',
-        'data': appDataJson,
+        'data': rawDataJson,
+        if (unwrapped.settings != null) 'settings': unwrapped.settings,
       };
 
       final packageString = const JsonEncoder.withIndent('  ').convert(package);
       final byteLength = utf8.encode(packageString).length;
 
       // 1. Write file to persistent app documents directory
-      final docsDir = await getApplicationDocumentsDirectory();
+      final docsDir = baseDirProvider != null
+          ? await baseDirProvider!()
+          : await getApplicationDocumentsDirectory();
       final backupDir = Directory('${docsDir.path}/HesabKetab_Backups');
       if (!await backupDir.exists()) {
         await backupDir.create(recursive: true);
       }
-      final persistentFile = File('${backupDir.path}/$fileName');
+      var persistentFile = File('${backupDir.path}/$fileName');
+      var finalFileName = fileName;
+      if (await persistentFile.exists()) {
+        finalFileName = 'hesabketab_backup_${dateSlug}_${now.millisecond.toString().padLeft(3, '0')}.json';
+        persistentFile = File('${backupDir.path}/$finalFileName');
+      }
       await persistentFile.writeAsString(packageString, flush: true);
 
       // 2. Also write file to temporary directory for share provider
-      final tempDir = await getTemporaryDirectory();
-      final tempFile = File('${tempDir.path}/$fileName');
+      final tempDir = tempDirProvider != null
+          ? await tempDirProvider!()
+          : await getTemporaryDirectory();
+      final tempFile = File('${tempDir.path}/$finalFileName');
       await tempFile.writeAsString(packageString, flush: true);
 
       // 3. Save metadata and payload snapshot in SharedPreferences
       await _prefs.setString(_prefKeyLastBackup, now.toIso8601String());
       await _prefs.setString(_prefKeyLastChecksum, checksum);
-      await _prefs.setString(_prefKeyLastFileName, fileName);
+      await _prefs.setString(_prefKeyLastFileName, finalFileName);
       await _prefs.setString(_prefKeyLatestBackupPayload, packageString);
 
       // 4. Update backup history
       List<String> backupHistory = _prefs.getStringList(_prefKeyDriveBackups) ?? [];
       final backupRecord = json.encode({
-        'fileName': fileName,
+        'fileName': finalFileName,
         'filePath': persistentFile.path,
         'timestamp': now.toIso8601String(),
         'checksum': checksum,
@@ -253,30 +291,49 @@ class GoogleDriveService {
 
       // 5. If Google Drive REST API access token is present, upload silently to Drive
       bool directUploaded = false;
+      bool unauthorized = false;
       final token = apiAccessToken;
       if (token != null && token.isNotEmpty) {
         final apiResult = await uploadDirectToDriveApi(
           accessToken: token,
-          fileName: fileName,
+          fileName: finalFileName,
           packageJson: packageString,
         );
         directUploaded = apiResult['success'] == true;
+        unauthorized = apiResult['unauthorized'] == true;
       }
 
-      // 6. Trigger native share sheet with file (user selects "Save to Drive" / "ذخیره در درایو")
-      final xFile = XFile(tempFile.path, mimeType: 'application/json', name: fileName);
-      await Share.shareXFiles(
-        [xFile],
-        subject: 'پشتیبان گوگل درایو حساب‌کتاب',
-        text: 'فایل پشتیبان رمزنگاری‌شده حساب‌کتاب جهت ذخیره در Google Drive',
-      );
+      // 6. Trigger native share sheet only if not directly uploaded (or explicitly requested)
+      if (openShareSheet && (!directUploaded || shareIfDirectUploaded)) {
+        final xFile = XFile(tempFile.path, mimeType: 'application/json', name: finalFileName);
+        if (shareHandler != null) {
+          await shareHandler!(
+            [xFile],
+            subject: 'پشتیبان گوگل درایو حساب‌کتاب',
+            text: 'فایل پشتیبان رمزنگاری‌شده حساب‌کتاب جهت ذخیره در Google Drive',
+          );
+        } else {
+          await Share.shareXFiles(
+            [xFile],
+            subject: 'پشتیبان گوگل درایو حساب‌کتاب',
+            text: 'فایل پشتیبان رمزنگاری‌شده حساب‌کتاب جهت ذخیره در Google Drive',
+          );
+        }
+      }
+
+      final String resultMessage;
+      if (directUploaded) {
+        resultMessage = 'فایل پشتیبان با موفقیت مستقیماً در حساب گوگل درایو شما ذخیره شد.';
+      } else if (unauthorized) {
+        resultMessage = 'توکن گوگل درایو منقضی یا نامعتبر است؛ فایل از طریق منوی اشتراک‌گذاری آماده شد.';
+      } else {
+        resultMessage = 'فایل پشتیبان ایجاد شد. از منوی اشتراک، گزینه «Save to Drive» (ذخیره در درایو) را انتخاب فرمایید.';
+      }
 
       return GoogleDriveBackupResult(
         success: true,
-        message: directUploaded
-            ? 'فایل پشتیبان با موفقیت مستقیماً در حساب گوگل درایو شما ذخیره شد.'
-            : 'فایل پشتیبان ایجاد شد. از منوی اشتراک، گزینه «Save to Drive» (ذخیره در درایو) را انتخاب فرمایید.',
-        fileName: fileName,
+        message: resultMessage,
+        fileName: finalFileName,
         filePath: persistentFile.path,
         checksum: checksum,
         timestamp: now,
@@ -289,6 +346,19 @@ class GoogleDriveService {
         message: 'خطا در ایجاد یا اشتراک فایل پشتیبان: $e',
       );
     }
+  }
+
+  /// Runs a silent scheduled backup when `isBackupDue()` is true.
+  /// Never opens the OS Share Sheet.
+  Future<GoogleDriveBackupResult?> runScheduledBackupIfDue({
+    required String appDataJson,
+  }) async {
+    if (!isBackupDue()) return null;
+    return uploadBackupAndShare(
+      appDataJson: appDataJson,
+      accountEmail: linkedAccountEmail,
+      openShareSheet: false,
+    );
   }
 
   /// Directly uploads file to Google Drive REST API via multipart upload
@@ -316,7 +386,7 @@ class GoogleDriveService {
         ..write(packageJson)
         ..write('\r\n--$boundary--\r\n');
 
-      final response = await http.post(
+      final response = await _httpClient.post(
         uri,
         headers: {
           'Authorization': 'Bearer $accessToken',
@@ -328,8 +398,19 @@ class GoogleDriveService {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final decoded = json.decode(response.body);
         return {'success': true, 'fileId': decoded['id'], 'name': decoded['name']};
+      } else if (response.statusCode == 401) {
+        return {
+          'success': false,
+          'unauthorized': true,
+          'statusCode': 401,
+          'error': 'Unauthorized (401): Access token expired or invalid.',
+        };
       } else {
-        return {'success': false, 'error': 'Status ${response.statusCode}: ${response.body}'};
+        return {
+          'success': false,
+          'statusCode': response.statusCode,
+          'error': 'Status ${response.statusCode}: ${response.body}',
+        };
       }
     } catch (e) {
       return {'success': false, 'error': e.toString()};
@@ -340,7 +421,7 @@ class GoogleDriveService {
   Future<List<Map<String, dynamic>>> listDriveApiBackups(String accessToken) async {
     try {
       final uri = Uri.parse("https://www.googleapis.com/drive/v3/files?q=name contains 'hesabketab_backup' and trashed = false&fields=files(id, name, size, createdTime, md5Checksum)&orderBy=createdTime desc");
-      final response = await http.get(
+      final response = await _httpClient.get(
         uri,
         headers: {'Authorization': 'Bearer $accessToken'},
       );
@@ -361,7 +442,7 @@ class GoogleDriveService {
   Future<String?> downloadDriveApiFile(String accessToken, String fileId) async {
     try {
       final uri = Uri.parse('https://www.googleapis.com/drive/v3/files/$fileId?alt=media');
-      final response = await http.get(
+      final response = await _httpClient.get(
         uri,
         headers: {'Authorization': 'Bearer $accessToken'},
       );
@@ -470,6 +551,29 @@ class GoogleDriveService {
       rawDataString = dataField is String ? dataField : json.encode(dataField);
       fileChecksum = decoded['checksum'] as String?;
       backupTimestamp = decoded['timestamp'] as String?;
+
+      // Handle legacy double-wrapped backups gracefully
+      try {
+        final maybeInner = json.decode(rawDataString);
+        if (maybeInner is Map<String, dynamic> &&
+            maybeInner.containsKey('data') &&
+            !maybeInner.containsKey('accounts') &&
+            !maybeInner.containsKey('transactions')) {
+          final innerData = maybeInner['data'];
+          final innerRaw = innerData is String ? innerData : json.encode(innerData);
+          if (fileChecksum != null && fileChecksum.isNotEmpty) {
+            final outerCalc = CryptoUtils.calculateChecksum(rawDataString);
+            if (outerCalc != fileChecksum) {
+              return GoogleDriveRestoreResult(
+                success: false,
+                message: 'خطای اعتبارسنجی: اطلاعات پشتیبان تغییر یافته یا ناقص است (Checksum Mismatch).',
+              );
+            }
+          }
+          rawDataString = innerRaw;
+          fileChecksum = maybeInner['checksum'] as String?;
+        }
+      } catch (_) {}
     } else if (decoded.containsKey('accounts') || decoded.containsKey('transactions')) {
       rawDataString = content;
     } else {

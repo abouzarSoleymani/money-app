@@ -37,8 +37,14 @@ class LocalBackupSaveResult {
 
 class LocalBackupService {
   final Future<Directory> Function()? baseDirProvider;
+  final Future<Directory> Function()? tempDirProvider;
+  final Future<void> Function(List<XFile> files, {String? subject, String? text})? shareHandler;
 
-  LocalBackupService({this.baseDirProvider});
+  LocalBackupService({
+    this.baseDirProvider,
+    this.tempDirProvider,
+    this.shareHandler,
+  });
 
   Future<Directory> _getBackupDirectory() async {
     final baseDir = baseDirProvider != null
@@ -54,15 +60,23 @@ class LocalBackupService {
   String _generateFileName([DateTime? now]) {
     final dt = now ?? DateTime.now();
     final slug =
-        '${dt.year}${dt.month.toString().padLeft(2, '0')}${dt.day.toString().padLeft(2, '0')}_${dt.hour.toString().padLeft(2, '0')}${dt.minute.toString().padLeft(2, '0')}${dt.second.toString().padLeft(2, '0')}';
+        '${dt.year}${dt.month.toString().padLeft(2, '0')}${dt.day.toString().padLeft(2, '0')}_${dt.hour.toString().padLeft(2, '0')}${dt.minute.toString().padLeft(2, '0')}${dt.second.toString().padLeft(2, '0')}_${dt.millisecond.toString().padLeft(3, '0')}';
     return 'hesabketab_local_$slug.json';
   }
 
   /// Writes a backup JSON file into the app's local `HesabKetab_Backups` archive directory.
+  /// Guarantees a unique filename even when called multiple times within the same millisecond.
   Future<LocalBackupFileInfo> saveBackupToLocalArchive(String backupJson) async {
     final backupDir = await _getBackupDirectory();
-    final fileName = _generateFileName();
-    final file = File('${backupDir.path}/$fileName');
+    var fileName = _generateFileName();
+    var file = File('${backupDir.path}/$fileName');
+    var suffix = 1;
+    while (await file.exists()) {
+      final base = fileName.substring(0, fileName.length - 5);
+      fileName = '${base}_$suffix.json';
+      file = File('${backupDir.path}/$fileName');
+      suffix++;
+    }
     await file.writeAsString(backupJson, flush: true);
     final stat = await file.stat();
     return LocalBackupFileInfo(
@@ -117,21 +131,35 @@ class LocalBackupService {
     String? text,
   }) async {
     final fileName = _generateFileName();
-    final tempDir = await getTemporaryDirectory();
+    final tempDir = tempDirProvider != null
+        ? await tempDirProvider!()
+        : await getTemporaryDirectory();
     final tempFile = File('${tempDir.path}/$fileName');
     await tempFile.writeAsString(backupJson, flush: true);
     final stat = await tempFile.stat();
-    await Share.shareXFiles(
-      [XFile(tempFile.path, mimeType: 'application/json', name: fileName)],
-      subject: subject,
-      text: text,
-    );
+    final files = [XFile(tempFile.path, mimeType: 'application/json', name: fileName)];
+    if (shareHandler != null) {
+      await shareHandler!(files, subject: subject, text: text);
+    } else {
+      await Share.shareXFiles(files, subject: subject, text: text);
+    }
     return LocalBackupFileInfo(
       fileName: fileName,
       filePath: tempFile.path,
       modifiedAt: stat.modified,
       sizeBytes: stat.size,
     );
+  }
+
+  /// Reads the raw JSON content of a local backup file, returning null if missing/unreadable.
+  Future<String?> readLocalBackup(String filePath) async {
+    try {
+      final file = File(filePath);
+      if (!await file.exists()) return null;
+      return await file.readAsString();
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Lists all `.json` backup files stored in the local `HesabKetab_Backups` directory, newest first.
