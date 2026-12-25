@@ -50,7 +50,8 @@ class _ManageCategoriesSheetState extends State<ManageCategoriesSheet> with Sing
     );
     bool isExpense = existing?.isExpense ?? (_tabController.index == 0);
     int selectedColor = existing?.colorValue ?? _availableColors[0];
-    int selectedIconCode = existing?.iconCodePoint ?? IconHelper.availableIcons.keys.first;
+    int selectedIconCode = existing?.iconCodePoint ?? IconHelper.library.first.codePoint;
+    String iconQuery = '';
 
     showModalBottomSheet(
       context: context,
@@ -237,52 +238,102 @@ class _ManageCategoriesSheetState extends State<ManageCategoriesSheet> with Sing
                       ),
                       const SizedBox(height: 16),
 
-                      // Icon Picker Grid
-                      Text(
-                        'انتخاب نماد و آیکون',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                        ),
+                      // Icon Picker Grid with Search
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'انتخاب نماد و آیکون (${CurrencyFormatter.formatDigits(IconHelper.library.length, usePersianDigits: true)})',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: Color(selectedColor).withOpacity(0.18),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              IconHelper.getIcon(selectedIconCode),
+                              size: 20,
+                              color: Color(selectedColor),
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 8),
-                      Container(
-                        height: 110,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: isDark ? AppColors.darkElevated : AppColors.lightElevated,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                      TextField(
+                        decoration: InputDecoration(
+                          isDense: true,
+                          hintText: 'جستجوی آیکون (مثلاً غذا، سفر، بانک، ورزش...)',
+                          prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         ),
-                        child: GridView.builder(
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 6,
-                            crossAxisSpacing: 8,
-                            mainAxisSpacing: 8,
-                          ),
-                          itemCount: IconHelper.availableIcons.length,
-                          itemBuilder: (context, idx) {
-                            final entry = IconHelper.availableIcons.entries.elementAt(idx);
-                            final isSel = selectedIconCode == entry.key;
-                            return InkWell(
-                              onTap: () => setSheetState(() => selectedIconCode = entry.key),
-                              borderRadius: BorderRadius.circular(10),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: isSel ? Color(selectedColor).withOpacity(0.2) : Colors.transparent,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: isSel ? Border.all(color: Color(selectedColor), width: 1.5) : null,
-                                ),
-                                child: Icon(
-                                  entry.value,
-                                  size: 20,
-                                  color: isSel ? Color(selectedColor) : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
+                        onChanged: (v) => setSheetState(() => iconQuery = v.trim().toLowerCase()),
+                      ),
+                      const SizedBox(height: 8),
+                      Builder(
+                        builder: (_) {
+                          final filteredIcons = iconQuery.isEmpty
+                              ? IconHelper.library
+                              : IconHelper.library.where((entry) {
+                                  return entry.categoryFa.toLowerCase().contains(iconQuery) ||
+                                      entry.keywords.toLowerCase().contains(iconQuery);
+                                }).toList();
+                          return Container(
+                            height: 180,
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: isDark ? AppColors.darkElevated : AppColors.lightElevated,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                            ),
+                            child: filteredIcons.isEmpty
+                                ? Center(
+                                    child: Text(
+                                      'آیکونی یافت نشد',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                      ),
+                                    ),
+                                  )
+                                : GridView.builder(
+                                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 6,
+                                      crossAxisSpacing: 8,
+                                      mainAxisSpacing: 8,
+                                    ),
+                                    itemCount: filteredIcons.length,
+                                    itemBuilder: (context, idx) {
+                                      final entry = filteredIcons[idx];
+                                      final isSel = selectedIconCode == entry.codePoint;
+                                      return InkWell(
+                                        onTap: () => setSheetState(() => selectedIconCode = entry.codePoint),
+                                        borderRadius: BorderRadius.circular(10),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: isSel ? Color(selectedColor).withOpacity(0.2) : Colors.transparent,
+                                            borderRadius: BorderRadius.circular(10),
+                                            border: isSel ? Border.all(color: Color(selectedColor), width: 1.5) : null,
+                                          ),
+                                          child: Icon(
+                                            entry.icon,
+                                            size: 22,
+                                            color: isSel
+                                                ? Color(selectedColor)
+                                                : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                          );
+                        },
                       ),
                       const SizedBox(height: 20),
 

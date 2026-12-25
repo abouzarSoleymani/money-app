@@ -16,6 +16,8 @@ class AccountModel {
   final int colorValue;
   final String? bankName;
   final String? cardNumber;
+  final String? accountNumber;
+  final String? iban;
   final bool includeInTotal;
   final String bookId;
 
@@ -28,6 +30,8 @@ class AccountModel {
     required this.colorValue,
     this.bankName,
     this.cardNumber,
+    this.accountNumber,
+    this.iban,
     this.includeInTotal = true,
     this.bookId = 'book_default',
   });
@@ -41,6 +45,8 @@ class AccountModel {
     int? colorValue,
     String? bankName,
     String? cardNumber,
+    String? accountNumber,
+    String? iban,
     bool? includeInTotal,
     String? bookId,
   }) {
@@ -53,6 +59,8 @@ class AccountModel {
       colorValue: colorValue ?? this.colorValue,
       bankName: bankName ?? this.bankName,
       cardNumber: cardNumber ?? this.cardNumber,
+      accountNumber: accountNumber ?? this.accountNumber,
+      iban: iban ?? this.iban,
       includeInTotal: includeInTotal ?? this.includeInTotal,
       bookId: bookId ?? this.bookId,
     );
@@ -68,6 +76,8 @@ class AccountModel {
       'colorValue': colorValue,
       'bankName': bankName,
       'cardNumber': cardNumber,
+      'accountNumber': accountNumber,
+      'iban': iban,
       'includeInTotal': includeInTotal,
       'bookId': bookId,
     };
@@ -86,6 +96,8 @@ class AccountModel {
       colorValue: json['colorValue'] as int? ?? 0xFF3FBC99,
       bankName: json['bankName'] as String?,
       cardNumber: json['cardNumber'] as String?,
+      accountNumber: json['accountNumber'] as String?,
+      iban: json['iban'] as String?,
       includeInTotal: json['includeInTotal'] as bool? ?? true,
       bookId: json['bookId'] as String? ?? 'book_default',
     );

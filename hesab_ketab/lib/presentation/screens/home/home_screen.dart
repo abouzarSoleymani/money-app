@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/financial_math.dart';
 import '../../../core/utils/icon_helper.dart';
+import '../../../core/utils/iranian_bank_utils.dart';
 import '../../../data/models/account_model.dart';
 import '../../../data/models/transaction_model.dart';
 import '../../../data/models/person_model.dart';
@@ -12,6 +14,7 @@ import '../../../data/models/asset_model.dart';
 import '../../../data/models/goal_model.dart';
 import '../../../providers/app_provider.dart';
 import '../../widgets/balance_card.dart';
+import '../../widgets/monthly_breakdown_sheet.dart';
 import '../../widgets/bottom_sheets/new_transaction_sheet.dart';
 import '../../widgets/bottom_sheets/new_account_sheet.dart';
 import '../../widgets/bottom_sheets/set_monthly_budget_sheet.dart';
@@ -21,6 +24,7 @@ import '../../widgets/bottom_sheets/new_savings_goal_sheet.dart';
 import '../loans/loans_screen.dart';
 import '../debt_planner/debt_planner_screen.dart';
 import '../books/books_screen.dart';
+import '../recurring/recurring_rules_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final Function(int tabIndex) onNavigateTab;
@@ -120,16 +124,50 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                if (acc.cardNumber != null)
-                  Text(
-                    '${l10n.cardNumber}: ${acc.cardNumber}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight,
+                const SizedBox(height: 10),
+                if (acc.bankName != null && acc.bankName!.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      acc.bankName!,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                      ),
                     ),
                   ),
-                const SizedBox(height: 20),
+                if (acc.cardNumber != null && acc.cardNumber!.isNotEmpty)
+                  _buildCopyableAccountField(
+                    context: context,
+                    isDark: isDark,
+                    isPersian: isPersian,
+                    icon: Icons.credit_card_rounded,
+                    label: l10n.cardNumber,
+                    value: IranianBankUtils.formatCardNumber(acc.cardNumber!),
+                    rawCopyValue: IranianBankUtils.normalizeCardNumber(acc.cardNumber!),
+                  ),
+                if (acc.accountNumber != null && acc.accountNumber!.isNotEmpty)
+                  _buildCopyableAccountField(
+                    context: context,
+                    isDark: isDark,
+                    isPersian: isPersian,
+                    icon: Icons.numbers_rounded,
+                    label: isPersian ? 'شماره حساب' : 'Account Number',
+                    value: acc.accountNumber!,
+                    rawCopyValue: acc.accountNumber!,
+                  ),
+                if (acc.iban != null && acc.iban!.isNotEmpty)
+                  _buildCopyableAccountField(
+                    context: context,
+                    isDark: isDark,
+                    isPersian: isPersian,
+                    icon: Icons.account_balance_rounded,
+                    label: isPersian ? 'شماره شبا' : 'IBAN / Sheba',
+                    value: IranianBankUtils.formatIban(acc.iban!),
+                    rawCopyValue: IranianBankUtils.normalizeIban(acc.iban!),
+                  ),
+                const SizedBox(height: 14),
                 ListTile(
                   leading: const Icon(Icons.edit_outlined, color: AppColors.cyan),
                   title: Text(l10n.editAccount),
@@ -162,7 +200,10 @@ class HomeScreen extends StatelessWidget {
     final currency = provider.currencyName;
     final nameCtrl = TextEditingController(text: acc.name);
     final balanceCtrl = TextEditingController(text: CurrencyFormatter.formatNumber(acc.balance, usePersianDigits: isPersian));
-    final cardCtrl = TextEditingController(text: acc.cardNumber ?? '');
+    final bankCtrl = TextEditingController(text: acc.bankName ?? '');
+    final cardCtrl = TextEditingController(text: IranianBankUtils.formatCardNumber(acc.cardNumber));
+    final accountNumCtrl = TextEditingController(text: acc.accountNumber ?? '');
+    final ibanCtrl = TextEditingController(text: IranianBankUtils.formatIban(acc.iban));
     int selectedColor = acc.colorValue;
     bool includeInTotal = acc.includeInTotal;
 
@@ -192,12 +233,44 @@ class HomeScreen extends StatelessWidget {
                       inputFormatters: const [ThousandsSeparatorInputFormatter()],
                       decoration: InputDecoration(labelText: '${l10n.initialBalance} ($currency)'),
                     ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: cardCtrl,
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(labelText: l10n.cardOptional),
-                    ),
+                    if (acc.type == AccountType.bankCard) ...[
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: bankCtrl,
+                        decoration: InputDecoration(labelText: l10n.bankNameOptional),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: cardCtrl,
+                        keyboardType: TextInputType.number,
+                        textDirection: TextDirection.ltr,
+                        inputFormatters: const [IranianCardNumberFormatter()],
+                        decoration: InputDecoration(
+                          labelText: l10n.cardOptional,
+                          hintText: '6037 9974 1234 5678',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: accountNumCtrl,
+                        keyboardType: TextInputType.number,
+                        textDirection: TextDirection.ltr,
+                        decoration: InputDecoration(
+                          labelText: isPersian ? 'شماره حساب (اختیاری)' : 'Account Number (optional)',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: ibanCtrl,
+                        textDirection: TextDirection.ltr,
+                        textCapitalization: TextCapitalization.characters,
+                        inputFormatters: const [IranianIbanFormatter()],
+                        decoration: InputDecoration(
+                          labelText: isPersian ? 'شماره شبا (اختیاری)' : 'IBAN / Sheba (optional)',
+                          hintText: 'IR00 0000 0000 0000 0000 0000 00',
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     SwitchListTile(
                       title: Text(l10n.includeInTotalBalance, style: const TextStyle(fontSize: 13)),
@@ -216,10 +289,35 @@ class HomeScreen extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () {
                     if (nameCtrl.text.trim().isNotEmpty) {
+                      final normalizedCard = IranianBankUtils.normalizeCardNumber(cardCtrl.text);
+                      final normalizedIban = IranianBankUtils.normalizeIban(ibanCtrl.text);
+                      if (acc.type == AccountType.bankCard) {
+                        if (!IranianBankUtils.isValidCardNumber(normalizedCard)) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(isPersian ? 'شماره کارت باید ۱۶ رقم باشد' : 'Card number must be 16 digits'),
+                              backgroundColor: AppColors.coral,
+                            ),
+                          );
+                          return;
+                        }
+                        if (!IranianBankUtils.isValidIban(normalizedIban)) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(isPersian ? 'شماره شبا باید با IR شروع شود و ۲۴ رقم داشته باشد' : 'IBAN must start with IR followed by 24 digits'),
+                              backgroundColor: AppColors.coral,
+                            ),
+                          );
+                          return;
+                        }
+                      }
                       final updated = acc.copyWith(
                         name: nameCtrl.text.trim(),
                         balance: CurrencyFormatter.parseAmount(balanceCtrl.text),
-                        cardNumber: cardCtrl.text.trim().isNotEmpty ? cardCtrl.text.trim() : null,
+                        bankName: bankCtrl.text.trim().isNotEmpty ? bankCtrl.text.trim() : null,
+                        cardNumber: normalizedCard.isNotEmpty ? normalizedCard : null,
+                        accountNumber: accountNumCtrl.text.trim().isNotEmpty ? accountNumCtrl.text.trim() : null,
+                        iban: normalizedIban.isNotEmpty ? normalizedIban : null,
                         includeInTotal: includeInTotal,
                         colorValue: selectedColor,
                       );
@@ -1087,113 +1185,208 @@ class HomeScreen extends StatelessWidget {
                   ),
                 const SizedBox(height: 22),
 
-                // Monthly Income & Expense Split Cards
+                // Monthly Income & Expense Split Cards (Interactive Drill-down)
                 Row(
                   children: [
                     Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.emerald.withOpacity(0.2)),
+                      child: InkWell(
+                        onTap: () => showMonthlyBreakdownSheet(
+                          context,
+                          isExpense: false,
+                          transactions: provider.currentMonthTransactions,
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.emerald.withOpacity(0.15),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(Icons.arrow_downward_rounded, color: AppColors.emerald, size: 16),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  l10n.thisMonthIncome,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              provider.isBalanceHidden
-                                  ? '••••'
-                                  : CurrencyFormatter.formatAmount(
-                                      provider.currentMonthIncome,
-                                      currency: currency,
-                                      usePersianDigits: isPersian,
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: AppColors.emerald.withOpacity(0.25)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(6),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.emerald.withOpacity(0.15),
+                                      shape: BoxShape.circle,
                                     ),
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.emerald,
+                                    child: const Icon(Icons.arrow_downward_rounded, color: AppColors.emerald, size: 16),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.thisMonthIncome,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.chevron_left_rounded,
+                                    size: 16,
+                                    color: AppColors.emerald.withOpacity(0.7),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 10),
+                              Text(
+                                provider.isBalanceHidden
+                                    ? '••••'
+                                    : CurrencyFormatter.formatAmount(
+                                        provider.currentMonthIncome,
+                                        currency: currency,
+                                        usePersianDigits: isPersian,
+                                      ),
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.emerald,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.coral.withOpacity(0.2)),
+                      child: InkWell(
+                        onTap: () => showMonthlyBreakdownSheet(
+                          context,
+                          isExpense: true,
+                          transactions: provider.currentMonthTransactions,
+                          includePlannedExpenses: true,
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.coral.withOpacity(0.15),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(Icons.arrow_upward_rounded, color: AppColors.coral, size: 16),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  l10n.thisMonthExpense,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              provider.isBalanceHidden
-                                  ? '••••'
-                                  : CurrencyFormatter.formatAmount(
-                                      provider.currentMonthExpense,
-                                      currency: currency,
-                                      usePersianDigits: isPersian,
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: AppColors.coral.withOpacity(0.25)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(6),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.coral.withOpacity(0.15),
+                                      shape: BoxShape.circle,
                                     ),
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.coral,
+                                    child: const Icon(Icons.arrow_upward_rounded, color: AppColors.coral, size: 16),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.thisMonthExpense,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.chevron_left_rounded,
+                                    size: 16,
+                                    color: AppColors.coral.withOpacity(0.7),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 10),
+                              Text(
+                                provider.isBalanceHidden
+                                    ? '••••'
+                                    : CurrencyFormatter.formatAmount(
+                                        provider.currentMonthTotalExpenseWithPlanned,
+                                        currency: currency,
+                                        usePersianDigits: isPersian,
+                                      ),
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.coral,
+                                ),
+                              ),
+                              if (provider.currentMonthPlannedExpenseTotal > 0 && !provider.isBalanceHidden)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 2),
+                                  child: Text(
+                                    isPersian
+                                        ? '+ ${CurrencyFormatter.formatAmount(provider.currentMonthPlannedExpenseTotal, currency: currency, usePersianDigits: true)} آتی'
+                                        : '+ ${CurrencyFormatter.formatAmount(provider.currentMonthPlannedExpenseTotal, currency: currency, usePersianDigits: false)} planned',
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 18),
+
+                // Due Planned Expenses Reminder Banner
+                if (provider.duePlannedExpenses.isNotEmpty) ...[
+                  InkWell(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const RecurringRulesScreen(initialTabIndex: 0)),
+                      );
+                    },
+                    borderRadius: BorderRadius.circular(18),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AppColors.gold.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.gold.withOpacity(0.4)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.notifications_active_rounded, color: AppColors.gold, size: 22),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isPersian
+                                      ? 'یادآور ${CurrencyFormatter.formatDigits(provider.duePlannedExpenses.length, usePersianDigits: true)} خرید / هزینه آتی'
+                                      : '${provider.duePlannedExpenses.length} Planned Expense Reminder(s)',
+                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.gold),
+                                ),
+                                Text(
+                                  provider.duePlannedExpenses.map((e) => e.title).take(2).join('، '),
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_left_rounded, color: AppColors.gold),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                ],
 
                 // Month-End Forecast Card
                 Container(
@@ -1318,6 +1511,21 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 12),
+                _buildToolTile(
+                  title: isPersian ? 'خریدهای آتی و یادآورها' : 'Planned Expenses & Reminders',
+                  subtitle: isPersian
+                      ? 'ثبت خرید/هزینه با تاریخ، یادآور و قبوض دوره‌ای'
+                      : 'Schedule upcoming purchases, reminders & recurring bills',
+                  icon: Icons.event_note_rounded,
+                  color: AppColors.gold,
+                  isDark: isDark,
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const RecurringRulesScreen(initialTabIndex: 0)),
+                    );
+                  },
                 ),
                 const SizedBox(height: 24),
 
@@ -1446,6 +1654,92 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildCopyableAccountField({
+    required BuildContext context,
+    required bool isDark,
+    required bool isPersian,
+    required IconData icon,
+    required String label,
+    required String value,
+    required String rawCopyValue,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkElevated : AppColors.lightElevated,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: AppColors.emerald),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    value,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                      letterSpacing: 0.6,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: isPersian ? 'کپی $label' : 'Copy $label',
+            icon: const Icon(Icons.copy_rounded, size: 18, color: AppColors.emerald),
+            visualDensity: VisualDensity.compact,
+            onPressed: () {
+              Clipboard.setData(ClipboardData(text: rawCopyValue));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(isPersian ? '$label کپی شد' : '$label copied'),
+                  duration: const Duration(seconds: 2),
+                  backgroundColor: AppColors.emerald,
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  IconData _accountTypeIcon(AccountType type) {
+    switch (type) {
+      case AccountType.bankCard:
+        return Icons.credit_card_rounded;
+      case AccountType.cash:
+        return Icons.payments_outlined;
+      case AccountType.wallet:
+        return Icons.account_balance_wallet_outlined;
+      case AccountType.gold:
+        return Icons.diamond_outlined;
+      case AccountType.crypto:
+        return Icons.currency_bitcoin_rounded;
+      case AccountType.savings:
+        return Icons.savings_outlined;
+    }
+  }
+
   Widget _buildAccountCard(
     BuildContext context,
     AccountModel acc,
@@ -1454,16 +1748,130 @@ class HomeScreen extends StatelessWidget {
     bool isDark,
   ) {
     final isPersian = context.read<AppProvider>().isPersian;
+    final baseColor = Color(acc.colorValue);
+
+    if (acc.type == AccountType.bankCard) {
+      return InkWell(
+        onTap: () => _showAccountActions(context, acc),
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          width: 224,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                baseColor.withOpacity(isDark ? 0.85 : 0.92),
+                baseColor.withOpacity(isDark ? 0.55 : 0.72),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: baseColor.withOpacity(0.24),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      acc.bankName?.isNotEmpty == true ? '${acc.name} • ${acc.bankName}' : acc.name,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const Icon(Icons.contactless_rounded, color: Colors.white70, size: 18),
+                ],
+              ),
+              if (acc.cardNumber != null && acc.cardNumber!.isNotEmpty)
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    IranianBankUtils.formatCardNumber(acc.cardNumber!),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                      letterSpacing: 1.1,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              if (acc.iban != null && acc.iban!.isNotEmpty)
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    IranianBankUtils.formatIban(acc.iban!),
+                    style: const TextStyle(fontSize: 10, color: Colors.white70, letterSpacing: 0.4),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                )
+              else if ((acc.cardNumber == null || acc.cardNumber!.isEmpty) &&
+                  acc.accountNumber != null &&
+                  acc.accountNumber!.isNotEmpty)
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    acc.accountNumber!,
+                    style: const TextStyle(fontSize: 11, color: Colors.white70),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      isHidden
+                          ? '••••••'
+                          : CurrencyFormatter.formatAmount(
+                              acc.balance,
+                              currency: currency,
+                              usePersianDigits: isPersian,
+                            ),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if ((acc.cardNumber?.isNotEmpty ?? false) ||
+                      (acc.accountNumber?.isNotEmpty ?? false) ||
+                      (acc.iban?.isNotEmpty ?? false))
+                    const Icon(Icons.copy_rounded, size: 14, color: Colors.white70),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return InkWell(
       onTap: () => _showAccountActions(context, acc),
       borderRadius: BorderRadius.circular(20),
       child: Container(
-        width: 190,
+        width: 180,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Color(acc.colorValue).withOpacity(0.35), width: 1.2),
+          border: Border.all(color: baseColor.withOpacity(0.35), width: 1.2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1483,25 +1891,9 @@ class HomeScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: Color(acc.colorValue),
-                    shape: BoxShape.circle,
-                  ),
-                ),
+                Icon(_accountTypeIcon(acc.type), size: 16, color: baseColor),
               ],
             ),
-            if (acc.cardNumber != null)
-              Text(
-                acc.cardNumber!,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight,
-                  letterSpacing: 1.0,
-                ),
-              ),
             Text(
               isHidden
                   ? '••••••'
@@ -1513,7 +1905,7 @@ class HomeScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
-                color: Color(acc.colorValue),
+                color: baseColor,
               ),
             ),
           ],

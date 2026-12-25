@@ -109,22 +109,29 @@ class LocalBackupService {
     }
   }
 
-  /// Saves a copy in the local archive and opens the OS share sheet for the `.json` file.
+  /// Writes a temporary `.json` backup file and opens the OS share sheet without
+  /// cluttering the permanent local archive with duplicate files.
   Future<LocalBackupFileInfo> shareBackupFile(
     String backupJson, {
     String? subject,
     String? text,
   }) async {
-    final archiveInfo = await saveBackupToLocalArchive(backupJson);
+    final fileName = _generateFileName();
     final tempDir = await getTemporaryDirectory();
-    final tempFile = File('${tempDir.path}/${archiveInfo.fileName}');
+    final tempFile = File('${tempDir.path}/$fileName');
     await tempFile.writeAsString(backupJson, flush: true);
+    final stat = await tempFile.stat();
     await Share.shareXFiles(
-      [XFile(tempFile.path, mimeType: 'application/json', name: archiveInfo.fileName)],
+      [XFile(tempFile.path, mimeType: 'application/json', name: fileName)],
       subject: subject,
       text: text,
     );
-    return archiveInfo;
+    return LocalBackupFileInfo(
+      fileName: fileName,
+      filePath: tempFile.path,
+      modifiedAt: stat.modified,
+      sizeBytes: stat.size,
+    );
   }
 
   /// Lists all `.json` backup files stored in the local `HesabKetab_Backups` directory, newest first.

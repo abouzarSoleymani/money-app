@@ -24,6 +24,7 @@ class _LoansScreenState extends State<LoansScreen> {
 
   double _calculatedApr = 0.0;
   double _totalInterest = 0.0;
+  bool _showMonthlyLoanReport = false;
 
   @override
   void initState() {
@@ -76,8 +77,8 @@ class _LoansScreenState extends State<LoansScreen> {
       text: existingLoan != null ? existingLoan.totalInstallments.toString() : '',
     );
     final lenderCtrl = TextEditingController(text: existingLoan?.lenderName ?? '');
-    int dueDay = existingLoan?.dueDay ?? 5;
     DateTime startDate = existingLoan?.startDate ?? DateTime.now();
+    DateTime? customEndDate = existingLoan?.customEndDate;
     String? selectedAccountId = existingLoan?.accountId ?? (provider.accounts.isNotEmpty ? provider.accounts.first.id : null);
 
     showDialog(
@@ -85,11 +86,13 @@ class _LoansScreenState extends State<LoansScreen> {
       builder: (ctx) {
         return StatefulBuilder(
           builder: (dialogContext, setDialogState) {
+            final derivedDueDay = provider.isJalaliCalendar ? JalaliDate.fromDateTime(startDate).day : startDate.day;
             final startJ = JalaliDate.fromDateTime(startDate);
             final months = int.tryParse(CurrencyFormatter.toEnglishDigits(monthsCtrl.text.trim())) ?? 0;
             final lastOffset = months > 0 ? months - 1 : 0;
-            final endJ = LoanModel.computeJalaliInstallmentDate(startDate, lastOffset, dueDay);
-            final endG = LoanModel.computeGregorianInstallmentDate(startDate, lastOffset, dueDay);
+            final computedEndG = LoanModel.computeGregorianInstallmentDate(startDate, lastOffset, derivedDueDay);
+            final effectiveEndG = customEndDate ?? computedEndG;
+            final effectiveEndJ = JalaliDate.fromDateTime(effectiveEndG);
 
             return AlertDialog(
               backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
@@ -151,7 +154,12 @@ class _LoansScreenState extends State<LoansScreen> {
                           lastDate: DateTime(2035),
                         );
                         if (picked != null && dialogContext.mounted) {
-                          setDialogState(() => startDate = picked);
+                          setDialogState(() {
+                            startDate = picked;
+                            if (customEndDate != null && customEndDate!.isBefore(startDate)) {
+                              customEndDate = null;
+                            }
+                          });
                         }
                       },
                       child: Container(
@@ -177,49 +185,61 @@ class _LoansScreenState extends State<LoansScreen> {
                     ),
                     const SizedBox(height: 10),
 
-                    // Due Day Selector
-                    Row(
-                      children: [
-                        Text(l10n.dueDayLabel, style: const TextStyle(fontSize: 12)),
-                        const Spacer(),
-                        DropdownButton<int>(
-                          value: dueDay,
-                          dropdownColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                          items: List.generate(31, (i) => i + 1).map((d) {
-                            return DropdownMenuItem(
-                              value: d,
-                              child: Text('${CurrencyFormatter.formatDigits(d, usePersianDigits: isPersian)} ${l10n.monthSuffix}'),
-                            );
-                          }).toList(),
-                          onChanged: (val) {
-                            if (val != null) setDialogState(() => dueDay = val);
-                          },
+                    // Editable End Date (Computed or Custom)
+                    InkWell(
+                      onTap: () async {
+                        final safeInitial = effectiveEndG.isBefore(startDate) ? startDate : effectiveEndG;
+                        final picked = await showAppDatePicker(
+                          context: dialogContext,
+                          initialDate: safeInitial,
+                          firstDate: startDate,
+                          lastDate: DateTime(2050),
+                        );
+                        if (picked != null && dialogContext.mounted) {
+                          setDialogState(() => customEndDate = picked);
+                        }
+                      },
+                      borderRadius: BorderRadius.circular(10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: AppColors.violet.withOpacity(0.08),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: AppColors.violet.withOpacity(0.25)),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-
-                    // Computed End Date
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: AppColors.violet.withOpacity(0.08),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(l10n.approximateEndDateLabel, style: const TextStyle(fontSize: 11, color: AppColors.violet)),
-                          Text(
-                            provider.isJalaliCalendar
-                                ? (isPersian ? CurrencyFormatter.toPersianDigits(endJ.formatShort()) : endJ.formatShort())
-                                : CurrencyFormatter.formatDigits(
-                                    '${endG.year}/${endG.month.toString().padLeft(2, '0')}/${endG.day.toString().padLeft(2, '0')}',
-                                    usePersianDigits: isPersian,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Text(l10n.approximateEndDateLabel, style: const TextStyle(fontSize: 11, color: AppColors.violet)),
+                                if (customEndDate != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 4, left: 4),
+                                    child: InkWell(
+                                      onTap: () => setDialogState(() => customEndDate = null),
+                                      child: const Icon(Icons.restart_alt_rounded, size: 15, color: AppColors.violet),
+                                    ),
                                   ),
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.violet),
-                          ),
-                        ],
+                              ],
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  provider.isJalaliCalendar
+                                      ? (isPersian ? CurrencyFormatter.toPersianDigits(effectiveEndJ.formatShort()) : effectiveEndJ.formatShort())
+                                      : CurrencyFormatter.formatDigits(
+                                          '${effectiveEndG.year}/${effectiveEndG.month.toString().padLeft(2, '0')}/${effectiveEndG.day.toString().padLeft(2, '0')}',
+                                          usePersianDigits: isPersian,
+                                        ),
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.violet),
+                                ),
+                                const SizedBox(width: 4),
+                                const Icon(Icons.edit_calendar_outlined, size: 14, color: AppColors.violet),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -271,7 +291,8 @@ class _LoansScreenState extends State<LoansScreen> {
                           installmentAmount: a,
                           calculatedImpliedApr: implied,
                           startDate: startDate,
-                          dueDay: dueDay,
+                          dueDay: derivedDueDay,
+                          customEndDate: customEndDate,
                           accountId: selectedAccountId,
                           lenderName: lenderCtrl.text.trim().isNotEmpty ? lenderCtrl.text.trim() : null,
                         );
@@ -284,7 +305,9 @@ class _LoansScreenState extends State<LoansScreen> {
                           installmentAmount: a,
                           calculatedImpliedApr: implied,
                           startDate: startDate,
-                          dueDay: dueDay,
+                          dueDay: derivedDueDay,
+                          customEndDate: customEndDate,
+                          clearCustomEndDate: customEndDate == null,
                           accountId: selectedAccountId,
                           lenderName: lenderCtrl.text.trim().isNotEmpty ? lenderCtrl.text.trim() : null,
                         );
@@ -803,13 +826,6 @@ class _LoansScreenState extends State<LoansScreen> {
       appBar: AppBar(
         title: Text(l10n.loansAndAprScreenTitle),
         centerTitle: true,
-        actions: [
-          IconButton(
-            onPressed: () => _showAddOrEditLoanDialog(context),
-            icon: const Icon(Icons.add_circle_outline_rounded, color: AppColors.violet),
-            tooltip: l10n.addNewLoanTooltip,
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(18),
@@ -946,6 +962,16 @@ class _LoansScreenState extends State<LoansScreen> {
             const SizedBox(height: 24),
 
             // Active Loans Header
+            if (provider.loans.isNotEmpty) ...[
+              _buildLoanPortfolioReportCard(
+                loans: provider.loans,
+                isJalali: isJalali,
+                isPersian: isPersian,
+                currency: currency,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 18),
+            ],
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -1004,13 +1030,18 @@ class _LoansScreenState extends State<LoansScreen> {
               )
             else
               ...provider.loans.map((loan) {
+                final isOverdue = loan.isOverdueAt(null, isJalali);
+                final overdueDays = loan.overdueDaysAt(null, isJalali);
                 return Container(
                   margin: const EdgeInsets.only(bottom: 14),
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                    border: Border.all(
+                      color: isOverdue ? AppColors.coral : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                      width: isOverdue ? 1.5 : 1.0,
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1022,13 +1053,40 @@ class _LoansScreenState extends State<LoansScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  loan.name,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-                                  ),
+                                Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        loan.name,
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w700,
+                                          color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    if (isOverdue) ...[
+                                      const SizedBox(width: 8),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.coral.withOpacity(0.16),
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Text(
+                                          isPersian
+                                              ? 'معوق (${CurrencyFormatter.formatDigits(overdueDays, usePersianDigits: true)} روز)'
+                                              : 'Overdue (${overdueDays}d)',
+                                          style: const TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColors.coral,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
                                 ),
                                 if (loan.lenderName != null) ...[
                                   const SizedBox(height: 2),
@@ -1121,22 +1179,62 @@ class _LoansScreenState extends State<LoansScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: AppColors.gold.withOpacity(0.15),
+                                color: (isOverdue ? AppColors.coral : AppColors.gold).withOpacity(0.15),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.event_available_rounded, size: 14, color: AppColors.gold),
+                                  Icon(
+                                    isOverdue ? Icons.warning_amber_rounded : Icons.event_available_rounded,
+                                    size: 14,
+                                    color: isOverdue ? AppColors.coral : AppColors.gold,
+                                  ),
                                   const SizedBox(width: 4),
                                   Text(
                                     '${l10n.nextDueDatePrefix} ${isJalali ? (isPersian ? CurrencyFormatter.toPersianDigits(loan.jalaliNextDueDate) : loan.jalaliNextDueDate) : CurrencyFormatter.formatDigits('${loan.nextDueDate.year}/${loan.nextDueDate.month.toString().padLeft(2, '0')}/${loan.nextDueDate.day.toString().padLeft(2, '0')}', usePersianDigits: isPersian)}',
-                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.gold),
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: isOverdue ? AppColors.coral : AppColors.gold,
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
                           ],
                         ),
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Loan Total & Remaining Installments Summary
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _buildReportStatBox(
+                              label: isPersian ? 'مبلغ کل وام' : 'Total Loan',
+                              value: CurrencyFormatter.formatAmount(
+                                loan.totalLoanCost,
+                                currency: currency,
+                                usePersianDigits: isPersian,
+                              ),
+                              color: AppColors.violet,
+                              isDark: isDark,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _buildReportStatBox(
+                              label: isPersian ? 'مانده اقساط' : 'Remaining',
+                              value: CurrencyFormatter.formatAmount(
+                                loan.remainingDebt,
+                                currency: currency,
+                                usePersianDigits: isPersian,
+                              ),
+                              color: isOverdue ? AppColors.coral : AppColors.emerald,
+                              isDark: isDark,
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 12),
 
@@ -1213,6 +1311,168 @@ class _LoansScreenState extends State<LoansScreen> {
             const SizedBox(height: 30),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildLoanPortfolioReportCard({
+    required List<LoanModel> loans,
+    required bool isJalali,
+    required bool isPersian,
+    required String currency,
+    required bool isDark,
+  }) {
+    final summary = LoanPortfolioSummary.compute(loans, isJalali: isJalali);
+    final paidAmount = _showMonthlyLoanReport ? summary.currentMonthPaid : summary.totalPaid;
+    final remainingAmount = _showMonthlyLoanReport ? summary.currentMonthRemaining : summary.totalRemaining;
+    final totalAmount = _showMonthlyLoanReport ? summary.currentMonthDueTotal : summary.totalLoanCost;
+    final progress = _showMonthlyLoanReport ? summary.currentMonthProgress : summary.overallProgress;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: summary.overdueCount > 0
+              ? AppColors.coral.withOpacity(0.6)
+              : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.pie_chart_outline_rounded, color: AppColors.violet, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isPersian ? 'گزارش وضعیت وام‌ها' : 'Loans Report',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+                  ),
+                ),
+              ),
+              if (summary.overdueCount > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: AppColors.coral.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    isPersian
+                        ? '${CurrencyFormatter.formatDigits(summary.overdueCount, usePersianDigits: true)} وام معوق'
+                        : '${summary.overdueCount} overdue',
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.coral),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SegmentedButton<bool>(
+            segments: [
+              ButtonSegment(
+                value: false,
+                label: Text(isPersian ? 'کل وام‌ها' : 'All Loans', style: const TextStyle(fontSize: 12)),
+              ),
+              ButtonSegment(
+                value: true,
+                label: Text(isPersian ? 'ماه جاری' : 'This Month', style: const TextStyle(fontSize: 12)),
+              ),
+            ],
+            selected: {_showMonthlyLoanReport},
+            onSelectionChanged: (s) => setState(() => _showMonthlyLoanReport = s.first),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _buildReportStatBox(
+                  label: isPersian ? 'پرداخت‌شده' : 'Paid',
+                  value: CurrencyFormatter.formatAmount(paidAmount, currency: currency, usePersianDigits: isPersian),
+                  color: AppColors.emerald,
+                  isDark: isDark,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _buildReportStatBox(
+                  label: isPersian ? 'باقی‌مانده' : 'Remaining',
+                  value: CurrencyFormatter.formatAmount(remainingAmount, currency: currency, usePersianDigits: isPersian),
+                  color: AppColors.coral,
+                  isDark: isDark,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                isPersian
+                    ? (_showMonthlyLoanReport ? 'مجموع اقساط این ماه:' : 'مجموع کل بازپرداخت:')
+                    : (_showMonthlyLoanReport ? 'This Month Total:' : 'Total Repayment:'),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                ),
+              ),
+              Text(
+                CurrencyFormatter.formatAmount(totalAmount, currency: currency, usePersianDigits: isPersian),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: progress,
+              backgroundColor: isDark ? AppColors.darkElevated : AppColors.lightBorder,
+              valueColor: const AlwaysStoppedAnimation(AppColors.emerald),
+              minHeight: 7,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildReportStatBox({
+    required String label,
+    required String value,
+    required Color color,
+    required bool isDark,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withOpacity(0.25)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: color),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
       ),
     );
   }

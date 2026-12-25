@@ -626,7 +626,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get amortizationSchedule => 'Amortization Schedule';
 
   @override
-  String get installmentNumber => 'Installment #';
+  String get installmentNumber => 'Installment';
 
   @override
   String get installmentDate => 'Due Date';

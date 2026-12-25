@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../../../core/utils/iranian_bank_utils.dart';
 import '../../../data/models/account_model.dart';
 import '../../../providers/app_provider.dart';
 
@@ -18,6 +19,8 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
   final TextEditingController _balanceController = TextEditingController();
   final TextEditingController _bankNameController = TextEditingController();
   final TextEditingController _cardNumberController = TextEditingController();
+  final TextEditingController _accountNumberController = TextEditingController();
+  final TextEditingController _ibanController = TextEditingController();
 
   AccountType _selectedType = AccountType.bankCard;
   int _selectedColorValue = AppColors.entityColors[0].value;
@@ -30,6 +33,8 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
     _balanceController.dispose();
     _bankNameController.dispose();
     _cardNumberController.dispose();
+    _accountNumberController.dispose();
+    _ibanController.dispose();
     super.dispose();
   }
 
@@ -55,6 +60,30 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
       return;
     }
 
+    final normalizedCard = IranianBankUtils.normalizeCardNumber(_cardNumberController.text);
+    final normalizedIban = IranianBankUtils.normalizeIban(_ibanController.text);
+
+    if (_selectedType == AccountType.bankCard) {
+      if (!IranianBankUtils.isValidCardNumber(normalizedCard)) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(provider.isPersian ? 'شماره کارت باید ۱۶ رقم باشد' : 'Card number must be 16 digits'),
+            backgroundColor: AppColors.coral,
+          ),
+        );
+        return;
+      }
+      if (!IranianBankUtils.isValidIban(normalizedIban)) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(provider.isPersian ? 'شماره شبا باید با IR شروع شود و ۲۴ رقم داشته باشد' : 'IBAN must start with IR followed by 24 digits'),
+            backgroundColor: AppColors.coral,
+          ),
+        );
+        return;
+      }
+    }
+
     final rawBalance = CurrencyFormatter.parseAmount(_balanceController.text);
     final balance = _isNegativeBalance ? -rawBalance.abs() : rawBalance;
 
@@ -66,7 +95,9 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
       currency: provider.currency,
       colorValue: _selectedColorValue,
       bankName: _bankNameController.text.trim().isNotEmpty ? _bankNameController.text.trim() : null,
-      cardNumber: _cardNumberController.text.trim().isNotEmpty ? _cardNumberController.text.trim() : null,
+      cardNumber: normalizedCard.isNotEmpty ? normalizedCard : null,
+      accountNumber: _accountNumberController.text.trim().isNotEmpty ? _accountNumberController.text.trim() : null,
+      iban: normalizedIban.isNotEmpty ? normalizedIban : null,
       includeInTotal: _includeInTotal,
       bookId: provider.activeBookId,
     );
@@ -186,9 +217,35 @@ class _NewAccountSheetState extends State<NewAccountSheet> {
               const SizedBox(height: 14),
               TextField(
                 controller: _cardNumberController,
+                keyboardType: TextInputType.number,
+                textDirection: TextDirection.ltr,
+                inputFormatters: const [IranianCardNumberFormatter()],
                 decoration: InputDecoration(
                   labelText: l10n.cardNumberOptional,
+                  hintText: '6037 9974 1234 5678',
                   prefixIcon: const Icon(Icons.credit_card_rounded, size: 20),
+                ),
+              ),
+              const SizedBox(height: 14),
+              TextField(
+                controller: _accountNumberController,
+                keyboardType: TextInputType.number,
+                textDirection: TextDirection.ltr,
+                decoration: InputDecoration(
+                  labelText: provider.isPersian ? 'شماره حساب (اختیاری)' : 'Account Number (optional)',
+                  prefixIcon: const Icon(Icons.numbers_rounded, size: 20),
+                ),
+              ),
+              const SizedBox(height: 14),
+              TextField(
+                controller: _ibanController,
+                textDirection: TextDirection.ltr,
+                textCapitalization: TextCapitalization.characters,
+                inputFormatters: const [IranianIbanFormatter()],
+                decoration: InputDecoration(
+                  labelText: provider.isPersian ? 'شماره شبا (اختیاری)' : 'IBAN / Sheba (optional)',
+                  hintText: 'IR00 0000 0000 0000 0000 0000 00',
+                  prefixIcon: const Icon(Icons.account_balance_wallet_outlined, size: 20),
                 ),
               ),
             ],

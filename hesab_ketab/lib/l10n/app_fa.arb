@@ -202,7 +202,7 @@
   "invalidBackupCode": "خطا: کد پشتیبان نامعتبر است یا دستکاری شده است",
   "restoreDataAction": "بازیابی اطلاعات",
   "amortizationSchedule": "جدول استهلاک وام",
-  "installmentNumber": "شماره قسط",
+  "installmentNumber": "قسط",
   "installmentDate": "تاریخ سررسید",
   "installmentAmount": "مبلغ قسط",
   "principalShare": "سهم اصل",

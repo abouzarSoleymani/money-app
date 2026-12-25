@@ -160,6 +160,7 @@ class StorageService {
       'goals': <Map<String, dynamic>>[],
       'assets': <Map<String, dynamic>>[],
       'recurringRules': <Map<String, dynamic>>[],
+      'plannedExpenses': <Map<String, dynamic>>[],
     };
   }
 

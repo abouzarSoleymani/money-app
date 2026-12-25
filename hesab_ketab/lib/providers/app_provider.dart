@@ -7,6 +7,7 @@ import '../data/models/loan_model.dart';
 import '../data/models/goal_model.dart';
 import '../data/models/asset_model.dart';
 import '../data/models/recurring_rule_model.dart';
+import '../data/models/planned_expense_model.dart';
 import '../data/models/book_model.dart';
 import '../data/services/storage_service.dart';
 import '../data/services/google_drive_service.dart';
@@ -59,6 +60,7 @@ class AppProvider extends ChangeNotifier {
   List<GoalModel> _goals = [];
   List<AssetModel> _assets = [];
   List<RecurringRuleModel> _recurringRules = [];
+  List<PlannedExpenseModel> _plannedExpenses = [];
 
   // Filter state for transactions
   String _searchQuery = '';
@@ -104,6 +106,26 @@ class AppProvider extends ChangeNotifier {
   List<RecurringRuleModel> get recurringRules => List.unmodifiable(
         _recurringRules.where((r) => r.bookId == _activeBookId),
       );
+  List<PlannedExpenseModel> get plannedExpenses => List.unmodifiable(
+        _plannedExpenses
+            .where((p) => p.bookId == _activeBookId || (p.bookId.isEmpty && _activeBookId == 'book_default'))
+            .toList()
+          ..sort((a, b) => a.dueDate.compareTo(b.dueDate)),
+      );
+  List<PlannedExpenseModel> get duePlannedExpenses => plannedExpenses
+      .where((p) => p.isDueForReminder())
+      .toList();
+  double get currentMonthPlannedExpenseTotal {
+    final nowJ = JalaliDate.now();
+    return plannedExpenses
+        .where((p) => !p.isCompleted && p.includeInMonthExpense)
+        .where((p) {
+          final pJ = JalaliDate.fromDateTime(p.dueDate);
+          return pJ.year == nowJ.year && pJ.month == nowJ.month;
+        })
+        .fold(0.0, (acc, p) => acc + p.amount);
+  }
+  double get currentMonthTotalExpenseWithPlanned => currentMonthExpense + currentMonthPlannedExpenseTotal;
   Map<String, double> get exchangeRates => Map.unmodifiable(_exchangeRates);
 
   /// Returns conversion multiplier from [currencyCode] to the active base currency.
@@ -318,6 +340,9 @@ class AppProvider extends ChangeNotifier {
         ),
       ];
     }
+    if (!_books.any((b) => b.id == _activeBookId)) {
+      _activeBookId = _books.first.id;
+    }
 
     _accounts = (data['accounts'] as List<dynamic>?)
             ?.map((e) => AccountModel.fromJson(e as Map<String, dynamic>))
@@ -359,7 +384,12 @@ class AppProvider extends ChangeNotifier {
             .toList() ??
         [];
 
-    _materializeDueRecurringRules(persistChanges: false);
+    _plannedExpenses = (data['plannedExpenses'] as List<dynamic>?)
+            ?.map((e) => PlannedExpenseModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    _materializeDueRecurringRules(persistChanges: true);
     notifyListeners();
   }
 
@@ -375,6 +405,7 @@ class AppProvider extends ChangeNotifier {
       'goals': _goals.map((e) => e.toJson()).toList(),
       'assets': _assets.map((e) => e.toJson()).toList(),
       'recurringRules': _recurringRules.map((e) => e.toJson()).toList(),
+      'plannedExpenses': _plannedExpenses.map((e) => e.toJson()).toList(),
     };
     await _storageService.saveAppData(data);
   }
@@ -592,6 +623,58 @@ class AppProvider extends ChangeNotifier {
 
   Future<void> deleteRecurringRule(String ruleId) async {
     _recurringRules.removeWhere((r) => r.id == ruleId);
+    await _persist();
+    notifyListeners();
+  }
+
+  // --- Planned / Upcoming Expenses & Reminders ---
+  Future<void> addPlannedExpense(PlannedExpenseModel item) async {
+    final scoped = (item.bookId.isEmpty || item.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? item.copyWith(bookId: _activeBookId)
+        : item;
+    _plannedExpenses.add(scoped);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updatePlannedExpense(PlannedExpenseModel item) async {
+    final idx = _plannedExpenses.indexWhere((p) => p.id == item.id);
+    if (idx != -1) {
+      _plannedExpenses[idx] = item;
+      await _persist();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deletePlannedExpense(String id) async {
+    _plannedExpenses.removeWhere((p) => p.id == id);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> completePlannedExpense(String id, {DateTime? executedDate}) async {
+    final idx = _plannedExpenses.indexWhere((p) => p.id == id);
+    if (idx == -1) return;
+    final item = _plannedExpenses[idx];
+    if (item.isCompleted) return;
+
+    final txDate = executedDate ?? DateTime.now();
+    final tx = TransactionModel(
+      id: 'tx_plan_${item.id}_${txDate.millisecondsSinceEpoch}',
+      type: TransactionType.expense,
+      amount: item.amount,
+      accountId: item.accountId,
+      categoryId: item.categoryId,
+      date: txDate,
+      jalaliDate: JalaliDate.fromDateTime(txDate).formatShort(),
+      description: item.title,
+      bookId: item.bookId,
+    );
+    _transactions.add(tx);
+    if (item.accountId.isNotEmpty) {
+      _updateAccountBalance(item.accountId, -item.amount);
+    }
+    _plannedExpenses[idx] = item.copyWith(isCompleted: true);
     await _persist();
     notifyListeners();
   }

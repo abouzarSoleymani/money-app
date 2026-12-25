@@ -535,6 +535,8 @@ class GoogleDriveService {
       final people = (map['people'] as List?)?.length ?? 0;
       final goals = (map['goals'] as List?)?.length ?? 0;
       final assets = (map['assets'] as List?)?.length ?? 0;
+      final recurringRules = (map['recurringRules'] as List?)?.length ?? 0;
+      final plannedExpenses = (map['plannedExpenses'] as List?)?.length ?? 0;
       return {
         'accounts': accounts,
         'transactions': transactions,
@@ -544,6 +546,8 @@ class GoogleDriveService {
         'people': people,
         'goals': goals,
         'assets': assets,
+        'recurringRules': recurringRules,
+        'plannedExpenses': plannedExpenses,
       };
     } catch (_) {
       return {
@@ -555,6 +559,8 @@ class GoogleDriveService {
         'people': 0,
         'goals': 0,
         'assets': 0,
+        'recurringRules': 0,
+        'plannedExpenses': 0,
       };
     }
   }

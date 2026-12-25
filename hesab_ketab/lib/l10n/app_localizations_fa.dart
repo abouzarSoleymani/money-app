@@ -626,7 +626,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get amortizationSchedule => 'جدول استهلاک وام';
 
   @override
-  String get installmentNumber => 'شماره قسط';
+  String get installmentNumber => 'قسط';
 
   @override
   String get installmentDate => 'تاریخ سررسید';

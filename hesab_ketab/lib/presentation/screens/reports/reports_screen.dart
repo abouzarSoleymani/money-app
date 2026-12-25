@@ -13,6 +13,7 @@ import '../../../data/models/transaction_model.dart';
 import '../../../providers/app_provider.dart';
 import '../../widgets/app_date_picker_dialog.dart';
 import '../../widgets/chart_widgets.dart';
+import '../../widgets/monthly_breakdown_sheet.dart';
 
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
@@ -280,6 +281,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
                       color: AppColors.emerald,
                       isDark: isDark,
                       isPersian: isPersian,
+                      onTap: () => showMonthlyBreakdownSheet(
+                        context,
+                        isExpense: false,
+                        transactions: periodTxs,
+                        periodTitle: isPersian ? 'جزئیات درآمد ($periodLabel)' : 'Income Details ($periodLabel)',
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -292,6 +299,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
                       color: AppColors.coral,
                       isDark: isDark,
                       isPersian: isPersian,
+                      onTap: () => showMonthlyBreakdownSheet(
+                        context,
+                        isExpense: true,
+                        transactions: periodTxs,
+                        periodTitle: isPersian ? 'جزئیات هزینه ($periodLabel)' : 'Expense Details ($periodLabel)',
+                      ),
                     ),
                   ),
                 ],
@@ -516,8 +529,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
     required Color color,
     required bool isDark,
     required bool isPersian,
+    VoidCallback? onTap,
   }) {
-    return Container(
+    final card = Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
@@ -559,6 +573,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
           ),
         ],
       ),
+    );
+    if (onTap == null) return card;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: card,
     );
   }
 }

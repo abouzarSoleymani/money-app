@@ -1313,7 +1313,7 @@ abstract class AppLocalizations {
   /// No description provided for @installmentNumber.
   ///
   /// In en, this message translates to:
-  /// **'Installment #'**
+  /// **'Installment'**
   String get installmentNumber;
 
   /// No description provided for @installmentDate.

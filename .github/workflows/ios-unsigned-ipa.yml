@@ -1,0 +1,49 @@
+name: Build iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build_ios_ipa:
+    name: Build Unsigned IPA (macOS)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: hesab_ketab
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Dart & Flutter dependencies
+        run: flutter pub get
+
+      - name: Run static analysis & tests
+        run: |
+          flutter analyze
+          flutter test
+
+      - name: Build iOS release (no codesign)
+        run: flutter build ios --release --no-codesign
+
+      - name: Package Runner.app as unsigned .ipa
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -r -y ../hesab_ketab-unsigned.ipa Payload
+          ls -lh ../hesab_ketab-unsigned.ipa
+
+      - name: Upload unsigned .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hesab_ketab-unsigned-ipa
+          path: hesab_ketab/build/hesab_ketab-unsigned.ipa
+          retention-days: 14
+

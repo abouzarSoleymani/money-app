@@ -5,6 +5,9 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hesab_ketab/data/services/local_backup_service.dart';
 import 'package:hesab_ketab/providers/auth_provider.dart';
+import 'package:hesab_ketab/core/constants/default_categories.dart';
+import 'package:hesab_ketab/core/utils/icon_helper.dart';
+import 'package:hesab_ketab/core/utils/iranian_bank_utils.dart';
 import 'package:hesab_ketab/core/utils/jalali_engine.dart';
 import 'package:hesab_ketab/core/utils/currency_formatter.dart';
 import 'package:hesab_ketab/core/utils/financial_math.dart';
@@ -16,10 +19,13 @@ import 'package:hesab_ketab/data/services/google_drive_service.dart';
 import 'package:hesab_ketab/data/services/storage_service.dart';
 import 'package:hesab_ketab/data/models/loan_model.dart';
 import 'package:hesab_ketab/data/models/account_model.dart';
+import 'package:hesab_ketab/data/models/category_model.dart';
+import 'package:hesab_ketab/data/models/planned_expense_model.dart';
 import 'package:hesab_ketab/l10n/app_localizations.dart';
 import 'package:hesab_ketab/providers/app_provider.dart';
 import 'package:hesab_ketab/presentation/screens/loans/loans_screen.dart';
 import 'package:hesab_ketab/presentation/widgets/app_date_picker_dialog.dart';
+import 'package:hesab_ketab/presentation/widgets/monthly_breakdown_sheet.dart';
 
 
 void main() {
@@ -595,8 +601,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Tap add new loan button in AppBar
-      await tester.tap(find.byIcon(Icons.add_circle_outline_rounded));
+      // Tap add new loan button in section header
+      await tester.tap(find.text('وام جدید'));
       await tester.pumpAndSettle();
 
       final todayJ = JalaliDate.now();
@@ -687,6 +693,310 @@ void main() {
       expect(confirmedDate, isNotNull);
       final pickedJ = JalaliDate.fromDateTime(confirmedDate!);
       expect(pickedJ.month, 3); // Khordad
+    });
+  });
+
+  group('Phase 1: Bank Cards & Local Backup Tests', () {
+    test('AccountModel serializes and deserializes accountNumber and iban cleanly', () {
+      const card = AccountModel(
+        id: 'acc_card_1',
+        name: 'کارت ملت',
+        type: AccountType.bankCard,
+        balance: 5000000,
+        colorValue: 0xFF3B82F6,
+        bankName: 'ملت',
+        cardNumber: '6104337812345678',
+        accountNumber: '1234567890',
+        iban: 'IR120120000000123456789012',
+      );
+      final jsonMap = card.toJson();
+      final decoded = AccountModel.fromJson(jsonMap);
+      expect(decoded.cardNumber, '6104337812345678');
+      expect(decoded.accountNumber, '1234567890');
+      expect(decoded.iban, 'IR120120000000123456789012');
+
+      // Backwards compatibility when fields are absent
+      final legacy = AccountModel.fromJson({
+        'id': 'acc_legacy',
+        'name': 'قدیمی',
+        'type': 'bankCard',
+        'balance': 1000,
+      });
+      expect(legacy.accountNumber, isNull);
+      expect(legacy.iban, isNull);
+    });
+
+    test('Backup export and restore preserves bank card accountNumber and iban', () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+
+      await provider.addAccount(const AccountModel(
+        id: 'acc_bk_1',
+        name: 'بلو بانک',
+        type: AccountType.bankCard,
+        balance: 2500000,
+        colorValue: 0xFF0EA5E9,
+        bankName: 'بلو',
+        cardNumber: '6219861911112222',
+        accountNumber: '987654321',
+        iban: 'IR990560000000000987654321',
+      ));
+
+      final exported = provider.exportBackup();
+      final preview = provider.previewBackupContent(exported);
+      expect(preview.success, isTrue);
+      expect(preview.previewStats?.containsKey('recurringRules'), isTrue);
+
+      await provider.resetAllData();
+      expect(provider.accounts.any((a) => a.id == 'acc_bk_1'), isFalse);
+
+      final restored = provider.importBackup(exported);
+      expect(restored, isTrue);
+      final restoredAcc = provider.accounts.firstWhere((a) => a.id == 'acc_bk_1');
+      expect(restoredAcc.cardNumber, '6219861911112222');
+      expect(restoredAcc.accountNumber, '987654321');
+      expect(restoredAcc.iban, 'IR990560000000000987654321');
+    });
+  });
+
+  group('Phase 2: Loans UX, Overdue, Custom EndDate & Portfolio Report Tests', () {
+    test('LoanModel supports customEndDate override and clearCustomEndDate reset', () {
+      final start = DateTime(2026, 3, 21);
+      final customEnd = DateTime(2027, 6, 15);
+      final loan = LoanModel(
+        id: 'loan_custom_1',
+        name: 'وام مسکن',
+        principal: 100000000,
+        totalInstallments: 12,
+        installmentAmount: 9500000,
+        calculatedImpliedApr: 18.0,
+        startDate: start,
+        dueDay: 1,
+        customEndDate: customEnd,
+      );
+
+      expect(loan.endDate, customEnd);
+      final roundTrip = LoanModel.fromJson(loan.toJson());
+      expect(roundTrip.customEndDate, customEnd);
+      expect(roundTrip.endDate, customEnd);
+
+      final reset = roundTrip.copyWith(clearCustomEndDate: true);
+      expect(reset.customEndDate, isNull);
+      expect(reset.endDate, isNot(customEnd));
+    });
+
+    test('LoanModel detects overdue installments and calculates overdueDays', () {
+      final start = DateTime(2026, 1, 1);
+      final loan = LoanModel(
+        id: 'loan_od_1',
+        name: 'وام معوق',
+        principal: 12000000,
+        totalInstallments: 12,
+        paidInstallments: 0,
+        installmentAmount: 1000000,
+        calculatedImpliedApr: 0.0,
+        startDate: start,
+        dueDay: 5,
+      );
+
+      // Gregorian mode: next due date is 2026-01-05
+      expect(loan.isOverdueAt(DateTime(2026, 1, 5), false), isFalse);
+      expect(loan.isOverdueAt(DateTime(2026, 1, 10), false), isTrue);
+      expect(loan.overdueDaysAt(DateTime(2026, 1, 10), false), 5);
+
+      // Jalali mode: 2026-01-01 = 1404/10/11, dueDay=5 -> shifts 1st installment to 1404/11/05 (2026-01-25)
+      expect(loan.isOverdueAt(DateTime(2026, 1, 10), true), isFalse);
+      expect(loan.isOverdueAt(DateTime(2026, 1, 28), true), isTrue);
+      expect(loan.overdueDaysAt(DateTime(2026, 1, 28), true), 3);
+
+      final settled = loan.copyWith(paidInstallments: 12);
+      expect(settled.isOverdueAt(DateTime(2026, 12, 31), false), isFalse);
+      expect(settled.isOverdueAt(DateTime(2026, 12, 31), true), isFalse);
+    });
+
+    test('LoanPortfolioSummary computes total and current-month loan metrics accurately', () {
+      final loan1 = LoanModel(
+        id: 'l1',
+        name: 'وام ۱',
+        principal: 10000000,
+        totalInstallments: 10,
+        paidInstallments: 2,
+        installmentAmount: 1200000,
+        calculatedImpliedApr: 12,
+        startDate: DateTime(2026, 3, 21), // 1405/01/01
+        dueDay: 1,
+      );
+      final loan2 = LoanModel(
+        id: 'l2',
+        name: 'وام ۲',
+        principal: 5000000,
+        totalInstallments: 5,
+        paidInstallments: 0,
+        installmentAmount: 1100000,
+        calculatedImpliedApr: 10,
+        startDate: DateTime(2026, 3, 21), // 1405/01/01
+        dueDay: 1,
+      );
+
+      // Reference date in 1405/02/10 (Ordibehesht = 2nd installment, index 1):
+      // loan1 has paid 2 (index 0 and 1 -> 1405/02 is PAID), loan2 has paid 0 (index 1 -> UNPAID & OVERDUE)
+      final ref = JalaliDate(1405, 2, 10).toDateTime();
+      final summary = LoanPortfolioSummary.compute([loan1, loan2], now: ref, isJalali: true);
+
+      expect(summary.totalPaid, 2400000);
+      expect(summary.totalRemaining, (8 * 1200000) + (5 * 1100000));
+      expect(summary.overdueCount, 1);
+      expect(summary.currentMonthDueTotal, 1200000 + 1100000);
+      expect(summary.currentMonthPaid, 1200000);
+      expect(summary.currentMonthRemaining, 1100000);
+    });
+  });
+
+  group('Phase 3: Monthly Summary & Drill-Down Breakdown Tests', () {
+    test('MonthlyFlowBreakdown splits regular purchases, loan installments, and recurring bills accurately', () {
+      final now = DateTime.now();
+      final cats = [
+        const CategoryModel(id: 'c_food', name: 'خوراک', iconCodePoint: 0xe532, colorValue: 0xFFEF4444, isExpense: true),
+        const CategoryModel(id: 'cat_loan', name: 'قسط وام', iconCodePoint: 0xe84f, colorValue: 0xFF8B5CF6, isExpense: true),
+        const CategoryModel(id: 'c_bill', name: 'قبض', iconCodePoint: 0xe8b0, colorValue: 0xFFF59E0B, isExpense: true),
+      ];
+      final txs = [
+        TransactionModel(
+          id: 't1',
+          type: TransactionType.expense,
+          amount: 500000,
+          accountId: 'a1',
+          categoryId: 'c_food',
+          date: now,
+          jalaliDate: JalaliDate.fromDateTime(now).formatShort(),
+        ),
+        TransactionModel(
+          id: 't2',
+          type: TransactionType.expense,
+          amount: 2000000,
+          accountId: 'a1',
+          categoryId: 'cat_loan',
+          date: now,
+          jalaliDate: JalaliDate.fromDateTime(now).formatShort(),
+        ),
+        TransactionModel(
+          id: 't3',
+          type: TransactionType.expense,
+          amount: 300000,
+          accountId: 'a1',
+          categoryId: 'c_bill',
+          date: now,
+          jalaliDate: JalaliDate.fromDateTime(now).formatShort(),
+          isRecurring: true,
+        ),
+      ];
+
+      final breakdown = MonthlyFlowBreakdown.compute(
+        transactions: txs,
+        categories: cats,
+        isExpense: true,
+        isPersian: true,
+      );
+
+      expect(breakdown.total, 2800000);
+      expect(breakdown.regularTotal, 500000);
+      expect(breakdown.loanInstallmentsTotal, 2000000);
+      expect(breakdown.recurringTotal, 300000);
+      expect(breakdown.categories.first.categoryId, 'cat_loan');
+    });
+  });
+
+  group('Phase 4: Planned Expenses & Reminders Tests', () {
+    test('PlannedExpense respects includeInMonthExpense toggle, completes without double-counting, and survives backup', () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = await StorageService.init();
+      final provider = AppProvider(storage);
+
+      final accId = provider.accounts.first.id;
+      final initialBal = provider.accounts.first.balance;
+      final now = DateTime.now();
+
+      await provider.addPlannedExpense(PlannedExpenseModel(
+        id: 'plan_1',
+        title: 'خرید هدفون',
+        amount: 400000,
+        dueDate: now,
+        accountId: accId,
+        categoryId: 'cat_other',
+        remindMe: true,
+        includeInMonthExpense: true,
+      ));
+
+      await provider.addPlannedExpense(PlannedExpenseModel(
+        id: 'plan_2',
+        title: 'خرید اختیاری',
+        amount: 250000,
+        dueDate: now,
+        accountId: accId,
+        categoryId: 'cat_other',
+        remindMe: true,
+        includeInMonthExpense: false,
+      ));
+
+      expect(provider.duePlannedExpenses.length, 2);
+      expect(provider.currentMonthPlannedExpenseTotal, 400000);
+      expect(provider.currentMonthTotalExpenseWithPlanned, provider.currentMonthExpense + 400000);
+
+      // Backup & restore check
+      final exported = provider.exportBackup();
+      await provider.resetAllData();
+      expect(provider.plannedExpenses, isEmpty);
+      expect(provider.importBackup(exported), isTrue);
+      expect(provider.plannedExpenses.length, 2);
+
+      // Complete plan_1 -> turns into real expense transaction and deducts account balance without double counting
+      await provider.completePlannedExpense('plan_1', executedDate: now);
+      expect(provider.currentMonthPlannedExpenseTotal, 0);
+      expect(provider.currentMonthExpense, 400000);
+      expect(provider.currentMonthTotalExpenseWithPlanned, 400000);
+      expect(provider.getAccountById(accId)?.balance, initialBal - 400000);
+    });
+  });
+
+  group('Phase 5: Iranian Card/IBAN, Loan Card Totals, Schedule Label & Icon Library Tests', () {
+    test('IranianBankUtils formats and validates 16-digit cards and IR+24-digit Sheba/IBAN', () {
+      const cardFmt = IranianCardNumberFormatter();
+      final cardRes = cardFmt.formatEditUpdate(
+        TextEditingValue.empty,
+        const TextEditingValue(text: '۶۰۳۷۹۹۷۴۱۲۳۴۵۶۷۸۹۹'),
+      );
+      expect(cardRes.text, '6037 9974 1234 5678');
+      expect(IranianBankUtils.normalizeCardNumber(cardRes.text), '6037997412345678');
+      expect(IranianBankUtils.isValidCardNumber('6037997412345678'), isTrue);
+      expect(IranianBankUtils.isValidCardNumber('60379974'), isFalse);
+
+      const ibanFmt = IranianIbanFormatter();
+      final ibanRes = ibanFmt.formatEditUpdate(
+        TextEditingValue.empty,
+        const TextEditingValue(text: '۱۲۰۱۲۰۰۰۰۰۰۰۱۲۳۴۵۶۷۸۹۰۱۲'),
+      );
+      expect(ibanRes.text.startsWith('IR12 0120'), isTrue);
+      expect(IranianBankUtils.normalizeIban(ibanRes.text), 'IR120120000000123456789012');
+      expect(IranianBankUtils.isValidIban('IR120120000000123456789012'), isTrue);
+      expect(IranianBankUtils.isValidIban('IR1234'), isFalse);
+    });
+
+    test('IconHelper includes all DefaultCategories icons and provides rich searchable library', () {
+      expect(IconHelper.library.length, greaterThanOrEqualTo(80));
+      for (final def in [...DefaultCategories.expenseCategories, ...DefaultCategories.incomeCategories]) {
+        expect(
+          IconHelper.availableIcons.containsKey(def.icon.codePoint),
+          isTrue,
+          reason: 'Missing icon in IconHelper for ${def.id}',
+        );
+      }
+    });
+
+    test('Amortization schedule installment label omits "شماره"', () async {
+      final fa = await AppLocalizations.delegate.load(const Locale('fa'));
+      expect(fa.installmentNumber, 'قسط');
+      expect(fa.installmentNumber.contains('شماره'), isFalse);
     });
   });
 }

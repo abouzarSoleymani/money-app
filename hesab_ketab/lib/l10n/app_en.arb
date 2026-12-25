@@ -202,7 +202,7 @@
   "invalidBackupCode": "Error: Invalid or corrupted backup code",
   "restoreDataAction": "Restore Data",
   "amortizationSchedule": "Amortization Schedule",
-  "installmentNumber": "Installment #",
+  "installmentNumber": "Installment",
   "installmentDate": "Due Date",
   "installmentAmount": "Amount",
   "principalShare": "Principal",
