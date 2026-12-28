@@ -9,6 +9,7 @@ import '../data/models/asset_model.dart';
 import '../data/models/recurring_rule_model.dart';
 import '../data/models/planned_expense_model.dart';
 import '../data/models/credit_wallet_model.dart';
+import '../data/models/commitment_model.dart';
 import '../data/models/book_model.dart';
 import '../data/services/storage_service.dart';
 import '../data/services/google_drive_service.dart';
@@ -65,6 +66,7 @@ class AppProvider extends ChangeNotifier {
   List<PlannedExpenseModel> _plannedExpenses = [];
   List<CreditWalletModel> _creditWallets = [];
   List<CreditPurchasePlan> _creditPlans = [];
+  List<CommitmentModel> _commitments = [];
 
   // Filter state for transactions
   String _searchQuery = '';
@@ -136,6 +138,15 @@ class AppProvider extends ChangeNotifier {
   double get totalCreditUsed => creditWallets.fold(0.0, (acc, w) => acc + w.usedCredit);
   double get totalCreditLimit => creditWallets.fold(0.0, (acc, w) => acc + w.creditLimit);
   double get totalAvailableCredit => creditWallets.fold(0.0, (acc, w) => acc + w.availableCredit);
+  List<CommitmentModel> get commitments => List.unmodifiable(
+        _commitments
+            .where((c) => c.bookId == _activeBookId || (c.bookId.isEmpty && _activeBookId == 'book_default'))
+            .toList(),
+      );
+  double get totalCommitmentsAsset =>
+      commitments.fold(0.0, (acc, c) => acc + c.netWorthAssetContribution);
+  double get totalCommitmentsDebt =>
+      commitments.fold(0.0, (acc, c) => acc + c.netWorthDebtContribution);
   double get currentMonthPlannedExpenseTotal {
     final nowJ = JalaliDate.now();
     return plannedExpenses
@@ -214,7 +225,9 @@ class AppProvider extends ChangeNotifier {
     double payable = totalDebtsPayable;
     double loansDebt = loans.fold(0.0, (acc, l) => acc + l.remainingDebt);
     double creditDebt = totalCreditUsed;
-    return liquid + assetsVal + receivable - payable - loansDebt - creditDebt;
+    double commitAsset = totalCommitmentsAsset;
+    double commitDebt = totalCommitmentsDebt;
+    return liquid + assetsVal + receivable + commitAsset - payable - loansDebt - creditDebt - commitDebt;
   }
 
   double get totalAssetsValue {
@@ -421,6 +434,11 @@ class AppProvider extends ChangeNotifier {
             .toList() ??
         [];
 
+    _commitments = (data['commitments'] as List<dynamic>?)
+            ?.map((e) => CommitmentModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
     _materializeDueRecurringRules(persistChanges: true);
     notifyListeners();
   }
@@ -440,6 +458,7 @@ class AppProvider extends ChangeNotifier {
       'plannedExpenses': _plannedExpenses.map((e) => e.toJson()).toList(),
       'creditWallets': _creditWallets.map((e) => e.toJson()).toList(),
       'creditPlans': _creditPlans.map((e) => e.toJson()).toList(),
+      'commitments': _commitments.map((e) => e.toJson()).toList(),
     };
     await _storageService.saveAppData(data);
   }
@@ -489,6 +508,7 @@ class AppProvider extends ChangeNotifier {
       plannedExpenses: _plannedExpenses,
       creditWallets: _creditWallets,
       creditPlans: _creditPlans,
+      commitments: _commitments,
       loanNotificationsEnabled: _isLoanNotificationEnabled,
       loanLeadDays: _loanNotificationLeadDays,
       isPersian: _appLanguage == 'fa',
@@ -1133,6 +1153,180 @@ class AppProvider extends ChangeNotifier {
       nextDueDate: nextDue,
     );
 
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  // --- Commitments & Family Funds (اقساط و تعهدات) ---
+  Future<void> addCommitment(CommitmentModel item, {bool deductUpfrontFromAccount = false}) async {
+    final scoped = (item.bookId.isEmpty || item.bookId == 'book_default') && _activeBookId != 'book_default'
+        ? item.copyWith(bookId: _activeBookId)
+        : item;
+    _commitments.add(scoped);
+
+    if (deductUpfrontFromAccount &&
+        scoped.upfrontPayment > 0 &&
+        scoped.defaultAccountId != null &&
+        scoped.defaultAccountId!.isNotEmpty) {
+      _updateAccountBalance(scoped.defaultAccountId!, -scoped.upfrontPayment);
+      _transactions.add(
+        TransactionModel(
+          id: 'tx_com_up_${DateTime.now().millisecondsSinceEpoch}',
+          type: TransactionType.expense,
+          amount: scoped.upfrontPayment,
+          accountId: scoped.defaultAccountId!,
+          categoryId: scoped.categoryId,
+          date: scoped.startDate,
+          jalaliDate: JalaliDate.fromDateTime(scoped.startDate).formatShort(),
+          description: '${_appLanguage == 'fa' ? 'پیش‌پرداخت' : 'Upfront'}: ${scoped.title}',
+          bookId: scoped.bookId,
+        ),
+      );
+    }
+
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> updateCommitment(CommitmentModel item) async {
+    final idx = _commitments.indexWhere((c) => c.id == item.id);
+    if (idx != -1) {
+      _commitments[idx] = item;
+      await _persist();
+      _syncNotifications();
+      notifyListeners();
+    }
+  }
+
+  Future<void> deleteCommitment(String id) async {
+    _commitments.removeWhere((c) => c.id == id);
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> toggleCommitmentInstallment(String commitmentId, int installmentIndex) async {
+    final cIdx = _commitments.indexWhere((c) => c.id == commitmentId);
+    if (cIdx == -1) return;
+    final commitment = _commitments[cIdx];
+    final updated = commitment.installments.map((inst) {
+      if (inst.index != installmentIndex) return inst;
+      final nextPaid = !inst.isPaid;
+      return inst.copyWith(
+        isPaid: nextPaid,
+        paidDate: nextPaid ? DateTime.now() : null,
+        clearPaidDate: !nextPaid,
+      );
+    }).toList();
+    _commitments[cIdx] = commitment.copyWith(installments: updated);
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> updateCommitmentInstallmentAmount(
+    String commitmentId,
+    int installmentIndex,
+    double newAmount,
+  ) async {
+    if (newAmount <= 0) return;
+    final cIdx = _commitments.indexWhere((c) => c.id == commitmentId);
+    if (cIdx == -1) return;
+    final commitment = _commitments[cIdx];
+    final updated = commitment.installments.map((inst) {
+      if (inst.index != installmentIndex) return inst;
+      return inst.copyWith(amount: newAmount);
+    }).toList();
+    _commitments[cIdx] = commitment.copyWith(installments: updated);
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> payCommitmentInstallment({
+    required String commitmentId,
+    required int installmentIndex,
+    required double customAmount,
+    required String fromAccountId,
+  }) async {
+    if (customAmount <= 0) return;
+    final cIdx = _commitments.indexWhere((c) => c.id == commitmentId);
+    if (cIdx == -1) return;
+    final commitment = _commitments[cIdx];
+    final now = DateTime.now();
+
+    if (fromAccountId.isNotEmpty) {
+      _updateAccountBalance(fromAccountId, -customAmount);
+      _transactions.add(
+        TransactionModel(
+          id: 'tx_com_${commitment.id}_${installmentIndex}_${now.millisecondsSinceEpoch}',
+          type: TransactionType.expense,
+          amount: customAmount,
+          accountId: fromAccountId,
+          categoryId: commitment.categoryId,
+          date: now,
+          jalaliDate: JalaliDate.fromDateTime(now).formatShort(),
+          description: '${commitment.title} (${_appLanguage == 'fa' ? 'قسط' : 'Inst.'} $installmentIndex)',
+          bookId: commitment.bookId,
+        ),
+      );
+    }
+
+    final updated = commitment.installments.map((inst) {
+      if (inst.index != installmentIndex) return inst;
+      return inst.copyWith(
+        amount: customAmount,
+        isPaid: true,
+        paidDate: now,
+        accountId: fromAccountId,
+      );
+    }).toList();
+
+    _commitments[cIdx] = commitment.copyWith(installments: updated);
+    await _persist();
+    _syncNotifications();
+    notifyListeners();
+  }
+
+  Future<void> markFamilyFundWon({
+    required String commitmentId,
+    required String toAccountId,
+    double? potAmount,
+    DateTime? wonDate,
+  }) async {
+    final cIdx = _commitments.indexWhere((c) => c.id == commitmentId);
+    if (cIdx == -1) return;
+    final commitment = _commitments[cIdx];
+    if (commitment.type != CommitmentType.familyFund) return;
+
+    final amount = potAmount ?? commitment.totalPotAmount;
+    final date = wonDate ?? DateTime.now();
+
+    if (amount > 0 && toAccountId.isNotEmpty) {
+      _updateAccountBalance(toAccountId, amount);
+      _transactions.add(
+        TransactionModel(
+          id: 'tx_fund_win_${commitment.id}_${date.millisecondsSinceEpoch}',
+          type: TransactionType.income,
+          amount: amount,
+          accountId: toAccountId,
+          categoryId: 'cat_other_inc',
+          date: date,
+          jalaliDate: JalaliDate.fromDateTime(date).formatShort(),
+          description: '${_appLanguage == 'fa' ? 'دریافت قرعه صندوق' : 'Family Fund Payout'}: ${commitment.title}',
+          bookId: commitment.bookId,
+        ),
+      );
+    }
+
+    _commitments[cIdx] = commitment.copyWith(
+      hasWon: true,
+      totalPotAmount: amount,
+      wonDate: date,
+      wonAccountId: toAccountId,
+    );
     await _persist();
     _syncNotifications();
     notifyListeners();

@@ -9,6 +9,7 @@ import '../../core/utils/currency_formatter.dart';
 import '../models/loan_model.dart';
 import '../models/planned_expense_model.dart';
 import '../models/credit_wallet_model.dart';
+import '../models/commitment_model.dart';
 
 class NotificationService {
   NotificationService._();
@@ -133,6 +134,7 @@ class NotificationService {
     required List<PlannedExpenseModel> plannedExpenses,
     List<CreditWalletModel> creditWallets = const [],
     List<CreditPurchasePlan> creditPlans = const [],
+    List<CommitmentModel> commitments = const [],
     required bool loanNotificationsEnabled,
     required int loanLeadDays,
     bool isPersian = true,
@@ -253,6 +255,44 @@ class NotificationService {
                 : 'Installment: $amountStr • Due soon',
             scheduled,
             creditDetails,
+            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          );
+        }
+      }
+
+      if (loanNotificationsEnabled && commitments.isNotEmpty) {
+        final commitDetails = _details(
+          channelId: 'hesab_ketab_commitments',
+          channelName: isPersian ? 'یادآور اقساط و تعهدات' : 'Commitments & Installments',
+          channelDesc: isPersian ? 'یادآوری سررسید بیمه، خرید قسطی و صندوق' : 'Commitment installment reminders',
+        );
+        for (final c in commitments) {
+          final nextInst = c.nextUnpaidInstallment;
+          if (nextInst == null) continue;
+          final target = nextInst.dueDate.subtract(Duration(days: loanLeadDays));
+          final scheduled = tz.TZDateTime(
+            tz.local,
+            target.year,
+            target.month,
+            target.day,
+            9,
+            0,
+          );
+          if (!scheduled.isAfter(now)) continue;
+
+          final amountStr = CurrencyFormatter.formatAmount(
+            nextInst.amount,
+            currency: isPersian ? 'تومان' : 'IRT',
+            usePersianDigits: isPersian,
+          );
+          await _plugin.zonedSchedule(
+            nextId++,
+            isPersian ? 'سررسید ${c.title}' : 'Due: ${c.title}',
+            isPersian
+                ? 'قسط ${CurrencyFormatter.formatDigits(nextInst.index, usePersianDigits: true)}: $amountStr'
+                : 'Installment ${nextInst.index}: $amountStr',
+            scheduled,
+            commitDetails,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           );
         }

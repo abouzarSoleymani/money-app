@@ -16,6 +16,7 @@ import '../../widgets/bottom_sheets/manage_categories_sheet.dart';
 import '../../widgets/bottom_sheets/set_monthly_budget_sheet.dart';
 import '../loans/loans_screen.dart';
 import '../credit/credit_wallets_screen.dart';
+import '../commitments/commitments_screen.dart';
 import '../debt_planner/debt_planner_screen.dart';
 import '../books/books_screen.dart';
 import '../recurring/recurring_rules_screen.dart';
@@ -516,6 +517,17 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CreditWalletsScreen())),
+                ),
+                Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder, height: 1),
+                ListTile(
+                  leading: const Icon(Icons.assignment_turned_in_rounded, color: AppColors.cyan),
+                  title: Text(isPersian ? 'اقساط و تعهدات' : 'Installments & Commitments'),
+                  subtitle: Text(
+                    isPersian ? 'بیمه، خرید قسطی، صندوق خانگی و قراردادها' : 'Insurance, purchases, family funds & contracts',
+                    style: TextStyle(fontSize: 12, color: isDark ? AppColors.textTertiaryDark : AppColors.textSecondaryLight),
+                  ),
+                  trailing: const Icon(Icons.chevron_left_rounded),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CommitmentsScreen())),
                 ),
                 Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder, height: 1),
                 ListTile(

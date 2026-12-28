@@ -23,6 +23,7 @@ import '../../widgets/bottom_sheets/add_asset_sheet.dart';
 import '../../widgets/bottom_sheets/new_savings_goal_sheet.dart';
 import '../loans/loans_screen.dart';
 import '../credit/credit_wallets_screen.dart';
+import '../commitments/commitments_screen.dart';
 import '../debt_planner/debt_planner_screen.dart';
 import '../books/books_screen.dart';
 import '../recurring/recurring_rules_screen.dart';
@@ -1477,6 +1478,52 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           const Icon(Icons.chevron_left_rounded, color: AppColors.emerald),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                ],
+
+                if (provider.commitments.isNotEmpty) ...[
+                  InkWell(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const CommitmentsScreen()),
+                    ),
+                    borderRadius: BorderRadius.circular(18),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: AppColors.cyan.withOpacity(0.09),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.cyan.withOpacity(0.35)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.assignment_turned_in_rounded, color: AppColors.cyan, size: 22),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isPersian ? 'اقساط و تعهدات' : 'Installments & Commitments',
+                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.cyan),
+                                ),
+                                Text(
+                                  isPersian
+                                      ? 'مانده: ${CurrencyFormatter.formatAmount(provider.totalCommitmentsDebt, currency: currency, usePersianDigits: true)} • پس‌انداز صندوق: ${CurrencyFormatter.formatAmount(provider.totalCommitmentsAsset, currency: currency, usePersianDigits: true)}'
+                                      : 'Remaining: ${CurrencyFormatter.formatAmount(provider.totalCommitmentsDebt, currency: currency, usePersianDigits: false)}',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_left_rounded, color: AppColors.cyan),
                         ],
                       ),
                     ),

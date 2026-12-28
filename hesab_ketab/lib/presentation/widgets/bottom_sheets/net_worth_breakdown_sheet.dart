@@ -20,6 +20,8 @@ class NetWorthBreakdownSheet extends StatelessWidget {
     final payable = provider.totalDebtsPayable;
     final loansDebt = provider.loans.fold<double>(0.0, (acc, l) => acc + l.remainingDebt);
     final creditDebt = provider.totalCreditUsed;
+    final commitAsset = provider.totalCommitmentsAsset;
+    final commitDebt = provider.totalCommitmentsDebt;
     final netWorth = provider.netWorth;
 
     String fmt(double amount) => CurrencyFormatter.formatAmount(
@@ -94,8 +96,8 @@ class NetWorthBreakdownSheet extends StatelessWidget {
                     _buildSummaryBanner(
                       isDark: isDark,
                       isPersian: isPersian,
-                      positiveTotal: liquid + assetsVal + receivable,
-                      negativeTotal: payable + loansDebt + creditDebt,
+                      positiveTotal: liquid + assetsVal + receivable + commitAsset,
+                      negativeTotal: payable + loansDebt + creditDebt + commitDebt,
                       fmt: fmt,
                     ),
                     const SizedBox(height: 18),
@@ -201,6 +203,42 @@ class NetWorthBreakdownSheet extends StatelessWidget {
                         );
                       }).toList(),
                     ),
+                    if (commitAsset > 0) ...[
+                      const SizedBox(height: 14),
+                      _buildSection(
+                        isDark: isDark,
+                        title: isPersian ? '۷. پس‌انداز صندوق‌های خانگی (+)' : '7. Family Fund Savings (+)',
+                        total: fmt(commitAsset),
+                        accentColor: AppColors.emerald,
+                        emptyText: '',
+                        items: provider.commitments.where((c) => c.netWorthAssetContribution > 0).map((c) {
+                          return _DetailRowData(
+                            title: c.title,
+                            subtitle: isPersian ? 'در انتظار قرعه‌کشی' : 'Pending payout',
+                            value: fmt(c.netWorthAssetContribution),
+                          );
+                        }).toList(),
+                      ),
+                    ],
+                    if (commitDebt > 0) ...[
+                      const SizedBox(height: 14),
+                      _buildSection(
+                        isDark: isDark,
+                        title: isPersian ? 'مانده اقساط و تعهدات (-)' : 'Commitments & Installments (-)',
+                        total: '- ${fmt(commitDebt)}',
+                        accentColor: AppColors.coral,
+                        emptyText: '',
+                        items: provider.commitments.where((c) => c.netWorthDebtContribution > 0).map((c) {
+                          return _DetailRowData(
+                            title: c.title,
+                            subtitle: isPersian
+                                ? '${CurrencyFormatter.formatDigits(c.remainingInstallmentsCount, usePersianDigits: true)} قسط باقی‌مانده'
+                                : '${c.remainingInstallmentsCount} left',
+                            value: '- ${fmt(c.netWorthDebtContribution)}',
+                          );
+                        }).toList(),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                   ],
                 ),
