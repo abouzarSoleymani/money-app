@@ -92,6 +92,30 @@ void main() {
       expect(sharedFileNames, [shared.fileName]);
       expect(await service.listLocalBackups(), isEmpty);
     });
+
+    test('saveBackupToDevice does not create archive file on cancel and writes to chosen path', () async {
+      final cancelSvc = LocalBackupService(
+        baseDirProvider: () async => archiveRoot,
+        tempDirProvider: () async => shareTempRoot,
+        saveFileHandler: ({required dialogTitle, required fileName, required bytes}) async => null,
+      );
+      final cancelRes = await cancelSvc.saveBackupToDevice('{"a":1}', dialogTitle: 'Save');
+      expect(cancelRes.success, true);
+      expect(cancelRes.cancelled, true);
+      expect(await cancelSvc.listLocalBackups(), isEmpty);
+
+      final outPath = '${tempRoot.path}/chosen.json';
+      final okSvc = LocalBackupService(
+        baseDirProvider: () async => archiveRoot,
+        tempDirProvider: () async => shareTempRoot,
+        saveFileHandler: ({required dialogTitle, required fileName, required bytes}) async => outPath,
+      );
+      final okRes = await okSvc.saveBackupToDevice('{"a":2}', dialogTitle: 'Save');
+      expect(okRes.success, true);
+      expect(okRes.cancelled, false);
+      expect(await File(outPath).readAsString(), '{"a":2}');
+      expect(await okSvc.listLocalBackups(), isEmpty);
+    });
   });
 
   group('GoogleDriveService REST API, Scheduling & Double-Wrap Fix Tests', () {
@@ -131,6 +155,13 @@ void main() {
         },
       );
     }
+
+    test('uploadBackupAndShare fails without creating files when Drive is not connected', () async {
+      final drive = buildDriveService(MockClient((_) async => http.Response('{}', 200)));
+      final res = await drive.uploadBackupAndShare(appDataJson: '{"a":1}');
+      expect(res.success, false);
+      expect(shareCallCount, 0);
+    });
 
     test('uploadBackupAndShare unwraps StorageService.exportBackup() without double-wrapping', () async {
       final drive = buildDriveService(MockClient((_) async => http.Response('{}', 200)));
@@ -314,6 +345,7 @@ void main() {
       );
       final initialCount = provider.accounts.length;
 
+      await provider.linkGoogleDrive('user@gmail.com');
       final backupRes = await provider.backupToGoogleDrive();
       expect(backupRes.success, true);
 

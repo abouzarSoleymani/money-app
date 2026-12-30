@@ -222,6 +222,17 @@ class GoogleDriveService {
     bool openShareSheet = true,
   }) async {
     try {
+      final token = apiAccessToken;
+      final hasAccount = isLinked ||
+          (accountEmail != null && accountEmail.trim().isNotEmpty) ||
+          (token != null && token.isNotEmpty);
+      if (!hasAccount) {
+        return GoogleDriveBackupResult(
+          success: false,
+          message: 'حساب گوگل درایو متصل نیست.',
+        );
+      }
+
       final now = DateTime.now();
       final unwrapped = _unwrapAppData(appDataJson);
       final rawDataJson = unwrapped.rawData;
@@ -292,7 +303,6 @@ class GoogleDriveService {
       // 5. If Google Drive REST API access token is present, upload silently to Drive
       bool directUploaded = false;
       bool unauthorized = false;
-      final token = apiAccessToken;
       if (token != null && token.isNotEmpty) {
         final apiResult = await uploadDirectToDriveApi(
           accessToken: token,

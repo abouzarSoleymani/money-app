@@ -20,107 +20,9 @@ class BackupAndDataScreen extends StatelessWidget {
   const BackupAndDataScreen({super.key});
 
   void _showConnectGoogleDialog(BuildContext context, AppProvider provider) {
-    final l10n = context.l10n;
-    final emailCtrl = TextEditingController(text: provider.googleDriveEmail ?? '');
-    final tokenCtrl = TextEditingController(text: provider.googleDriveApiToken ?? '');
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    showDialog(
+    showDialog<void>(
       context: context,
-      builder: (ctx) {
-        return AlertDialog(
-          backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Row(
-            children: [
-              const Icon(Icons.add_to_drive_rounded, color: AppColors.blue),
-              const SizedBox(width: 8),
-              Text(l10n.connectGoogleDrive),
-            ],
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.googleDriveEmailPrompt, style: const TextStyle(fontSize: 12)),
-                const SizedBox(height: 14),
-                TextField(
-                  controller: emailCtrl,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: InputDecoration(
-                    labelText: l10n.googleEmailLabel,
-                    hintText: 'example@gmail.com',
-                    prefixIcon: const Icon(Icons.email_outlined, size: 20),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: tokenCtrl,
-                  decoration: InputDecoration(
-                    labelText: l10n.googleTokenLabel,
-                    hintText: l10n.googleTokenHint,
-                    prefixIcon: const Icon(Icons.vpn_key_outlined, size: 20),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: isDark ? AppColors.darkElevated : AppColors.lightElevated,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.folder_outlined, size: 16, color: AppColors.blue),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          '${l10n.storagePathLabel} Google Drive / HesabKetab_Backups',
-                          style: const TextStyle(fontSize: 11),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            if (provider.isGoogleDriveLinked)
-              TextButton(
-                onPressed: () {
-                  provider.disconnectGoogleDrive();
-                  Navigator.of(ctx).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.googleDriveDisconnected)),
-                  );
-                },
-                child: Text(l10n.disconnect, style: const TextStyle(color: AppColors.coral)),
-              ),
-            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.cancel)),
-            ElevatedButton(
-              onPressed: () {
-                final email = emailCtrl.text.trim();
-                if (email.contains('@') && email.contains('.')) {
-                  provider.linkGoogleDrive(email);
-                  final token = tokenCtrl.text.trim();
-                  provider.setGoogleDriveApiToken(token.isNotEmpty ? token : null);
-                  Navigator.of(ctx).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.googleConnectedToast(email))),
-                  );
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.enterValidEmail)),
-                  );
-                }
-              },
-              child: Text(l10n.saveAndConnect),
-            ),
-          ],
-        );
-      },
+      builder: (_) => _ConnectGoogleDialog(provider: provider),
     );
   }
 
@@ -1404,6 +1306,10 @@ class BackupAndDataScreen extends StatelessWidget {
                         Expanded(
                           child: ElevatedButton.icon(
                             onPressed: () async {
+                              if (!provider.isGoogleDriveLinked) {
+                                _showConnectGoogleDialog(context, provider);
+                                return;
+                              }
                               final messenger = ScaffoldMessenger.of(context);
                               final res = await provider.backupToGoogleDrive();
                               messenger.showSnackBar(
@@ -1574,6 +1480,131 @@ class BackupAndDataScreen extends StatelessWidget {
         side: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Column(children: children),
+    );
+  }
+}
+
+class _ConnectGoogleDialog extends StatefulWidget {
+  final AppProvider provider;
+  const _ConnectGoogleDialog({required this.provider});
+
+  @override
+  State<_ConnectGoogleDialog> createState() => _ConnectGoogleDialogState();
+}
+
+class _ConnectGoogleDialogState extends State<_ConnectGoogleDialog> {
+  late final TextEditingController _emailCtrl;
+  late final TextEditingController _tokenCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailCtrl = TextEditingController(text: widget.provider.googleDriveEmail ?? '');
+    _tokenCtrl = TextEditingController(text: widget.provider.googleDriveApiToken ?? '');
+  }
+
+  @override
+  void dispose() {
+    _emailCtrl.dispose();
+    _tokenCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return AlertDialog(
+      backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      title: Row(
+        children: [
+          const Icon(Icons.add_to_drive_rounded, color: AppColors.blue),
+          const SizedBox(width: 8),
+          Text(l10n.connectGoogleDrive),
+        ],
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.googleDriveEmailPrompt, style: const TextStyle(fontSize: 12)),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _emailCtrl,
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(
+                labelText: l10n.googleEmailLabel,
+                hintText: 'example@gmail.com',
+                prefixIcon: const Icon(Icons.email_outlined, size: 20),
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _tokenCtrl,
+              decoration: InputDecoration(
+                labelText: l10n.googleTokenLabel,
+                hintText: l10n.googleTokenHint,
+                prefixIcon: const Icon(Icons.vpn_key_outlined, size: 20),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkElevated : AppColors.lightElevated,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.folder_outlined, size: 16, color: AppColors.blue),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      '${l10n.storagePathLabel} Google Drive / HesabKetab_Backups',
+                      style: const TextStyle(fontSize: 11),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        if (widget.provider.isGoogleDriveLinked)
+          TextButton(
+            onPressed: () {
+              widget.provider.disconnectGoogleDrive();
+              Navigator.of(context).pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.googleDriveDisconnected)),
+              );
+            },
+            child: Text(l10n.disconnect, style: const TextStyle(color: AppColors.coral)),
+          ),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.cancel)),
+        ElevatedButton(
+          onPressed: () {
+            final email = _emailCtrl.text.trim();
+            if (email.contains('@') && email.contains('.')) {
+              widget.provider.linkGoogleDrive(email);
+              final token = _tokenCtrl.text.trim();
+              widget.provider.setGoogleDriveApiToken(token.isNotEmpty ? token : null);
+              Navigator.of(context).pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.googleConnectedToast(email))),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.enterValidEmail)),
+              );
+            }
+          },
+          child: Text(l10n.saveAndConnect),
+        ),
+      ],
     );
   }
 }

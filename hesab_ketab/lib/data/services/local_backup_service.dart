@@ -39,11 +39,17 @@ class LocalBackupService {
   final Future<Directory> Function()? baseDirProvider;
   final Future<Directory> Function()? tempDirProvider;
   final Future<void> Function(List<XFile> files, {String? subject, String? text})? shareHandler;
+  final Future<String?> Function({
+    required String dialogTitle,
+    required String fileName,
+    required Uint8List bytes,
+  })? saveFileHandler;
 
   LocalBackupService({
     this.baseDirProvider,
     this.tempDirProvider,
     this.shareHandler,
+    this.saveFileHandler,
   });
 
   Future<Directory> _getBackupDirectory() async {
@@ -87,33 +93,40 @@ class LocalBackupService {
     );
   }
 
-  /// Saves a copy in the local archive and opens the OS native Save-As / SAF picker
-  /// so the user can store the `.json` file anywhere on their phone (Downloads, Files, etc.).
+  /// Opens the OS native Save-As / SAF picker first and only writes when the user picks a destination.
   Future<LocalBackupSaveResult> saveBackupToDevice(
     String backupJson, {
     required String dialogTitle,
   }) async {
     try {
-      final archiveInfo = await saveBackupToLocalArchive(backupJson);
+      final fileName = _generateFileName();
       final bytes = Uint8List.fromList(utf8.encode(backupJson));
-      final savedUri = await FilePicker.saveFile(
-        dialogTitle: dialogTitle,
-        fileName: archiveInfo.fileName,
-        bytes: bytes,
-        mimeType: 'application/json',
-      );
-      if (savedUri == null) {
-        return LocalBackupSaveResult(
+      final savedUri = saveFileHandler != null
+          ? await saveFileHandler!(
+              dialogTitle: dialogTitle,
+              fileName: fileName,
+              bytes: bytes,
+            )
+          : await FilePicker.saveFile(
+              dialogTitle: dialogTitle,
+              fileName: fileName,
+              bytes: bytes,
+              mimeType: 'application/json',
+            );
+      final uriStr = savedUri?.toString().trim();
+      if (uriStr == null || uriStr.isEmpty) {
+        return const LocalBackupSaveResult(
           success: true,
           cancelled: true,
-          archiveFile: archiveInfo,
         );
+      }
+      if (!uriStr.startsWith('content://')) {
+        await File(uriStr).writeAsBytes(bytes, flush: true);
       }
       return LocalBackupSaveResult(
         success: true,
         cancelled: false,
-        archiveFile: archiveInfo,
-        savedUri: savedUri.toString(),
+        savedUri: uriStr,
       );
     } catch (e) {
       return LocalBackupSaveResult(
